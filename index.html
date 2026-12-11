@@ -439,7 +439,7 @@ function vWish(){
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
   const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
   const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
-  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="wbsearch">🔎 Найти на WB</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="wbsearch">🔎 WB</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
   (ws.length?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+
   (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
   (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
@@ -558,12 +558,14 @@ function wishSheet(id){
 }
 function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков, лайки и вопросы «брать?» подписывались правильно, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
 async function fillUrl(btn,auto){const f=btn.closest('form'),url=(f.url.value.match(/https?:\/\/\S+/)||[''])[0];if(url&&url!==f.url.value)f.url.value=url;if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
+  const wbm=url.match(/wildberries\.[a-z]+\/catalog\/(\d+)/)||url.match(/wb\.ru\/catalog\/(\d+)/);
+  if(wbm){const id=+wbm[1],b0=wbHost(wbVol(id));$('#wprev').innerHTML=`<img class="wimg big" data-id="${id}" data-t="${b0}" src="${wbImg(id,b0).replace('c246x328','big')}" alt="" referrerpolicy="no-referrer" onerror="wbNext(this)" onload="var f=this.closest('form');if(f)f.img.value=this.src">`}
   btn.disabled=true;btn.textContent='Ищу…';
   try{const j=await rpc('fetch_meta',{p_url:url});if(!j||j.error)throw new Error(j&&j.error);
     if(j.title&&!(auto&&f.name.value.trim()))f.name.value=String(j.title).slice(0,120);if(j.price&&!(auto&&f.price.value))f.price.value=Math.round(+j.price);
-    if(j.image){f.img.value=j.image;$('#wprev').innerHTML=`<img class="wimg big" src="${esc(j.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`}
-    toast(j.title?'Готово':'Магазин не отдал данные — заполните вручную')}
-  catch(e){toast('Не получилось прочитать ссылку — заполните вручную')}
+    if(j.image&&!wbm){f.img.value=j.image;$('#wprev').innerHTML=`<img class="wimg big" src="${esc(j.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`}
+    toast(j.title?'Готово':wbm?'Фото есть, название и цену впишите вручную':'Магазин не отдал данные — заполните вручную')}
+  catch(e){toast(wbm?'Фото есть, название и цену впишите вручную':'Не получилось прочитать ссылку — заполните вручную')}
   finally{btn.disabled=false;btn.textContent='Заполнить'}}
 const nm=i=>esc(S.people[i]||'');
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})};
@@ -614,7 +616,7 @@ const wbImg=(id,b)=>`https://basket-${String(b).padStart(2,'0')}.wbbasket.ru/vol
 window.wbNext=img=>{const id=+img.dataset.id,tried=(img.dataset.t||'').split(',').filter(Boolean).map(Number),start=wbHost(wbVol(id));
   const order=[start];for(let d=1;d<70;d++){order.push(start+d);if(start-d>0)order.push(start-d)}
   const n=order.find(b=>b<=70&&!tried.includes(b));if(!n||tried.length>24){img.removeAttribute('src');img.dataset.dead=1;return}
-  tried.push(n);img.dataset.t=tried.join(',');img.src=wbImg(id,n)};
+  tried.push(n);img.dataset.t=tried.join(',');img.src=wbImg(id,n).replace('c246x328',img.src.includes('/big/')?'big':'c246x328')};
 async function wbSearch(q,page){
   const vs=WBV?[WBV]:['v4','v5','v9'];
   for(const v of vs){try{const r=await fetch(`https://search.wb.ru/exactmatch/ru/common/${v}/search?ab_testing=false&appType=1&curr=rub&dest=-1257786&lang=ru&page=${page}&query=${encodeURIComponent(q)}&resultset=catalog&sort=popular&spp=30`);
@@ -624,7 +626,7 @@ async function wbSearch(q,page){
   return null;
 }
 let WBQ='',WBP=1,WBR=[];
-function wbSheet(){openSheet(`<h2>Поиск на Wildberries</h2><form class="f cmf" id="fWb"><input name="q" required minlength="2" maxlength="80" autocomplete="off" placeholder="Например, белые кроссовки" value="${esc(WBQ)}"><button class="btn pri">Найти</button></form><div id="wbres" class="wbres">${WBR.length?wbList():''}</div>`)}
+function wbSheet(){openSheet(`<h2>Найти на Wildberries</h2><p class="note">Откроется Wildberries с вашим запросом. Найдёте вещь — нажмите «Поделиться» → «Скопировать ссылку», вернитесь сюда и вставьте её в «+ Хочу»: фото подтянется само.</p><form class="f cmf" id="fWb"><input name="q" required minlength="2" maxlength="80" autocomplete="off" placeholder="Например, белые кроссовки" value="${esc(WBQ)}"><button class="btn pri">Открыть WB</button></form>`)}
 function wbList(){return `<div class="wbg">${WBR.map((p,i)=>{const b=wbHost(wbVol(p.id));return `<div class="wbi"><div class="wbp"><img data-id="${p.id}" data-t="${b}" src="${wbImg(p.id,b)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="wbNext(this)"></div>
   <small>${esc(p.brand||'')}</small><b>${esc(p.name||'')}</b><div class="wbf"><span class="pr">${p.price?rub(Math.round(p.price)):''}</span><button class="mini" data-act="wbadd" data-id="${i}">+ Хочу</button></div></div>`}).join('')}</div>
   ${WBR.length>=40*WBP?'':''}${WBR.length&&WBR.length%40===0?`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="wbmore">Показать ещё</button></div>`:''}`}
@@ -720,7 +722,7 @@ document.addEventListener('submit',e=>{
   else if(f.id==='fCmt'){if(needMe())return;const t=(d.get('text')||'').trim();if(!t)return;S.social.push({id:uid(),k:'c',ref:id,by:ME,text:t,at:Date.now()});buzz();save();cmtSheet(id);paint(false);return}
   else if(f.id==='fAsk'){const p=d.get('photo');if(!p){toast('Добавьте фото');return}S.asks.push({id:uid(),by:ME,photo:p,text:(d.get('text')||'').trim(),price:d.get('price')||'',at:Date.now(),v:null});buzz();save();paint(false);
     openSheet(`<h2>Вопрос отправлен</h2><p class="note">${nm(1-ME)} увидит его на «Обзоре». Можно написать в чат, чтобы заметили быстрее.</p><div class="row"><button class="btn" data-act="closesheet">Готово</button>${tg?'<button class="btn pri" data-act="askshare">Сказать в чате</button>':''}</div>`);return}
-  else if(f.id==='fWb'){WBQ=(d.get('q')||'').trim();if(WBQ.length<2)return;f.q.blur();wbRun(false);return}
+  else if(f.id==='fWb'){WBQ=(d.get('q')||'').trim();if(WBQ.length<2)return;const u='https://www.wildberries.ru/catalog/0/search.aspx?search='+encodeURIComponent(WBQ);if(tg){try{tg.openLink(u)}catch(err){window.open(u,'_blank','noopener')}}else window.open(u,'_blank','noopener');closeSheet();return}
   else if(f.id==='fNames'){S.people=[d.get('p0').trim(),d.get('p1').trim()];S.pm=Date.now();chrome()}
   else if(f.id==='fJoin'){const c=d.get('code').trim().replace(/^.*startapp=p_/,'').replace(/^p_/,'');if(!/^[A-Za-z0-9]{20,64}$/.test(c)){toast('Код не похож на код пары');return}closeSheet();setPair(c);toast('Готово — гардероб общий');return}
   buzz();save();closeSheet();paint(false);
