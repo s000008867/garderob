@@ -116,6 +116,13 @@ main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform
 .sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0 10px 6px 0;white-space:nowrap}
 select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
 .tw{display:grid;gap:12px}
+.szg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}.szg small{display:block;color:var(--mut);font-size:12px}.szg b{font-weight:600;overflow-wrap:anywhere}
+.gifts{background:linear-gradient(135deg,rgba(242,90,146,.14),rgba(108,92,231,.1))}.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.wimg{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.wimg.big{width:100%;height:auto;max-height:220px;object-fit:contain}
+.wa{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.gb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.drow{width:100%;display:flex;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;text-align:start;color:inherit}.drow:first-of-type{border-top:0}
+.dd{width:46px;flex:none;text-align:center;background:var(--soft);border-radius:12px;padding:4px 0}.dd b{display:block;font-size:18px;line-height:1.1}.dd small{font-size:11px;color:var(--mut)}
+.dt{flex:1}.dt b{display:block;font-weight:600}.dt small{color:var(--mut);font-size:12px}.dl{font-size:13px;white-space:nowrap;color:var(--mut)}.dl.hot{color:var(--acc);font-weight:600}
 </style>
 <main id="app"></main>
 <div class="hint" id="hint" aria-hidden="true"></div>
@@ -186,8 +193,12 @@ const SB_OK=/^https:\/\//.test(SB.url)&&SB.key.length>20;
 const BOT='wardrobe_for_two_bot',APPN='app',PKEY='wardrobe2.pair',UPKEY='wardrobe2.up';
 let PCODE='';try{PCODE=localStorage.getItem(PKEY)||''}catch(e){}
 const SY={at:0,busy:false,err:''};
-const COLS=['items','outfits','wish'];
-S.del=S.del||{};
+const COLS=['items','outfits','wish','dates'];
+S.del=S.del||{};S.dates=S.dates||[];
+const PROF0=()=>({m:0,top:'',bottom:'',shoes:'',ring:'',height:'',note:'',tg:0});
+S.prof=Array.isArray(S.prof)?[0,1].map(i=>Object.assign(PROF0(),S.prof[i]||{})):[PROF0(),PROF0()];
+const MEKEY='wardrobe2.me';let ME=null;try{const v=localStorage.getItem(MEKEY);ME=v==='0'||v==='1'?+v:null}catch(e){}
+const setMe=v=>{ME=v;try{localStorage.setItem(MEKEY,String(v))}catch(e){}};
 const sig=r=>{const o=Object.assign({},r);delete o.m;delete o.photo;return JSON.stringify(o)};
 const psig=i=>i.photo?i.photo.length+':'+i.photo.slice(-24):'';
 let snap={},photoSnap={};
@@ -200,7 +211,7 @@ function track(){const now=Date.now(),seen=new Set();
 }
 const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o===undefined?null:o);
 function docOf(){const old=Date.now()-60*864e5,del={};Object.entries(S.del).forEach(([k,v])=>{if(v>old)del[k]=v});
-  return {v:1,people:S.people,pm:S.pm||0,del,items:S.items.map(i=>{const o=Object.assign({},i);delete o.photo;return o}),outfits:S.outfits,wish:S.wish}}
+  return {v:1,people:S.people,pm:S.pm||0,del,items:S.items.map(i=>{const o=Object.assign({},i);delete o.photo;return o}),outfits:S.outfits,wish:S.wish,dates:S.dates,prof:S.prof}}
 function mergeIn(rem){
   const del=Object.assign({},S.del);Object.entries(rem.del||{}).forEach(([k,v])=>{if(!(del[k]>=v))del[k]=v});
   const keep={};S.items.forEach(i=>{if(i.photo)keep[i.id]=i});
@@ -209,6 +220,7 @@ function mergeIn(rem){
     S[c]=[...m.values()].filter(r=>!(del[r.id]>=(r.m||0)))});
   S.items.forEach(i=>{const l=keep[i.id];i.photo=l&&l.ph===i.ph?l.photo:''});
   if((rem.pm||0)>(S.pm||0)&&Array.isArray(rem.people)){S.people=rem.people;S.pm=rem.pm}
+  if(Array.isArray(rem.prof))S.prof=[0,1].map(i=>{const a=S.prof[i]||PROF0(),b=rem.prof[i];return b&&(b.m||0)>(a.m||0)?Object.assign(PROF0(),b):a});
   S.del=del;resnap();
 }
 async function rpc(fn,body){const h={'Content-Type':'application/json',apikey:SB.key};if(!SB.key.startsWith('sb_'))h.Authorization='Bearer '+SB.key;
@@ -247,7 +259,7 @@ function pairCard(){
   return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>${st}</p></div>`;
 }
 function pairAct(a,id){
-  if(a==='pairnew'){setPair(newCode());pairAct('pairinvite')}
+  if(a==='pairnew'){if(ME===null)setMe(S.who);setPair(newCode());regTg();pairAct('pairinvite')}
   else if(a==='pairmenu'){const t=SY.at?'Синхронизировано в '+new Date(SY.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Подключаемся…';
     openSheet(`<h2>Общий гардероб</h2><p class="note">${t}</p><div class="row"><button class="btn" data-act="pairoff">Отключить</button><button class="btn pri" data-act="pairinvite">Пригласить</button></div>`)}
   else if(a==='pairinvite')openSheet(`<h2>Пригласить в пару</h2><p class="note">Отправьте ссылку в ваш чат. Когда вторая половинка откроет её, у вас будет общий гардероб, образы и вишлист.</p>
@@ -256,7 +268,7 @@ function pairAct(a,id){
   else if(a==='pairshare'){const u=inviteLink(),txt='Присоединяйся к нашему общему шкафу 👗';if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt))}catch(e){}}else pairAct('paircopy')}
   else if(a==='paircopy')navigator.clipboard.writeText(inviteLink()).then(()=>toast('Ссылка скопирована'),()=>toast('Скопируйте код пары вручную'));
   else if(a==='pairjoin')openSheet(`<h2>Войти в пару</h2><form class="f" id="fJoin"><label>Код пары<input name="code" required minlength="20" maxlength="64" autocomplete="off" placeholder="Вставьте код из приглашения"></label><div class="row"><span></span><button class="btn pri">Подключиться</button></div></form>`);
-  else if(a==='pairyes'){closeSheet();setPair(id);toast('Готово — гардероб общий')}
+  else if(a==='pairyes'){closeSheet();setPair(id);toast('Готово — гардероб общий');if(ME===null)setTimeout(askMe,800)}
   else if(a==='pairoff')openSheet(`<h2>Отключить общий гардероб?</h2><p class="note">Вещи останутся на этом телефоне, но перестанут обновляться у вас обоих. Подключиться снова можно по той же ссылке.</p><div class="row"><button class="btn" data-act="closesheet">Отмена</button><button class="btn danger" data-act="pairoffyes">Отключить</button></div>`);
   else if(a==='pairoffyes'){closeSheet();setPair('')}
   else if(a==='closesheet')closeSheet();
@@ -308,6 +320,7 @@ function vHome(){
     ${cs.length?`<div class="cbar">${cs.map(([k,n])=>`<i style="flex:${n};background:${col(k)[2]}"></i>`).join('')}</div>${cs.slice(0,6).map(([k,n])=>`<span class="sw"><i class="dot" style="background:${col(k)[2]}"></i>${col(k)[1]} · ${n}</span>`).join('')}`:'<p class="empty">Пока пусто.</p>'}
     <div class="rowb" style="margin:12px 0 0"><button class="btn pri" data-act="random">Случайный образ</button><button class="btn" data-act="item">+ Вещь</button></div>
    </div>
+   ${datesCard()}
   </div>`;
 }
 function vWardrobe(){
@@ -323,13 +336,32 @@ function vLooks(){
     return `<article class="card look"><div class="strip">${its.map(thumb).join('')}</div><b>${esc(o.name)}</b><small>${esc(o.occ||'Без повода')} · ${plural(its.length,'вещь','вещи','вещей')}</small><div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
   :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
 }
+const SZ=[['top','Одежда (верх)'],['bottom','Брюки / джинсы'],['shoes','Обувь'],['ring','Кольцо'],['height','Рост'],['note','Любит / не любит']];
 function vWish(){
+  const P=S.prof[S.who]||PROF0(),mineList=ME===null||S.who===ME;
   const ws=mine(S.wish).sort((a,b)=>(a.done-b.done)||(b.prio-a.prio));
-  return `<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  const filled=SZ.filter(([k])=>P[k]);
+  const sizes=`<div class="card panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Размеры · ${esc(S.people[S.who])}</h2><button class="mini" data-act="prof">${filled.length?'Изменить':'Заполнить'}</button></div>
+   ${filled.length?`<div class="szg">${filled.map(([k,l])=>`<div><small>${l}</small><b>${esc(P[k])}</b></div>`).join('')}</div>`:'<p style="margin:6px 0 0">Добавьте размеры — пригодится, когда выбираете подарок.</p>'}</div>`;
+  const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
+  const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
+  const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
+  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
   (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
-  <button class="wt" data-act="wish" data-id="${esc(w.id)}"><b>${esc(w.name)}</b><small>${w.prio?'<span class="hot">Очень хочу</span>':'Можно подождать'}${w.cat?' · '+cat(w.cat)[1]:''}</small></button>
-  <span class="pr">${w.price?rub(w.price):''}</span>${w.url?`<button class="mini" data-act="open" data-id="${esc(w.id)}">Ссылка</button>`:''}${w.done?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div>`).join('')}</div>`
+  ${w.img?`<img class="wimg" src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+  <button class="wt" data-act="wish" data-id="${esc(w.id)}"><b>${esc(w.name)}</b><small>${w.prio?'<span class="hot">Очень хочу</span>':'Можно подождать'}${w.cat?' · '+cat(w.cat)[1]:''}${w.price?' · <span class="pr">'+rub(w.price)+'</span>':''}</small></button>
+  <div class="wa">${giftBtn(w)}${w.url?`<button class="mini" data-act="open" data-id="${esc(w.id)}">Ссылка</button>`:''}${w.done&&mineList?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div></div>`).join('')}</div>`
   :`<p class="empty">Вишлист пуст. Добавьте то, что хочется.</p>`);
+}
+function nextDate(d){const t=new Date();t.setHours(0,0,0,0);const [y,m,dd]=String(d).split('-').map(Number);let n=new Date(t.getFullYear(),m-1,dd);if(n<t)n=new Date(t.getFullYear()+1,m-1,dd);return [n,Math.round((n-t)/864e5)]}
+function datesCard(){
+  const ds=S.dates.filter(d=>d.date).map(d=>[d,...nextDate(d.date)]).sort((a,b)=>a[2]-b[2]);
+  const whoTxt=d=>d.who===2?'общая':S.people[d.who];
+  const notifyBtn=tg&&ME!==null&&!(S.prof[ME]||{}).notify?`<button class="btn" data-act="notify">Напоминать в Telegram</button>`:'';
+  return `<div class="card panel"><h2>Важные даты</h2><p>Дни рождения и годовщины — бот напомнит за неделю и за день</p>
+   ${ds.map(([d,n,left])=>`<button class="drow" data-act="date" data-id="${esc(d.id)}"><span class="dd"><b>${n.getDate()}</b><small>${n.toLocaleDateString('ru-RU',{month:'short'})}</small></span><span class="dt"><b>${esc(d.title)}</b><small>${esc(whoTxt(d))}</small></span><span class="dl ${left<=7?'hot':''}">${left===0?'сегодня':left===1?'завтра':'через '+plural(left,'день','дня','дней')}</span></button>`).join('')}
+   <div class="rowb" style="margin:10px 0 0"><button class="btn pri" data-act="date">+ Дата</button>${notifyBtn}</div></div>`;
 }
 const useful=(w,its)=>its.filter(i=>(NEEDS[w.cat]||[]).includes(i.cat)&&comp(i.color,w.color)).length;
 function vShop(){
@@ -411,15 +443,27 @@ function lookSheet(id,ids){
   <div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
 }
 function wishSheet(id){
-  const w=S.wish.find(x=>x.id===id)||{name:'',url:'',price:'',prio:1,cat:'',color:''};
+  const w=S.wish.find(x=>x.id===id)||{name:'',url:'',price:'',prio:1,cat:'',color:'',img:''};
   openSheet(`<h2>${id?'Хотелка':'Хочу'}</h2><form class="f" id="fWish" data-id="${esc(id||'')}">
-  <label>Что<input name="name" required maxlength="80" value="${esc(w.name)}" placeholder="Например, белые кроссовки"></label>
-  <label>Ссылка на товар<input name="url" type="url" value="${esc(w.url)}" placeholder="https://…"></label>
+  <label>Ссылка на товар<div style="display:flex;gap:8px"><input name="url" type="url" value="${esc(w.url)}" placeholder="Вставьте ссылку из магазина" style="flex:1"><button type="button" class="btn" data-act="fillurl" style="flex:none">Заполнить</button></div></label>
+  <input type="hidden" name="img" value="${esc(w.img||'')}"><div id="wprev">${w.img?`<img class="wimg big" src="${esc(w.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
+  <label>Что<input name="name" required maxlength="120" value="${esc(w.name)}" placeholder="Например, белые кроссовки"></label>
   <label>Цена, ₽<input name="price" type="number" min="0" inputmode="numeric" value="${esc(w.price)}"></label>
   <label>Насколько хочется<select name="prio">${opts([['1','Очень хочу'],['0','Можно подождать']],String(w.prio))}</select></label>
   <label>Категория — для подбора<select name="cat"><option value="">Не указана</option>${opts(CATS,w.cat)}</select></label><label>Цвет${colorPick(w.color)}</label>
   <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
 }
+function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков и напоминания работали, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
+function regTg(){try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&ME!==null&&S.prof[ME].tg!==u.id){S.prof[ME].tg=u.id;S.prof[ME].m=Date.now();save()}}catch(e){}}
+async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
+  btn.disabled=true;btn.textContent='Ищу…';
+  try{const r=await fetch(SB.url+'/functions/v1/fetch-meta',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({url})});
+    const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);
+    if(j.title)f.name.value=String(j.title).slice(0,120);if(j.price)f.price.value=Math.round(+j.price);
+    if(j.image){f.img.value=j.image;$('#wprev').innerHTML=`<img class="wimg big" src="${esc(j.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`}
+    toast(j.title?'Готово':'Магазин не отдал данные — заполните вручную')}
+  catch(e){toast('Не получилось прочитать ссылку — заполните вручную')}
+  finally{btn.disabled=false;btn.textContent='Заполнить'}}
 const okSet=s=>s.every((a,i)=>s.slice(i+1).every(b=>comp(a.color,b.color)));
 function randomLook(){
   const its=mine(S.items),by=c=>its.filter(i=>i.cat===c);
@@ -446,6 +490,18 @@ document.addEventListener('click',e=>{
   if(a.startsWith('pair')||a==='closesheet'){pairAct(a,id);return}
   if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
   else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
+  else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет 🤫')}
+  else if(a==='prof'){const P=S.prof[S.who];const ph={top:'Например, S / 42',bottom:'Например, 27 / M',shoes:'Например, 38',ring:'Например, 16.5',height:'Например, 165 см',note:'Цвета, бренды, ткани'};openSheet(`<h2>Размеры · ${esc(S.people[S.who])}</h2><form class="f" id="fProf">${SZ.map(([k,l])=>`<label>${l}<input name="${k}" maxlength="60" value="${esc(P[k])}" placeholder="${ph[k]}"></label>`).join('')}<div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`)}
+  else if(a==='date'){const d=S.dates.find(x=>x.id===id)||{title:'',date:'',who:1};openSheet(`<h2>${id?'Дата':'Новая дата'}</h2><form class="f" id="fDate" data-id="${esc(id||'')}">
+    <label>Что за дата<input name="title" required maxlength="60" value="${esc(d.title)}" placeholder="Например, день рождения"></label>
+    <label>Дата<input name="date" type="date" required value="${esc(d.date)}"></label>
+    <label>Чья<select name="who">${opts([['0',S.people[0]],['1',S.people[1]],['2','Общая']],String(d.who))}</select></label>
+    <p class="note">Бот напомнит второму за неделю и за день — со ссылкой на вишлист. Об общих датах — обоим.</p>
+    <div class="row">${id?`<button type="button" class="btn danger" data-act="datedel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`)}
+  else if(a==='datedel'){S.dates=S.dates.filter(x=>x.id!==id);save();closeSheet();paint(false)}
+  else if(a==='notify'){if(ME===null){askMe();return}const done=ok=>{if(ok){S.prof[ME].notify=1;S.prof[ME].m=Date.now();regTg();save();paint(false);toast('Напоминания включены')}else toast('Без разрешения бот не сможет писать')};try{tg.requestWriteAccess(done)}catch(err){done(true)}}
+  else if(a==='me'){setMe(+id);S.who=+id;closeSheet();regTg();save();chrome();paint(false)}
+  else if(a==='fillurl'){fillUrl(b)}
   else if(a==='fcat'){fcat=id;paint(false)}
   else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
   else if(a==='item')itemSheet(id);
@@ -473,8 +529,10 @@ document.addEventListener('submit',e=>{
     const ex=S.items.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.items.push(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));}
   else if(f.id==='fLook'){const v={name:d.get('name').trim(),occ:d.get('occ').trim(),ids:d.getAll('ids')};
     const ex=S.outfits.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.outfits.unshift(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));if(tab!=='looks'){closeSheet();save();go('looks');return}}
-  else if(f.id==='fWish'){const v={name:d.get('name').trim(),url:d.get('url').trim(),price:d.get('price'),prio:+d.get('prio'),cat:d.get('cat'),color:d.get('color')||''};
+  else if(f.id==='fWish'){const v={name:d.get('name').trim(),url:d.get('url').trim(),img:d.get('img')||'',price:d.get('price'),prio:+d.get('prio'),cat:d.get('cat'),color:d.get('color')||''};
     const ex=S.wish.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.wish.push(Object.assign({id:uid(),owner:S.who,done:false},v));}
+  else if(f.id==='fProf'){const P=S.prof[S.who];SZ.forEach(([k])=>P[k]=(d.get(k)||'').trim());P.m=Date.now()}
+  else if(f.id==='fDate'){const v={title:d.get('title').trim(),date:d.get('date'),who:+d.get('who')};const ex=S.dates.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.dates.push(Object.assign({id:uid()},v))}
   else if(f.id==='fNames'){S.people=[d.get('p0').trim(),d.get('p1').trim()];S.pm=Date.now();chrome()}
   else if(f.id==='fJoin'){const c=d.get('code').trim().replace(/^.*startapp=p_/,'').replace(/^p_/,'');if(!/^[A-Za-z0-9]{20,64}$/.test(c)){toast('Код не похож на код пары');return}closeSheet();setPair(c);toast('Готово — гардероб общий');return}
   buzz();save();closeSheet();paint(false);
@@ -485,6 +543,8 @@ if(SB_OK){
   let sp='';try{sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param||''}catch(e){}
   const m=/^p_([A-Za-z0-9]{20,64})$/.exec(sp);
   if(m&&m[1]!==PCODE)openSheet(`<h2>Общий гардероб</h2><p class="note">Вас пригласили в общий гардероб. Ваши вещи, образы и вишлист объединятся с общими — ничего не потеряется.</p><div class="row"><button class="btn" data-act="closesheet">Не сейчас</button><button class="btn pri" data-act="pairyes" data-id="${m[1]}">Присоединиться</button></div>`);
+  if(PCODE&&ME===null&&!m)setTimeout(()=>{if(sh.hidden)askMe()},600);
+  regTg();
   sync();setInterval(()=>{if(!document.hidden)sync()},8000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
