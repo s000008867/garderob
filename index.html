@@ -113,6 +113,10 @@ main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform
 .sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0 10px 6px 0;white-space:nowrap}
 select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
 .tw{display:grid;gap:12px}
+.wbres{margin-top:12px}.wbg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wbi{display:flex;flex-direction:column;gap:3px}.wbp{aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--soft)}.wbp img{width:100%;height:100%;object-fit:cover}
+.wbi small{font-size:11px;color:var(--mut);margin-top:4px}.wbi b{font-size:13px;font-weight:500;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wbf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px}.wbf .pr{font-size:15px}
 .top{justify-content:space-between}
 .wbar{width:100%;display:flex;align-items:center;gap:14px;border:0;border-radius:18px;padding:12px 16px;margin-bottom:12px;color:#fff;text-align:start;background:linear-gradient(120deg,#f25a92,#d81f63 60%,#e94683)}
 .wbar span{flex:none;display:flex;flex-direction:column}.wbar b{font-size:15px}.wbar small{font-size:12px;opacity:.85}
@@ -435,7 +439,7 @@ function vWish(){
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
   const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
   const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
-  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="wbsearch">🔎 Найти на WB</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
   (ws.length?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+
   (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
   (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
@@ -602,6 +606,32 @@ async function removeBg(btn){
   }catch(e){toast('Не получилось убрать фон — попробуйте другое фото')}
   finally{btn.disabled=false;lbl('Убрать фон')}
 }
+/* поиск по Wildberries */
+let WBV=null;
+const wbVol=id=>Math.floor(id/1e5),wbPart=id=>Math.floor(id/1e3);
+function wbHost(v){const t=[143,287,431,719,1007,1061,1115,1169,1313,1601,1655,1919,2045,2189,2405,2621,2837,3053,3269,3485,3701,3917,4133,4349,4565,4877,5189,5501,5813,6125,6437];for(let i=0;i<t.length;i++)if(v<=t[i])return i+1;return Math.min(60,t.length+1+Math.floor((v-6437)/312))}
+const wbImg=(id,b)=>`https://basket-${String(b).padStart(2,'0')}.wbbasket.ru/vol${wbVol(id)}/part${wbPart(id)}/${id}/images/c246x328/1.webp`;
+window.wbNext=img=>{const id=+img.dataset.id,tried=(img.dataset.t||'').split(',').filter(Boolean).map(Number),start=wbHost(wbVol(id));
+  const order=[start];for(let d=1;d<70;d++){order.push(start+d);if(start-d>0)order.push(start-d)}
+  const n=order.find(b=>b<=70&&!tried.includes(b));if(!n||tried.length>24){img.removeAttribute('src');img.dataset.dead=1;return}
+  tried.push(n);img.dataset.t=tried.join(',');img.src=wbImg(id,n)};
+async function wbSearch(q,page){
+  const vs=WBV?[WBV]:['v13','v9','v7','v5','v4'];
+  for(const v of vs){try{const r=await fetch(`https://search.wb.ru/exactmatch/ru/common/${v}/search?ab_testing=false&appType=1&curr=rub&dest=-1257786&lang=ru&page=${page}&query=${encodeURIComponent(q)}&resultset=catalog&sort=popular&spp=30`);
+    if(!r.ok)continue;const j=await r.json(),ps=(j.data&&j.data.products)||j.products;
+    if(ps&&ps.length){WBV=v;return ps.slice(0,40).map(p=>({id:p.id,name:p.name,brand:p.brand,price:((p.sizes&&p.sizes[0]&&p.sizes[0].price&&p.sizes[0].price.product)||p.salePriceU||0)/100}))}}catch(e){}}
+  if(SB_OK){try{const j=await rpc('wb_search',{p_q:q,p_page:page});if(Array.isArray(j))return j}catch(e){}}
+  return null;
+}
+let WBQ='',WBP=1,WBR=[];
+function wbSheet(){openSheet(`<h2>Поиск на Wildberries</h2><form class="f cmf" id="fWb"><input name="q" required minlength="2" maxlength="80" autocomplete="off" placeholder="Например, белые кроссовки" value="${esc(WBQ)}"><button class="btn pri">Найти</button></form><div id="wbres" class="wbres">${WBR.length?wbList():''}</div>`)}
+function wbList(){return `<div class="wbg">${WBR.map((p,i)=>{const b=wbHost(wbVol(p.id));return `<div class="wbi"><div class="wbp"><img data-id="${p.id}" data-t="${b}" src="${wbImg(p.id,b)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="wbNext(this)"></div>
+  <small>${esc(p.brand||'')}</small><b>${esc(p.name||'')}</b><div class="wbf"><span class="pr">${p.price?rub(Math.round(p.price)):''}</span><button class="mini" data-act="wbadd" data-id="${i}">+ Хочу</button></div></div>`}).join('')}</div>
+  ${WBR.length>=40*WBP?'':''}${WBR.length&&WBR.length%40===0?`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-act="wbmore">Показать ещё</button></div>`:''}`}
+async function wbRun(more){const box=$('#wbres');if(!box)return;if(!more){WBP=1;WBR=[];box.innerHTML='<p class="note">Ищу…</p>'}else{WBP++}
+  const r=await wbSearch(WBQ,WBP);const b2=$('#wbres');if(!b2)return;
+  if(r===null){b2.innerHTML='<p class="note">Wildberries сейчас не отвечает. Попробуйте ещё раз чуть позже.</p>';return}
+  WBR=WBR.concat(r);b2.innerHTML=WBR.length?wbList():'<p class="note">Ничего не нашлось — попробуйте другие слова.</p>'}
 const okSet=s=>s.every((a,i)=>s.slice(i+1).every(b=>comp(a.color,b.color)));
 function randomLook(){
   const its=mine(S.items),by=c=>its.filter(i=>i.cat===c);
@@ -651,6 +681,11 @@ document.addEventListener('click',e=>{
   else if(a==='askdel'){S.asks=S.asks.filter(x=>x.id!==id);save();paint(false)}
   else if(a==='askshare'){const txt='Оцени покупку 👀 Открой «Наш шкаф»';if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+BOT+'/'+APPN)+'&text='+encodeURIComponent(txt))}catch(err){}}closeSheet()}
   else if(a==='rmbg'){removeBg(b)}
+  else if(a==='wbsearch'){wbSheet()}
+  else if(a==='wbmore'){b.disabled=true;b.textContent='Загружаю…';wbRun(true)}
+  else if(a==='wbadd'){const p=WBR[+id];if(!p)return;const im=b.closest('.wbi').querySelector('img'),img=im&&!im.dataset.dead&&im.src||'';
+    S.wish.push({id:uid(),name:((p.brand?p.brand+' ':'')+(p.name||'')).trim().slice(0,120),url:`https://www.wildberries.ru/catalog/${p.id}/detail.aspx`,img,price:p.price?Math.round(p.price):'',owner:S.who,prio:1,done:false,cat:'',color:''});
+    buzz();save();b.textContent='✓ В вишлисте';b.disabled=true;if(tab==='wish'||tab==='home')paint(false)}
   else if(a==='fcat'){fcat=id;paint(false)}
   else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
   else if(a==='item')itemSheet(id);
@@ -685,6 +720,7 @@ document.addEventListener('submit',e=>{
   else if(f.id==='fCmt'){if(needMe())return;const t=(d.get('text')||'').trim();if(!t)return;S.social.push({id:uid(),k:'c',ref:id,by:ME,text:t,at:Date.now()});buzz();save();cmtSheet(id);paint(false);return}
   else if(f.id==='fAsk'){const p=d.get('photo');if(!p){toast('Добавьте фото');return}S.asks.push({id:uid(),by:ME,photo:p,text:(d.get('text')||'').trim(),price:d.get('price')||'',at:Date.now(),v:null});buzz();save();paint(false);
     openSheet(`<h2>Вопрос отправлен</h2><p class="note">${nm(1-ME)} увидит его на «Обзоре». Можно написать в чат, чтобы заметили быстрее.</p><div class="row"><button class="btn" data-act="closesheet">Готово</button>${tg?'<button class="btn pri" data-act="askshare">Сказать в чате</button>':''}</div>`);return}
+  else if(f.id==='fWb'){WBQ=(d.get('q')||'').trim();if(WBQ.length<2)return;f.q.blur();wbRun(false);return}
   else if(f.id==='fNames'){S.people=[d.get('p0').trim(),d.get('p1').trim()];S.pm=Date.now();chrome()}
   else if(f.id==='fJoin'){const c=d.get('code').trim().replace(/^.*startapp=p_/,'').replace(/^p_/,'');if(!/^[A-Za-z0-9]{20,64}$/.test(c)){toast('Код не похож на код пары');return}closeSheet();setPair(c);toast('Готово — гардероб общий');return}
   buzz();save();closeSheet();paint(false);
