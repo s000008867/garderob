@@ -242,11 +242,14 @@ function setPair(code){PCODE=code;try{code?localStorage.setItem(PKEY,code):local
 function pairCard(){
   if(!SB_OK)return'';
   if(!PCODE)return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>Сейчас всё хранится только на этом телефоне. Создайте пару и отправьте приглашение — будете видеть вещи и вишлист друг друга.</p><div class="rowb" style="margin:0"><button class="btn pri" data-act="pairnew">Создать пару</button><button class="btn" data-act="pairjoin">У меня есть код</button></div></div>`;
-  const st=SY.err?'Нет связи — повторим через пару секунд <small style="opacity:.6">('+esc(SY.err.slice(0,60))+')</small>':SY.at?'Синхронизировано в '+new Date(SY.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Подключаемся…';
-  return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>${st}</p><div class="rowb" style="margin:0"><button class="btn pri" data-act="pairinvite">Пригласить</button><button class="btn" data-act="pairoff">Отключить</button></div></div>`;
+  if(!SY.err&&SY.at)return'';
+  const st=SY.err?'Нет связи — повторим через пару секунд <small style="opacity:.6">('+esc(SY.err.slice(0,60))+')</small>':'Подключаемся…';
+  return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>${st}</p></div>`;
 }
 function pairAct(a,id){
   if(a==='pairnew'){setPair(newCode());pairAct('pairinvite')}
+  else if(a==='pairmenu'){const t=SY.at?'Синхронизировано в '+new Date(SY.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Подключаемся…';
+    openSheet(`<h2>Общий гардероб</h2><p class="note">${t}</p><div class="row"><button class="btn" data-act="pairoff">Отключить</button><button class="btn pri" data-act="pairinvite">Пригласить</button></div>`)}
   else if(a==='pairinvite')openSheet(`<h2>Пригласить в пару</h2><p class="note">Отправьте ссылку в ваш чат. Когда вторая половинка откроет её, у вас будет общий гардероб, образы и вишлист.</p>
     <div class="rowb"><button class="btn pri" data-act="pairshare">Отправить в чат</button><button class="btn" data-act="paircopy">Скопировать ссылку</button></div>
     <p class="note">Код пары: <b style="user-select:all;word-break:break-all">${esc(PCODE)}</b></p>`);
@@ -285,7 +288,7 @@ function vHome(){
   const seg=CATS.map(c=>[c,its.filter(i=>i.cat===c[0]).length]).filter(x=>x[1]);
   const ring=seg.map(([c,n])=>{const l=n/its.length*C,s=`<circle r="40" cx="60" cy="60" fill="none" stroke="${CATC[c[0]]}" stroke-width="16" stroke-dasharray="${l-2} ${C-l+2}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=l;return s}).join('');
   const cc={};its.forEach(i=>cc[i.color]=(cc[i.color]||0)+1);const cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
-  return `<div class="hi"><h1>${hello}, ${esc(S.people[S.who])}</h1><p>Ваш гардероб, образы и хотелки — в одном месте. <button class="mini" data-act="names">Изменить имена</button></p></div>
+  return `<div class="hi"><h1>${hello}, ${esc(S.people[S.who])}</h1><p>Ваш гардероб, образы и хотелки — в одном месте. <button class="mini" data-act="names">Изменить имена</button>${PCODE&&SB_OK?' <button class="mini" data-act="pairmenu">Общий гардероб ✓</button>':''}</p></div>
   ${pairCard()}
   <div class="dash">
    <div class="hero"><span class="badge">Гардероб · ${esc(S.people[S.who])}</span>
