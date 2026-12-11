@@ -116,6 +116,20 @@ main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform
 .sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0 10px 6px 0;white-space:nowrap}
 select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
 .tw{display:grid;gap:12px}
+.ph img.cut{object-fit:contain;padding:6%}
+.wl{overflow:hidden}.wrow{position:relative;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s;background:var(--card)}
+.wrow[data-sw=done]{background:rgba(34,197,94,.16)}.wrow[data-sw=del]{background:rgba(239,68,68,.16)}
+.tb{border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0 0 0 6px}
+.soc{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.lk[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.lastc{display:block;width:100%;text-align:start;border:0;background:var(--soft);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:13px;color:inherit}
+.cmts{display:grid;gap:8px;margin:12px 0}.cm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;max-width:88%}
+.cm.me{justify-self:end;background:var(--soft)}.cm b{display:block;font-size:12px;color:var(--mut)}.cm small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.lnk{border:0;background:none;color:var(--acc);padding:0;font-size:inherit}
+.cmf{display:flex!important;gap:8px}.cmf input{flex:1}
+.askh{display:flex;justify-content:space-between;align-items:center;gap:10px}.askh .btn{min-height:40px}
+.aq{display:flex;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.aph{width:110px;flex:none;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--soft)}
+.aq.sm .aph{width:56px}.aph img{width:100%;height:100%;object-fit:cover}.noph{font-size:11px;color:var(--mut);padding:8px}
+.at{display:flex;flex-direction:column;gap:3px;min-width:0}.at span{font-size:14px}.at small{font-size:12px;color:var(--mut)}.at .yes{color:#16a34a;font-weight:600}.at .no{color:var(--acc);font-weight:600}
 .szg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}.szg small{display:block;color:var(--mut);font-size:12px}.szg b{font-weight:600;overflow-wrap:anywhere}
 .gifts{background:linear-gradient(135deg,rgba(242,90,146,.14),rgba(108,92,231,.1))}.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .wimg{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.wimg.big{width:100%;height:auto;max-height:220px;object-fit:contain}
@@ -193,8 +207,9 @@ const SB_OK=/^https:\/\//.test(SB.url)&&SB.key.length>20;
 const BOT='wardrobe_for_two_bot',APPN='app',PKEY='wardrobe2.pair',UPKEY='wardrobe2.up';
 let PCODE='';try{PCODE=localStorage.getItem(PKEY)||''}catch(e){}
 const SY={at:0,busy:false,err:''};
-const COLS=['items','outfits','wish','dates'];
-S.del=S.del||{};S.dates=S.dates||[];
+const COLS=['items','outfits','wish','dates','social','asks'];
+S.del=S.del||{};S.dates=S.dates||[];S.social=S.social||[];S.asks=S.asks||[];
+const PH=()=>S.items.concat(S.asks);
 const PROF0=()=>({m:0,top:'',bottom:'',shoes:'',ring:'',height:'',note:'',tg:0});
 S.prof=Array.isArray(S.prof)?[0,1].map(i=>Object.assign(PROF0(),S.prof[i]||{})):[PROF0(),PROF0()];
 const MEKEY='wardrobe2.me';let ME=null;try{const v=localStorage.getItem(MEKEY);ME=v==='0'||v==='1'?+v:null}catch(e){}
@@ -202,23 +217,23 @@ const setMe=v=>{ME=v;try{localStorage.setItem(MEKEY,String(v))}catch(e){}};
 const sig=r=>{const o=Object.assign({},r);delete o.m;delete o.photo;return JSON.stringify(o)};
 const psig=i=>i.photo?i.photo.length+':'+i.photo.slice(-24):'';
 let snap={},photoSnap={};
-const resnap=()=>{snap={};photoSnap={};COLS.forEach(c=>S[c].forEach(r=>snap[r.id]=sig(r)));S.items.forEach(i=>photoSnap[i.id]=psig(i))};
+const resnap=()=>{snap={};photoSnap={};COLS.forEach(c=>S[c].forEach(r=>snap[r.id]=sig(r)));PH().forEach(i=>photoSnap[i.id]=psig(i))};
 resnap();
 function track(){const now=Date.now(),seen=new Set();
-  S.items.forEach(i=>{const p=psig(i);if(photoSnap[i.id]!==p){i.ph=p?uid():'';photoSnap[i.id]=p}});
+  PH().forEach(i=>{const p=psig(i);if(photoSnap[i.id]!==p){i.ph=p?uid():'';photoSnap[i.id]=p}});
   COLS.forEach(c=>S[c].forEach(r=>{seen.add(r.id);const x=sig(r);if(snap[r.id]!==x){r.m=now;snap[r.id]=x}}));
   Object.keys(snap).forEach(id=>{if(!seen.has(id)){S.del[id]=now;delete snap[id]}});
 }
 const canon=o=>Array.isArray(o)?'['+o.map(canon).join(',')+']':o&&typeof o==='object'?'{'+Object.keys(o).sort().map(k=>JSON.stringify(k)+':'+canon(o[k])).join(',')+'}':JSON.stringify(o===undefined?null:o);
 function docOf(){const old=Date.now()-60*864e5,del={};Object.entries(S.del).forEach(([k,v])=>{if(v>old)del[k]=v});
-  return {v:1,people:S.people,pm:S.pm||0,del,items:S.items.map(i=>{const o=Object.assign({},i);delete o.photo;return o}),outfits:S.outfits,wish:S.wish,dates:S.dates,prof:S.prof}}
+  return {v:1,people:S.people,pm:S.pm||0,del,items:S.items.map(i=>{const o=Object.assign({},i);delete o.photo;return o}),outfits:S.outfits,wish:S.wish,dates:S.dates,prof:S.prof,social:S.social,asks:S.asks.map(i=>{const o=Object.assign({},i);delete o.photo;return o})}}
 function mergeIn(rem){
   const del=Object.assign({},S.del);Object.entries(rem.del||{}).forEach(([k,v])=>{if(!(del[k]>=v))del[k]=v});
-  const keep={};S.items.forEach(i=>{if(i.photo)keep[i.id]=i});
+  const keep={};PH().forEach(i=>{if(i.photo)keep[i.id]=i});
   COLS.forEach(c=>{const m=new Map();(rem[c]||[]).forEach(r=>m.set(r.id,Object.assign({},r)));
     S[c].forEach(r=>{const o=m.get(r.id);if(!o||(r.m||0)>=(o.m||0))m.set(r.id,Object.assign({},r))});
     S[c]=[...m.values()].filter(r=>!(del[r.id]>=(r.m||0)))});
-  S.items.forEach(i=>{const l=keep[i.id];i.photo=l&&l.ph===i.ph?l.photo:''});
+  PH().forEach(i=>{const l=keep[i.id];i.photo=l&&l.ph===i.ph?l.photo:''});
   if((rem.pm||0)>(S.pm||0)&&Array.isArray(rem.people)){S.people=rem.people;S.pm=rem.pm}
   if(Array.isArray(rem.prof))S.prof=[0,1].map(i=>{const a=S.prof[i]||PROF0(),b=rem.prof[i];return b&&(b.m||0)>(a.m||0)?Object.assign(PROF0(),b):a});
   S.del=del;resnap();
@@ -229,23 +244,23 @@ async function rpc(fn,body){const h={'Content-Type':'application/json',apikey:SB
 let UP={};try{UP=JSON.parse(localStorage.getItem(UPKEY))||{}}catch(e){}
 let syT;const syncSoon=()=>{clearTimeout(syT);syT=setTimeout(sync,1200)};
 async function sync(){
-  if(!PCODE||!SB_OK||SY.busy)return;SY.busy=true;const before=canon(docOf())+S.items.map(psig).join();
+  if(!PCODE||!SB_OK||SY.busy)return;SY.busy=true;const before=canon(docOf())+PH().map(psig).join();
   try{
     for(let t=0;t<3;t++){
       const rows=await rpc('get_space',{p_code:PCODE}),row=rows&&rows[0],rem=row&&row.data||{},ver=row?+row.ver:0;
-      let fix=false;S.items.forEach(i=>{if(i.photo&&!i.ph){i.ph=uid();i.m=Date.now();fix=true}});if(fix)resnap();
+      let fix=false;PH().forEach(i=>{if(i.photo&&!i.ph){i.ph=uid();i.m=Date.now();fix=true}});if(fix)resnap();
       mergeIn(rem);const doc=docOf();
-      if(!row||canon(doc)!==canon(Object.assign({v:1,people:S.people,pm:0,del:{},items:[],outfits:[],wish:[]},rem))){
+      if(!row||canon(doc)!==canon(Object.assign({v:1,people:S.people,pm:0,del:{},items:[],outfits:[],wish:[],dates:[],social:[],asks:[]},rem))){
         const v=await rpc('put_space',{p_code:PCODE,p_data:doc,p_ver:ver});if(+v===-1)continue}
       break}
-    for(const i of S.items){if(i.photo&&i.ph&&!UP[i.ph]){await rpc('put_photo',{p_code:PCODE,p_id:i.ph,p_data:i.photo});UP[i.ph]=1}}
+    for(const i of PH()){if(i.photo&&i.ph&&!UP[i.ph]){await rpc('put_photo',{p_code:PCODE,p_id:i.ph,p_data:i.photo});UP[i.ph]=1}}
     try{localStorage.setItem(UPKEY,JSON.stringify(UP))}catch(e){}
-    const need=S.items.filter(i=>i.ph&&!i.photo).map(i=>i.ph).slice(0,30);
-    if(need.length){(await rpc('get_photos',{p_code:PCODE,p_ids:need})||[]).forEach(r=>S.items.forEach(i=>{if(i.ph===r.id){i.photo=r.data;photoSnap[i.id]=psig(i)}}))}
+    const need=PH().filter(i=>i.ph&&!i.photo).map(i=>i.ph).slice(0,30);
+    if(need.length){(await rpc('get_photos',{p_code:PCODE,p_ids:need})||[]).forEach(r=>PH().forEach(i=>{if(i.ph===r.id){i.photo=r.data;photoSnap[i.id]=psig(i)}}))}
     try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
     SY.at=Date.now();SY.err='';
   }catch(e){SY.err=String(e&&e.message||e)}
-  finally{SY.busy=false;const after=canon(docOf())+S.items.map(psig).join();
+  finally{SY.busy=false;const after=canon(docOf())+PH().map(psig).join();
     if(sh.hidden&&(after!==before||tab==='home')){chrome();paint(false)}}
 }
 const newCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')};
@@ -286,7 +301,7 @@ const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2
 const comp=(a,b)=>!a||!b||a===b||NEUTRAL.includes(a)||NEUTRAL.includes(b)||(PAIR[a]||[]).includes(b)||(PAIR[b]||[]).includes(a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const gsvg=(c,h)=>`<svg viewBox="0 0 24 24" class="g"><path d="${GP[c]||GP.top}" fill="${h}" stroke="rgba(0,0,0,.35)" stroke-width=".6" stroke-linejoin="round"/>${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>':''}</svg>`;
-const thumb=i=>`<div class="ph">${i.photo?`<img src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
+const thumb=i=>`<div class="ph">${i.photo?`<img ${i.cut?'class="cut" ':''}src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 const week=x=>x.t&&Date.now()-x.t<7*864e5;
 
@@ -302,6 +317,7 @@ function vHome(){
   const cc={};its.forEach(i=>cc[i.color]=(cc[i.color]||0)+1);const cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
   return `<div class="hi"><h1>${hello}, ${esc(S.people[S.who])}</h1><p>Ваш гардероб, образы и хотелки — в одном месте. <button class="mini" data-act="names">Изменить имена</button>${PCODE&&SB_OK?' <button class="mini" data-act="pairmenu">Общий гардероб ✓</button>':''}</p></div>
   ${pairCard()}
+  ${askCard()}
   <div class="dash">
    <div class="hero"><span class="badge">Гардероб · ${esc(S.people[S.who])}</span>
     <div><div class="big">${its.length}<small>${plural(its.length,'вещь','вещи','вещей').replace(/^\d+ /,'')}</small></div></div>
@@ -333,7 +349,8 @@ function vLooks(){
   const ls=mine(S.outfits);
   return `<div class="rowb"><button class="btn pri" data-act="look">+ Новый образ</button><button class="btn" data-act="random">Случайный образ</button></div>`+
   (ls.length?ls.map(o=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
-    return `<article class="card look"><div class="strip">${its.map(thumb).join('')}</div><b>${esc(o.name)}</b><small>${esc(o.occ||'Без повода')} · ${plural(its.length,'вещь','вещи','вещей')}</small><div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
+    return `<article class="card look"><div class="strip">${its.map(thumb).join('')}</div><b>${esc(o.name)}</b><small>${esc(o.occ||'Без повода')} · ${plural(its.length,'вещь','вещи','вещей')}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
+      return `<div class="soc"><button class="mini lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}">${mineL?'❤️':'🤍'} ${L.length?L.map(x=>nm(x.by)).join(', '):'Нравится'}</button><button class="mini" data-act="cmts" data-id="${esc(o.id)}">💬 ${C.length||'Комментировать'}</button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}<div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
   :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
 }
 const SZ=[['top','Одежда (верх)'],['bottom','Брюки / джинсы'],['shoes','Обувь'],['ring','Кольцо'],['height','Рост'],['note','Любит / не любит']];
@@ -347,8 +364,9 @@ function vWish(){
   const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
   const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
   return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  (ws.length?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+
   (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
-  (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
+  (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
   ${w.img?`<img class="wimg" src="${esc(w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
   <button class="wt" data-act="wish" data-id="${esc(w.id)}"><b>${esc(w.name)}</b><small>${w.prio?'<span class="hot">Очень хочу</span>':'Можно подождать'}${w.cat?' · '+cat(w.cat)[1]:''}${w.price?' · <span class="pr">'+rub(w.price)+'</span>':''}</small></button>
   <div class="wa">${giftBtn(w)}${w.url?`<button class="mini" data-act="open" data-id="${esc(w.id)}">Ссылка</button>`:''}${w.done&&mineList?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div></div>`).join('')}</div>`
@@ -406,7 +424,7 @@ function setTheme(e){
 }
 $('#theme').addEventListener('click',setTheme);
 let sx=0,sy=0,dx=0,lock=null,on=false;
-app.addEventListener('touchstart',e=>{if(!sh.hidden||e.touches.length>1||e.target.closest('.chips,.strip,.cbar,input,select,textarea'))return;on=true;lock=null;dx=0;sx=e.touches[0].clientX;sy=e.touches[0].clientY;app.classList.remove('back','fromR','fromL','enter')},{passive:true});
+app.addEventListener('touchstart',e=>{if(!sh.hidden||e.touches.length>1||e.target.closest('.chips,.strip,.cbar,.wrow,input,select,textarea'))return;on=true;lock=null;dx=0;sx=e.touches[0].clientX;sy=e.touches[0].clientY;app.classList.remove('back','fromR','fromL','enter')},{passive:true});
 app.addEventListener('touchmove',e=>{if(!on)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
   if(lock===null&&Math.abs(x)+Math.abs(y)>10)lock=Math.abs(x)>Math.abs(y)*1.3?'x':'y';
   if(lock!=='x')return;const i=ORDER.indexOf(tab),edge=(x>0&&i===0)||(x<0&&i===ORDER.length-1);
@@ -415,7 +433,17 @@ function endSwipe(){if(!on)return;on=false;app.classList.remove('drag');if(lock!
   const i=ORDER.indexOf(tab),n=dx<-70?i+1:dx>70?i-1:i;
   if(n!==i&&n>=0&&n<ORDER.length){buzz();go(ORDER[n],true);const b=document.querySelector(`#nav [data-tab="${ORDER[n]}"]`);b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
   else{app.classList.add('back');app.style.transform='';app.style.opacity=''}}
-app.addEventListener('touchend',endSwipe);app.addEventListener('touchcancel',endSwipe);
+app.addEventListener('touchend',endSwipe);
+let rs=null;
+app.addEventListener('touchstart',e=>{const r=e.target.closest('.wrow');if(!r||!sh.hidden||e.touches.length>1)return;rs={r,x:e.touches[0].clientX,y:e.touches[0].clientY,dx:0,lock:null};r.style.transition='none'},{passive:true});
+app.addEventListener('touchmove',e=>{if(!rs)return;const x=e.touches[0].clientX-rs.x,y=e.touches[0].clientY-rs.y;
+  if(rs.lock===null&&Math.abs(x)+Math.abs(y)>8)rs.lock=Math.abs(x)>Math.abs(y)*1.3?'x':'y';if(rs.lock!=='x')return;
+  rs.dx=x;rs.r.style.transform=`translateX(${x}px)`;rs.r.dataset.sw=x>40?'done':x<-40?'del':''},{passive:true});
+function endRow(){if(!rs)return;const {r,dx,lock}=rs;rs=null;r.style.transition='';r.style.transform='';r.dataset.sw='';if(lock!=='x')return;
+  const id=r.dataset.id,w=S.wish.find(x=>x.id===id);if(!w)return;
+  if(dx>80){w.done=!w.done;buzz();save();paint(false);toast(w.done?'Куплено ✓':'Снова в вишлисте')}
+  else if(dx<-80){const i=S.wish.indexOf(w);S.wish.splice(i,1);buzz();save();paint(false);toastUndo('Удалено',()=>{S.wish.splice(Math.min(i,S.wish.length),0,w);save();paint(false)})}}
+app.addEventListener('touchend',endRow);app.addEventListener('touchcancel',endRow);app.addEventListener('touchcancel',endSwipe);
 
 const sh=$('#sheet');
 function openSheet(h){$('#shb').innerHTML=h;sh.hidden=false;document.body.style.overflow='hidden';try{tg&&tg.BackButton.show()}catch(e){}}
@@ -427,8 +455,8 @@ const colorPick=v=>`<div class="cols">${COLORS.map(c=>`<label title="${c[1]}"><i
 function itemSheet(id){
   const i=S.items.find(x=>x.id===id)||{name:'',cat:'top',color:'black',photo:''};
   openSheet(`<h2>${id?'Вещь':'Новая вещь'}</h2><form class="f" id="fItem" data-id="${esc(id||'')}">
-  <label>Фото<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev">${i.photo?`<img src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div><input type="file" accept="image/*" id="file"></div></label>
-  <input type="hidden" name="photo" value="${esc(i.photo||'')}">
+  <label>Фото<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev">${i.photo?`<img src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div><div style="display:grid;gap:8px"><input type="file" accept="image/*" id="file"><button type="button" class="btn" data-act="rmbg">Убрать фон</button></div></div></label>
+  <input type="hidden" name="photo" value="${esc(i.photo||'')}"><input type="hidden" name="cut" value="${i.cut?1:''}">
   <label>Название<input name="name" required maxlength="60" value="${esc(i.name)}" placeholder="Например, льняная рубашка"></label>
   <label>Категория<select name="cat">${opts(CATS,i.cat)}</select></label><label>Цвет${colorPick(i.color)}</label>
   <div class="row">${id?`<button type="button" class="btn danger" data-act="itemdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
@@ -452,7 +480,7 @@ function wishSheet(id){
   <label>Категория — для подбора<select name="cat"><option value="">Не указана</option>${opts(CATS,w.cat)}</select></label><label>Цвет${colorPick(w.color)}</label>
   <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
 }
-function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы тайная бронь подарков работала, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
+function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков, лайки и вопросы «брать?» подписывались правильно, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
 async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
   btn.disabled=true;btn.textContent='Ищу…';
   try{const j=await rpc('fetch_meta',{p_url:url});if(!j||j.error)throw new Error(j&&j.error);
@@ -461,6 +489,45 @@ async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();i
     toast(j.title?'Готово':'Магазин не отдал данные — заполните вручную')}
   catch(e){toast('Не получилось прочитать ссылку — заполните вручную')}
   finally{btn.disabled=false;btn.textContent='Заполнить'}}
+const nm=i=>esc(S.people[i]||'');
+const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'только что':m<60?m+' мин назад':m<1440?Math.round(m/60)+' ч назад':new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})};
+function toastUndo(msg,fn){const t=$('#toast');t.innerHTML=esc(msg)+' <button class="tb">Вернуть</button>';t.hidden=false;t.querySelector('.tb').onclick=()=>{fn();t.hidden=true};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4000)}
+function needMe(){if(ME===null){askMe();return true}return false}
+/* лайки и комментарии к образам */
+const likesOf=id=>S.social.filter(x=>x.k==='like'&&x.ref===id);
+const cmtsOf=id=>S.social.filter(x=>x.k==='c'&&x.ref===id).sort((a,b)=>a.at-b.at);
+function cmtSheet(id){const o=S.outfits.find(x=>x.id===id);if(!o)return;const its=o.ids.map(i=>S.items.find(x=>x.id===i)).filter(Boolean),cs=cmtsOf(id);
+  openSheet(`<h2>${esc(o.name)}</h2><div class="strip">${its.map(thumb).join('')}</div>
+  <div class="cmts">${cs.length?cs.map(c=>`<div class="cm ${c.by===ME?'me':''}"><b>${nm(c.by)}</b><span>${esc(c.text)}</span><small>${ago(c.at)}${c.by===ME?` · <button class="lnk" data-act="cmtdel" data-id="${esc(c.id)}">удалить</button>`:''}</small></div>`).join(''):'<p class="note">Комментариев пока нет — напишите первым.</p>'}</div>
+  <form class="f cmf" id="fCmt" data-id="${esc(id)}"><input name="text" required maxlength="300" autocomplete="off" placeholder="Например, бери это на свидание"><button class="btn pri">Отправить</button></form>`)}
+/* оцени покупку */
+function askCard(){
+  const recent=S.asks.filter(a=>Date.now()-a.at<7*864e5).sort((a,b)=>b.at-a.at);
+  const forMe=ME===null?[]:recent.filter(a=>a.by!==ME&&!a.v);
+  const mineA=ME===null?[]:recent.filter(a=>a.by===ME);
+  const pic=a=>a.photo?`<img src="${esc(a.photo)}" alt="">`:`<div class="noph">фото загружается…</div>`;
+  return `<div class="card panel ask" style="margin-bottom:12px"><div class="askh"><h2>Оцени покупку</h2><button class="btn pri" data-act="ask">📸 Брать?</button></div>
+   ${forMe.map(a=>`<div class="aq"><div class="aph">${pic(a)}</div><div class="at"><b>${nm(a.by)} спрашивает: брать?</b>${a.text?`<span>«${esc(a.text)}»</span>`:''}${a.price?`<span class="pr">${rub(a.price)}</span>`:''}<small>${ago(a.at)}</small>
+     <div class="rowb" style="margin:8px 0 0"><button class="btn pri" data-act="vote" data-id="${esc(a.id)}|1">Бери 👍</button><button class="btn" data-act="vote" data-id="${esc(a.id)}|-1">Не надо 👎</button></div></div></div>`).join('')}
+   ${mineA.map(a=>`<div class="aq sm"><div class="aph">${pic(a)}</div><div class="at"><b>${a.text?esc(a.text):'Без комментария'}</b><span class="${a.v?(a.v.val>0?'yes':'no'):''}">${a.v?`${nm(a.v.by)}: ${a.v.val>0?'бери 👍':'не надо 👎'}`:'ждёт ответа…'}</span><small>${ago(a.at)} · <button class="lnk" data-act="askdel" data-id="${esc(a.id)}">удалить</button></small></div></div>`).join('')}
+   ${!forMe.length&&!mineA.length?'<p style="margin:6px 0 0">Сфотографируйте вещь в примерочной — вторая половинка ответит «бери» или «не надо».</p>':''}</div>`;
+}
+/* удаление фона */
+let BGR=null;
+async function removeBg(btn){
+  const f=btn.closest('form'),src=f.photo.value;if(!src){toast('Сначала выберите фото');return}
+  btn.disabled=true;const lbl=t=>btn.textContent=t;lbl('Загружаю…');
+  try{
+    if(!BGR)BGR=await import('https://esm.sh/@imgly/background-removal@1.7.0');
+    const blob=await (await fetch(src)).blob();
+    const out=await BGR.removeBackground(blob,{model:'isnet_quint8',output:{format:'image/png'},progress:(k,c,t)=>{if(t)lbl(k.includes('fetch')?`Модель ${Math.round(c/t*100)}%`:'Обрабатываю…')}});
+    const url=URL.createObjectURL(out),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
+    const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    let d=c.toDataURL('image/webp',.85);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');
+    f.photo.value=d;f.cut.value='1';$('#prev').innerHTML=`<img class="cut" src="${esc(d)}" alt="">`;toast('Фон убран ✨')
+  }catch(e){toast('Не получилось убрать фон — попробуйте другое фото')}
+  finally{btn.disabled=false;lbl('Убрать фон')}
+}
 const okSet=s=>s.every((a,i)=>s.slice(i+1).every(b=>comp(a.color,b.color)));
 function randomLook(){
   const its=mine(S.items),by=c=>its.filter(i=>i.cat===c);
@@ -478,7 +545,7 @@ function showRandom(){
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
 document.addEventListener('change',async e=>{
-  if(e.target.id==='file'&&e.target.files[0]){try{const d=await shrink(e.target.files[0]);document.querySelector('#fItem [name=photo]').value=d;$('#prev').innerHTML=`<img src="${esc(d)}" alt="">`}catch(err){toast('Не получилось открыть фото')}}
+  if(e.target.id==='file'&&e.target.files[0]){try{const d=await shrink(e.target.files[0]);const fi=document.querySelector('#fItem [name=photo]')||document.querySelector('#fAsk [name=photo]');fi.value=d;const fc=document.querySelector('#fItem [name=cut]');if(fc)fc.value='';$('#prev').innerHTML=`<img src="${esc(d)}" alt="">`}catch(err){toast('Не получилось открыть фото')}}
   if(e.target.id==='pickSel'){pickId=e.target.value;paint(false)}
 });
 document.addEventListener('click',e=>{
@@ -497,6 +564,16 @@ document.addEventListener('click',e=>{
   else if(a==='datedel'){S.dates=S.dates.filter(x=>x.id!==id);save();closeSheet();paint(false)}
   else if(a==='me'){setMe(+id);S.who=+id;closeSheet();save();chrome();paint(false)}
   else if(a==='fillurl'){fillUrl(b)}
+  else if(a==='like'){if(needMe())return;const lid='l_'+id+'_'+ME,ex=S.social.find(x=>x.id===lid);if(ex)S.social=S.social.filter(x=>x.id!==lid);else S.social.push({id:lid,k:'like',ref:id,by:ME,at:Date.now()});buzz();save();paint(false)}
+  else if(a==='cmts'){if(needMe())return;cmtSheet(id)}
+  else if(a==='cmtdel'){const c=S.social.find(x=>x.id===id);S.social=S.social.filter(x=>x.id!==id);save();cmtSheet(c&&c.ref)}
+  else if(a==='ask'){if(needMe())return;openSheet(`<h2>Брать?</h2><form class="f" id="fAsk"><label>Фото вещи<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev"><span style="font-size:28px">📸</span></div><input type="file" accept="image/*" id="file" required></div></label>
+    <input type="hidden" name="photo"><label>Комментарий<input name="text" maxlength="140" placeholder="Например, сидит норм? цвет мой?"></label><label>Цена, ₽<input name="price" type="number" min="0" inputmode="numeric"></label>
+    <div class="row"><span></span><button class="btn pri">Спросить</button></div></form>`)}
+  else if(a==='vote'){if(needMe())return;const [aid,v]=id.split('|'),q=S.asks.find(x=>x.id===aid);if(q){q.v={by:ME,val:+v,at:Date.now()};buzz();save();paint(false);toast(+v>0?'Ответ: бери 👍':'Ответ: не надо 👎')}}
+  else if(a==='askdel'){S.asks=S.asks.filter(x=>x.id!==id);save();paint(false)}
+  else if(a==='askshare'){const txt='Оцени покупку 👀 Открой «Наш шкаф»';if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+BOT+'/'+APPN)+'&text='+encodeURIComponent(txt))}catch(err){}}closeSheet()}
+  else if(a==='rmbg'){removeBg(b)}
   else if(a==='fcat'){fcat=id;paint(false)}
   else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
   else if(a==='item')itemSheet(id);
@@ -520,7 +597,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,d=new FormData(f),id=f.dataset.id;
-  if(f.id==='fItem'){const v={name:d.get('name').trim(),cat:d.get('cat'),color:d.get('color')||'black',photo:d.get('photo')||''};
+  if(f.id==='fItem'){const v={name:d.get('name').trim(),cat:d.get('cat'),color:d.get('color')||'black',photo:d.get('photo')||'',cut:d.get('cut')?1:0};
     const ex=S.items.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.items.push(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));}
   else if(f.id==='fLook'){const v={name:d.get('name').trim(),occ:d.get('occ').trim(),ids:d.getAll('ids')};
     const ex=S.outfits.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.outfits.unshift(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));if(tab!=='looks'){closeSheet();save();go('looks');return}}
@@ -528,6 +605,9 @@ document.addEventListener('submit',e=>{
     const ex=S.wish.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.wish.push(Object.assign({id:uid(),owner:S.who,done:false},v));}
   else if(f.id==='fProf'){const P=S.prof[S.who];SZ.forEach(([k])=>P[k]=(d.get(k)||'').trim());P.m=Date.now()}
   else if(f.id==='fDate'){const v={title:d.get('title').trim(),date:d.get('date'),who:+d.get('who')};const ex=S.dates.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.dates.push(Object.assign({id:uid()},v))}
+  else if(f.id==='fCmt'){if(needMe())return;const t=(d.get('text')||'').trim();if(!t)return;S.social.push({id:uid(),k:'c',ref:id,by:ME,text:t,at:Date.now()});buzz();save();cmtSheet(id);paint(false);return}
+  else if(f.id==='fAsk'){const p=d.get('photo');if(!p){toast('Добавьте фото');return}S.asks.push({id:uid(),by:ME,photo:p,text:(d.get('text')||'').trim(),price:d.get('price')||'',at:Date.now(),v:null});buzz();save();paint(false);
+    openSheet(`<h2>Вопрос отправлен</h2><p class="note">${nm(1-ME)} увидит его на «Обзоре». Можно написать в чат, чтобы заметили быстрее.</p><div class="row"><button class="btn" data-act="closesheet">Готово</button>${tg?'<button class="btn pri" data-act="askshare">Сказать в чате</button>':''}</div>`);return}
   else if(f.id==='fNames'){S.people=[d.get('p0').trim(),d.get('p1').trim()];S.pm=Date.now();chrome()}
   else if(f.id==='fJoin'){const c=d.get('code').trim().replace(/^.*startapp=p_/,'').replace(/^p_/,'');if(!/^[A-Za-z0-9]{20,64}$/.test(c)){toast('Код не похож на код пары');return}closeSheet();setPair(c);toast('Готово — гардероб общий');return}
   buzz();save();closeSheet();paint(false);
