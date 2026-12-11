@@ -439,7 +439,7 @@ function vWish(){
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
   const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
   const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
-  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="wbsearch">🔎 WB</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
   (ws.length?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+
   (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
   (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
