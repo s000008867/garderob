@@ -259,7 +259,7 @@ function pairCard(){
   return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>${st}</p></div>`;
 }
 function pairAct(a,id){
-  if(a==='pairnew'){if(ME===null)setMe(S.who);setPair(newCode());regTg();pairAct('pairinvite')}
+  if(a==='pairnew'){if(ME===null)setMe(S.who);setPair(newCode());pairAct('pairinvite')}
   else if(a==='pairmenu'){const t=SY.at?'Синхронизировано в '+new Date(SY.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Подключаемся…';
     openSheet(`<h2>Общий гардероб</h2><p class="note">${t}</p><div class="row"><button class="btn" data-act="pairoff">Отключить</button><button class="btn pri" data-act="pairinvite">Пригласить</button></div>`)}
   else if(a==='pairinvite')openSheet(`<h2>Пригласить в пару</h2><p class="note">Отправьте ссылку в ваш чат. Когда вторая половинка откроет её, у вас будет общий гардероб, образы и вишлист.</p>
@@ -358,10 +358,9 @@ function nextDate(d){const t=new Date();t.setHours(0,0,0,0);const [y,m,dd]=Strin
 function datesCard(){
   const ds=S.dates.filter(d=>d.date).map(d=>[d,...nextDate(d.date)]).sort((a,b)=>a[2]-b[2]);
   const whoTxt=d=>d.who===2?'общая':S.people[d.who];
-  const notifyBtn=tg&&ME!==null&&!(S.prof[ME]||{}).notify?`<button class="btn" data-act="notify">Напоминать в Telegram</button>`:'';
-  return `<div class="card panel"><h2>Важные даты</h2><p>Дни рождения и годовщины — бот напомнит за неделю и за день</p>
+  return `<div class="card panel"><h2>Важные даты</h2><p>Дни рождения и годовщины — с отсчётом дней</p>
    ${ds.map(([d,n,left])=>`<button class="drow" data-act="date" data-id="${esc(d.id)}"><span class="dd"><b>${n.getDate()}</b><small>${n.toLocaleDateString('ru-RU',{month:'short'})}</small></span><span class="dt"><b>${esc(d.title)}</b><small>${esc(whoTxt(d))}</small></span><span class="dl ${left<=7?'hot':''}">${left===0?'сегодня':left===1?'завтра':'через '+plural(left,'день','дня','дней')}</span></button>`).join('')}
-   <div class="rowb" style="margin:10px 0 0"><button class="btn pri" data-act="date">+ Дата</button>${notifyBtn}</div></div>`;
+   <div class="rowb" style="margin:10px 0 0"><button class="btn pri" data-act="date">+ Дата</button></div></div>`;
 }
 const useful=(w,its)=>its.filter(i=>(NEEDS[w.cat]||[]).includes(i.cat)&&comp(i.color,w.color)).length;
 function vShop(){
@@ -453,8 +452,7 @@ function wishSheet(id){
   <label>Категория — для подбора<select name="cat"><option value="">Не указана</option>${opts(CATS,w.cat)}</select></label><label>Цвет${colorPick(w.color)}</label>
   <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
 }
-function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков и напоминания работали, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
-function regTg(){try{const u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&ME!==null&&S.prof[ME].tg!==u.id){S.prof[ME].tg=u.id;S.prof[ME].m=Date.now();save()}}catch(e){}}
+function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы тайная бронь подарков работала, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
 async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
   btn.disabled=true;btn.textContent='Ищу…';
   try{const r=await fetch(SB.url+'/functions/v1/fetch-meta',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({url})});
@@ -496,11 +494,9 @@ document.addEventListener('click',e=>{
     <label>Что за дата<input name="title" required maxlength="60" value="${esc(d.title)}" placeholder="Например, день рождения"></label>
     <label>Дата<input name="date" type="date" required value="${esc(d.date)}"></label>
     <label>Чья<select name="who">${opts([['0',S.people[0]],['1',S.people[1]],['2','Общая']],String(d.who))}</select></label>
-    <p class="note">Бот напомнит второму за неделю и за день — со ссылкой на вишлист. Об общих датах — обоим.</p>
     <div class="row">${id?`<button type="button" class="btn danger" data-act="datedel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`)}
   else if(a==='datedel'){S.dates=S.dates.filter(x=>x.id!==id);save();closeSheet();paint(false)}
-  else if(a==='notify'){if(ME===null){askMe();return}const done=ok=>{if(ok){S.prof[ME].notify=1;S.prof[ME].m=Date.now();regTg();save();paint(false);toast('Напоминания включены')}else toast('Без разрешения бот не сможет писать')};try{tg.requestWriteAccess(done)}catch(err){done(true)}}
-  else if(a==='me'){setMe(+id);S.who=+id;closeSheet();regTg();save();chrome();paint(false)}
+  else if(a==='me'){setMe(+id);S.who=+id;closeSheet();save();chrome();paint(false)}
   else if(a==='fillurl'){fillUrl(b)}
   else if(a==='fcat'){fcat=id;paint(false)}
   else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
@@ -544,7 +540,6 @@ if(SB_OK){
   const m=/^p_([A-Za-z0-9]{20,64})$/.exec(sp);
   if(m&&m[1]!==PCODE)openSheet(`<h2>Общий гардероб</h2><p class="note">Вас пригласили в общий гардероб. Ваши вещи, образы и вишлист объединятся с общими — ничего не потеряется.</p><div class="row"><button class="btn" data-act="closesheet">Не сейчас</button><button class="btn pri" data-act="pairyes" data-id="${m[1]}">Присоединиться</button></div>`);
   if(PCODE&&ME===null&&!m)setTimeout(()=>{if(sh.hidden)askMe()},600);
-  regTg();
   sync();setInterval(()=>{if(!document.hidden)sync()},8000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 }
