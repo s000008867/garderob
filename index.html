@@ -162,6 +162,76 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 </style>
 <div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
 <div class="toast" id="toast" hidden></div>
+<style>
+.intro{position:fixed;inset:0;z-index:40;background:#000;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:opacity .45s,transform .45s}
+.intro[hidden]{display:none}.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.iw{max-width:560px;margin:0 auto;padding:calc(56px + env(safe-area-inset-top)) 16px 130px}
+.intro h1{font-size:clamp(48px,14vw,64px);font-weight:800;letter-spacing:-.03em;text-align:center;margin:0 0 14px;animation:iup .6s both}
+.intro .lead{font-size:clamp(20px,5.4vw,24px);font-weight:600;line-height:1.3;text-align:center;margin:0 auto 34px;max-width:440px;animation:iup .6s .08s both}
+.intro .more{text-align:center;color:#8a8a8f;font-weight:600;font-size:18px;margin:0 0 14px;animation:iup .6s .16s both}
+.ig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ixc{border-radius:28px;padding:12px 14px 18px;color:#111;display:flex;flex-direction:column;animation:iup .6s both}
+.ixc svg{width:100%;height:auto;display:block;margin-bottom:8px;animation:bob 4s ease-in-out infinite}
+.ixc:nth-child(2n) svg{animation-delay:-2s}
+.ixc b{font-size:clamp(18px,5vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.ixc span{font-size:clamp(13px,3.6vw,15px);font-weight:600;color:rgba(0,0,0,.5);line-height:1.25;margin-top:6px}
+.ibar{position:fixed;left:0;right:0;bottom:0;padding:40px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 45%)}
+.ibar button{display:block;width:100%;max-width:560px;margin:0 auto;min-height:60px;border:0;border-radius:30px;background:#fff;color:#000;font:700 19px Inter,system-ui,sans-serif}
+.ibar button:active{transform:scale(.98)}
+@keyframes iup{from{opacity:0;transform:translateY(18px)}}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+</style>
+<div class="intro" id="intro" hidden>
+ <div class="iw">
+  <h1>Привет!</h1>
+  <p class="lead">Это «Наш шкаф» — гардероб, образы и вишлист на двоих</p>
+  <p class="more">А ещё это:</p>
+  <div class="ig">
+   <div class="ixc" style="background:#dcfb5a;animation-delay:.2s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><radialGradient id="ih1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffc2d8"/><stop offset=".45" stop-color="#ff5b93"/><stop offset="1" stop-color="#c3134f"/></radialGradient><filter id="is1" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5d7a00" flood-opacity=".35"/></filter><filter id="ib1"><feGaussianBlur stdDeviation="4"/></filter></defs>
+     <path filter="url(#is1)" fill="url(#ih1)" d="M80 120C32 90 16 64 16 44 16 24 31 12 49 12c14 0 25 8 31 19 6-11 17-19 31-19 18 0 33 12 33 32 0 20-16 46-64 76Z"/>
+     <ellipse cx="52" cy="38" rx="18" ry="10" fill="#fff" opacity=".55" filter="url(#ib1)" transform="rotate(-25 52 38)"/></svg>
+    <b>Вишлист</b><span>Ссылка из магазина — и хотелка уже с ценой и фото</span>
+   </div>
+   <div class="ixc" style="background:#fff;animation-delay:.28s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><linearGradient id="ih2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99dff"/><stop offset="1" stop-color="#4b37d6"/></linearGradient><filter id="is2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#3b2aa8" flood-opacity=".3"/></filter></defs>
+     <g filter="url(#is2)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="url(#ih2)" stroke-width="14" d="M66 30a14 14 0 1 1 28 0c0 12-14 14-14 24L22 96c-8 6-4 16 6 16h104c10 0 14-10 6-16L80 54"/>
+     <path stroke="#fff" stroke-opacity=".55" stroke-width="3" d="M70 27a10 10 0 0 1 18-4M30 98l44-32"/></g></svg>
+    <b>Гардероб</b><span>Все вещи с фото — фон убирается в одно касание</span>
+   </div>
+   <div class="ixc" style="background:#cbbcff;animation-delay:.36s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><filter id="is3" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#4a2fa0" flood-opacity=".35"/></filter></defs>
+     <g filter="url(#is3)">
+      <path d="M24 92v14a44 14 0 0 0 88 0V92Z" fill="#d6551d"/><ellipse cx="68" cy="92" rx="44" ry="14" fill="#ff7a3d"/>
+      <path d="M48 66v14a44 14 0 0 0 88 0V66Z" fill="#119c8c"/><ellipse cx="92" cy="66" rx="44" ry="14" fill="#28d1bb"/>
+      <path d="M30 40v14a44 14 0 0 0 88 0V40Z" fill="#d7a800"/><ellipse cx="74" cy="40" rx="44" ry="14" fill="#ffd23f"/>
+      <ellipse cx="62" cy="36" rx="18" ry="4" fill="#fff" opacity=".5"/></g></svg>
+    <b>Образы</b><span>Собирайте луки, ставьте ❤️ и пишите комментарии</span>
+   </div>
+   <div class="ixc" style="background:#ffc49a;animation-delay:.44s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><radialGradient id="ih4" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f2f0f5"/><stop offset="1" stop-color="#c9c4d2"/></radialGradient><filter id="is4" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#a2521a" flood-opacity=".35"/></filter></defs>
+     <g filter="url(#is4)"><path fill="url(#ih4)" d="M30 16h100c11 0 20 9 20 20v44c0 11-9 20-20 20H72l-26 20 4-20H30c-11 0-20-9-20-20V36c0-11 9-20 20-20Z"/>
+     <path d="M80 37c11 0 18 6 18 14 0 10-12 11-12 20" fill="none" stroke="#e0306e" stroke-width="10" stroke-linecap="round"/><circle cx="86" cy="86" r="6" fill="#e0306e"/></g></svg>
+    <b>Брать?</b><span>Фото из примерочной — вторая половинка ответит</span>
+   </div>
+   <div class="ixc" style="background:#b9f3da;animation-delay:.52s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><filter id="is5" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1c7a55" flood-opacity=".35"/></filter></defs>
+     <g filter="url(#is5)">
+      <path d="M36 54 80 70v46L36 100Z" fill="#6c5ce7"/><path d="M80 70l44-16v46l-44 16Z" fill="#4b3ad1"/><path d="M36 54 80 38l44 16-44 16Z" fill="#9d90ff"/>
+      <path d="M58 46l44 16v46" fill="none" stroke="#ff5b93" stroke-width="10"/><path d="M102 46 58 62v46" fill="none" stroke="#ff8fb4" stroke-width="10"/>
+      <path d="M80 40c-10-18-30-14-24-4 4 6 16 6 24 4Zm0 0c10-18 30-14 24-4-4 6-16 6-24 4Z" fill="#ff5b93"/></g></svg>
+    <b>Тайные подарки</b><span>Бронируйте подарки из вишлиста — это секрет</span>
+   </div>
+   <div class="ixc" style="background:#fff;animation-delay:.6s">
+    <svg viewBox="0 0 160 130" aria-hidden="true"><defs><radialGradient id="ia" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffb3c9"/><stop offset="1" stop-color="#e0306e"/></radialGradient><radialGradient id="ib" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#b8d6ff"/><stop offset="1" stop-color="#2f6fe0"/></radialGradient><radialGradient id="ic" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#f0b400"/></radialGradient><filter id="is6" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity=".2"/></filter></defs>
+     <g filter="url(#is6)"><circle cx="58" cy="78" r="34" fill="url(#ib)"/><circle cx="104" cy="80" r="30" fill="url(#ic)"/><circle cx="82" cy="44" r="30" fill="url(#ia)"/></g></svg>
+    <b>Подбор</b><span>Подскажет, что надеть и что докупить к вещи</span>
+   </div>
+  </div>
+ </div>
+ <div class="ibar"><button id="introGo">Начать</button></div>
+</div>
+
 
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
@@ -616,6 +686,9 @@ document.addEventListener('submit',e=>{
   buzz();save();closeSheet();paint(false);
 });
 render();app.classList.add('enter');
+{const IK='wardrobe2.intro',el=$('#intro');let seen=false;try{seen=!!localStorage.getItem(IK)}catch(e){}
+ if(!seen){el.hidden=false;document.body.style.overflow='hidden'}
+ $('#introGo').addEventListener('click',()=>{try{localStorage.setItem(IK,'1')}catch(e){}buzz();el.classList.add('out');document.body.style.overflow='';setTimeout(()=>{el.hidden=true},450)})}
 cloudPull(()=>{render()});
 if(SB_OK){
   let sp='';try{sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param||''}catch(e){}
