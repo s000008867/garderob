@@ -4,7 +4,7 @@ declare r extensions.http_response; v text; j jsonb;
 begin
   if length(coalesce(p_q,'')) < 2 then return '[]'::jsonb; end if;
   perform extensions.http_set_curlopt('CURLOPT_TIMEOUT', '7');
-  foreach v in array array['v13','v9','v7','v5','v4'] loop
+  foreach v in array array['v4','v5','v9','v13'] loop
     begin
       r := extensions.http_get('https://search.wb.ru/exactmatch/ru/common/' || v ||
         '/search?ab_testing=false&appType=1&curr=rub&dest=-1257786&lang=ru&page=' || greatest(1, least(p_page, 10)) ||

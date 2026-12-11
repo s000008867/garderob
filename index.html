@@ -616,7 +616,7 @@ window.wbNext=img=>{const id=+img.dataset.id,tried=(img.dataset.t||'').split(','
   const n=order.find(b=>b<=70&&!tried.includes(b));if(!n||tried.length>24){img.removeAttribute('src');img.dataset.dead=1;return}
   tried.push(n);img.dataset.t=tried.join(',');img.src=wbImg(id,n)};
 async function wbSearch(q,page){
-  const vs=WBV?[WBV]:['v13','v9','v7','v5','v4'];
+  const vs=WBV?[WBV]:['v4','v5','v9'];
   for(const v of vs){try{const r=await fetch(`https://search.wb.ru/exactmatch/ru/common/${v}/search?ab_testing=false&appType=1&curr=rub&dest=-1257786&lang=ru&page=${page}&query=${encodeURIComponent(q)}&resultset=catalog&sort=popular&spp=30`);
     if(!r.ok)continue;const j=await r.json(),ps=(j.data&&j.data.products)||j.products;
     if(ps&&ps.length){WBV=v;return ps.slice(0,40).map(p=>({id:p.id,name:p.name,brand:p.brand,price:((p.sizes&&p.sizes[0]&&p.sizes[0].price&&p.sizes[0].price.product)||p.salePriceU||0)/100}))}}catch(e){}}
