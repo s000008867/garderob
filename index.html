@@ -481,10 +481,10 @@ function wishSheet(id){
   <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
 }
 function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков, лайки и вопросы «брать?» подписывались правильно, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
-async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
+async function fillUrl(btn,auto){const f=btn.closest('form'),url=(f.url.value.match(/https?:\/\/\S+/)||[''])[0];if(url&&url!==f.url.value)f.url.value=url;if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
   btn.disabled=true;btn.textContent='Ищу…';
   try{const j=await rpc('fetch_meta',{p_url:url});if(!j||j.error)throw new Error(j&&j.error);
-    if(j.title)f.name.value=String(j.title).slice(0,120);if(j.price)f.price.value=Math.round(+j.price);
+    if(j.title&&!(auto&&f.name.value.trim()))f.name.value=String(j.title).slice(0,120);if(j.price&&!(auto&&f.price.value))f.price.value=Math.round(+j.price);
     if(j.image){f.img.value=j.image;$('#wprev').innerHTML=`<img class="wimg big" src="${esc(j.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`}
     toast(j.title?'Готово':'Магазин не отдал данные — заполните вручную')}
   catch(e){toast('Не получилось прочитать ссылку — заполните вручную')}
@@ -544,6 +544,9 @@ function showRandom(){
 }
 function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
 
+let auT,lastU='';
+document.addEventListener('input',e=>{const t=e.target;if(t.name!=='url'||!t.closest('#fWish'))return;const u=t.value.trim();
+  if(!/^https?:\/\/\S+\.\S+/.test(u)||u===lastU)return;clearTimeout(auT);auT=setTimeout(()=>{lastU=u;const b=t.closest('form').querySelector('[data-act=fillurl]');if(b&&!b.disabled)fillUrl(b,true)},500)});
 document.addEventListener('change',async e=>{
   if(e.target.id==='file'&&e.target.files[0]){try{const d=await shrink(e.target.files[0]);const fi=document.querySelector('#fItem [name=photo]')||document.querySelector('#fAsk [name=photo]');fi.value=d;const fc=document.querySelector('#fItem [name=cut]');if(fc)fc.value='';$('#prev').innerHTML=`<img src="${esc(d)}" alt="">`}catch(err){toast('Не получилось открыть фото')}}
   if(e.target.id==='pickSel'){pickId=e.target.value;paint(false)}
