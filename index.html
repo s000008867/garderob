@@ -455,7 +455,7 @@ function wishSheet(id){
 function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы тайная бронь подарков работала, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
 async function fillUrl(btn){const f=btn.closest('form'),url=f.url.value.trim();if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
   btn.disabled=true;btn.textContent='Ищу…';
-  try{const r=await fetch(SB.url+'/functions/v1/fetch-meta',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({url})});
+  try{const r=await fetch(SB.url+'/functions/v1/quick-processor',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key},body:JSON.stringify({url})});
     const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);
     if(j.title)f.name.value=String(j.title).slice(0,120);if(j.price)f.price.value=Math.round(+j.price);
     if(j.image){f.img.value=j.image;$('#wprev').innerHTML=`<img class="wimg big" src="${esc(j.image)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`}
