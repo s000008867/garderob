@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гардероб на двоих</title>
+<meta name="claude:search" content="Мини-приложение для Telegram на двоих: обзор с градиентной карточкой и графиками, гардероб, конструктор образов, вишлист и подбор покупок. Меню-таблетки сверху, светлая и тёмная тема с круговым переходом, разделы появляются из размытия. Похоже на дашборд-приложение и вишлист в стиле современного финтеха.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: чистый дашборд, спокойный и дорогой, как на референсе
+   IDEA: личный «кабинет» гардероба — сводка, карточки, графики
+   PICTURE: розовая градиентная карточка и кольцевая диаграмма гардероба
+   COLOUR/TYPE: светло-серый фон, белые карточки, чёрные таблетки, малиновый акцент; Inter
+   LAYOUT: шапка, меню-таблетки, раздел появляется из размытия */
+:root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#121214;--mut:#71717a;--line:#e7e7ec;--pill:#121214;--pillink:#fff;--acc:#e0306e;--soft:#f6f6f9}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0e;--card:#16161b;--ink:#f3f3f6;--mut:#9b9ba6;--line:#26262e;--pill:#f3f3f6;--pillink:#121214;--acc:#ff4f8b;--soft:#1d1d23}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:transform .2s}
+.btn.pri{background:var(--pill);border-color:var(--pill);color:var(--pillink)}.btn:active{transform:scale(.97)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){animation:reveal .65s cubic-bezier(.65,0,.35,1)}
+@keyframes reveal{from{clip-path:circle(0 at var(--x,90%) var(--y,40px))}to{clip-path:circle(160% at var(--x,90%) var(--y,40px))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px max(4vw,14px) 10px;max-width:1000px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:5px 14px 5px 5px;font-weight:700}
+.logo i{width:34px;height:34px;border-radius:50%;background:conic-gradient(#e0306e,#6c5ce7,#10b981,#f59e0b,#e0306e);display:grid;place-items:center}
+.logo i::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--card)}
+.tools{display:flex;gap:6px;align-items:center}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.who{display:flex;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:3px}
+.who button{min-height:38px;padding:0 13px;border:0;border-radius:20px;background:none;font-weight:600;font-size:14px;transition:background .25s,color .25s}
+.who button[aria-pressed=true]{background:var(--pill);color:var(--pillink)}
+.navw{position:sticky;top:0;z-index:4;background:linear-gradient(var(--bg) 70%,transparent);padding:6px max(4vw,14px) 10px}
+.nav{max-width:1000px;margin:0 auto;display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:4px;overflow-x:auto;scrollbar-width:none}
+.nav button{flex:none;min-height:40px;padding:0 15px;border:0;border-radius:22px;background:none;font-weight:500;font-size:14px;color:var(--mut);transition:background .3s,color .3s}
+.nav button[aria-current=page]{background:var(--pill);color:var(--pillink);font-weight:600}
+</style>
+<header class="top">
+  <div class="logo"><i></i>Гардероб</div>
+  <div class="tools">
+    <button class="ic" id="theme" aria-label="Сменить тему"></button>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<div class="navw"><nav class="nav" id="nav">
+  <button data-tab="home">Обзор</button><button data-tab="wardrobe">Гардероб</button><button data-tab="looks">Образы</button><button data-tab="wish">Вишлист</button><button data-tab="shop">Подбор</button>
+</nav></div>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:6px max(4vw,14px) 60px}
+main.enter{animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}
+main.fromR{animation:fromR .45s cubic-bezier(.2,.8,.2,1)}main.fromL{animation:fromL .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fromR{from{opacity:0;filter:blur(8px);transform:translateX(60px)}}@keyframes fromL{from{opacity:0;filter:blur(8px);transform:translateX(-60px)}}
+main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;z-index:3;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.hint i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s,background .3s}.hint i.on{width:18px;background:var(--ink)}
+.sk{border-radius:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;filter:blur(1px)}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(127,127,140,.12) 50%,transparent 70%);animation:sh 1s linear infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.hi h1{font-size:clamp(26px,6vw,36px);font-weight:600}.hi p{margin:6px 0 18px;color:var(--mut);font-size:14px}
+.dash{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 78% 20%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 10% 110%,#a3124c,transparent 55%),linear-gradient(135deg,#f25a92,#d81f63 55%,#e94683);box-shadow:0 20px 40px -24px #d81f63}
+.hero .badge{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:5px 12px;border-radius:14px;font-size:12px;font-weight:600}
+.hero .big{font-size:52px;font-weight:700;letter-spacing:-.03em;line-height:1}.hero .big small{font-size:15px;font-weight:500;margin-left:6px;opacity:.85}
+.bar{height:8px;border-radius:4px;background:rgba(255,255,255,.28);overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:4px;transition:width .8s}
+.hero .foot{display:flex;justify-content:space-between;font-size:12px;opacity:.9;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st{padding:14px}.st span{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.st span i{width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.st span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.st b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:8px 0 4px;white-space:nowrap}
+.chg{font-size:12px;color:var(--mut)}.chg em{font-style:normal;font-weight:600;background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:8px;margin-right:4px}
+:root[data-theme=dark] .chg em{background:#14532d;color:#86efac}
+.panel{padding:16px}.panel h2{font-size:16px;font-weight:600}.panel>p{margin:2px 0 12px;color:var(--mut);font-size:13px}
+.donut{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.donut svg{width:150px;height:150px;flex:none}
+.leg{display:grid;gap:6px;font-size:13px;flex:1}.leg div{display:flex;align-items:center;gap:8px}.leg b{margin-left:auto}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.cbar i{box-shadow:inset 0 0 0 1px rgba(127,127,140,.35)}.cbar{display:flex;height:18px;border-radius:9px;overflow:hidden;gap:2px;margin:6px 0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:600;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pill);border-color:var(--pill);color:var(--pillink)}
+.note{font-size:13px;color:var(--mut);margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note button{border:0;background:none;color:var(--acc);font-weight:700;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tag{text-align:start;padding:10px 10px 12px;display:flex;flex-direction:column;gap:5px}
+.ph{aspect-ratio:1;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}.g{width:70%;height:70%}
+.tag b{font-size:14px;line-height:1.25;font-weight:600}.meta{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.add{border:1.5px dashed var(--line);background:none;color:var(--mut);border-radius:20px;font-weight:600;min-height:200px}
+.empty{padding:30px 10px;text-align:center;color:var(--mut)}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.look{padding:14px;margin-bottom:12px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin-bottom:10px}.strip .ph{flex:none;width:72px}
+.look small,.wt small{display:block;color:var(--mut);font-size:12px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.acts .btn{min-height:40px;font-size:13px}
+.wl{padding:4px 14px}
+.wrow{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.wrow:last-child{border:0}
+.wrow.done .wt b{text-decoration:line-through;color:var(--mut)}
+.chk{width:40px;height:40px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:none;display:grid;place-items:center;font-weight:700}
+.chk[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.wt{flex:1;text-align:start;border:0;background:none;padding:4px 0}.wt b{font-weight:600}
+.pr{font-weight:700;white-space:nowrap}.hot{color:var(--acc);font-weight:600}
+.mini{min-height:34px;padding:0 11px;border-radius:17px;border:1px solid var(--line);background:none;font-size:12px;font-weight:600;white-space:nowrap}
+.need{border-top:1px solid var(--line);padding:10px 0}.need:first-of-type{border-top:0}.need h3{margin:0 0 6px;font-size:14px}.need p{margin:0 0 8px;color:var(--mut);font-size:13px}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:12px;margin:0 10px 6px 0;white-space:nowrap}
+select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 12px;font-size:16px}
+.tw{display:grid;gap:12px}
+</style>
+<main id="app"></main>
+<div class="hint" id="hint" aria-hidden="true"></div>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(10,10,14,.45);backdrop-filter:blur(6px);z-index:10;display:flex;align-items:flex-end;justify-content:center;animation:fade .25s}
+.sheet[hidden]{display:none}@keyframes fade{from{opacity:0}}
+.shb{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0;filter:blur(6px)}}
+.shb h2{font-size:20px;font-weight:600;margin-bottom:14px}
+.f{display:grid;gap:14px}.f label{display:grid;gap:5px;font-size:13px;font-weight:600}
+.f input:not([type=checkbox]):not([type=radio]):not([type=file]),.f select{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:400}
+.cols{display:flex;flex-wrap:wrap;gap:8px}.cols input{position:absolute;opacity:0;pointer-events:none}
+.cols span{display:block;width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.cols input:checked+span{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--acc)}.cols input:focus-visible+span{outline:2px solid var(--acc);outline-offset:4px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.pick label{position:relative;font-size:11px;text-align:center;gap:4px}.pick input{position:absolute;opacity:0}
+.pick .ph{border:2px solid transparent}.pick input:checked~.ph{border-color:var(--acc)}.pick input:focus-visible~.ph{outline:2px solid var(--acc)}
+.prev{width:96px;height:96px;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:6px}.danger{color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pill);color:var(--pillink);padding:10px 16px;border-radius:20px;font-size:14px;z-index:20;max-width:90vw;animation:up .3s}
+.toast[hidden]{display:none}
+</style>
+<div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+{
+const tg=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData!==undefined?window.Telegram.WebApp:null;
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+const buzz=()=>{try{tg&&tg.HapticFeedback.impactOccurred('light')}catch(e){}};
+const root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const CATS=[['top','Верх'],['bottom','Низ'],['dress','Платья'],['outer','Верхняя одежда'],['shoes','Обувь'],['acc','Аксессуары']];
+const CATC={top:'#e0306e',bottom:'#6c5ce7',dress:'#f59e0b',outer:'#10b981',shoes:'#3b82f6',acc:'#94a3b8'};
+const COLORS=[['black','Чёрный','#1d1d1f'],['white','Белый','#f6f5f1'],['beige','Бежевый','#d9c3a3'],['grey','Серый','#9b9b9e'],['denim','Джинсовый','#4c6a92'],['navy','Тёмно-синий','#24345e'],['brown','Коричневый','#7a4b2e'],['khaki','Хаки','#7f7b52'],['blue','Голубой','#8fb8e0'],['green','Зелёный','#4f7f55'],['red','Красный','#c8323c'],['pink','Розовый','#f2a6bb'],['burgundy','Бордовый','#6e1f2e'],['yellow','Жёлтый','#e8c547'],['orange','Оранжевый','#e07b39'],['lilac','Сиреневый','#a68cc9']];
+const NEUTRAL=['black','white','beige','grey','denim','navy','brown','khaki'];
+const PAIR={blue:['pink','yellow','lilac','green'],green:['pink','burgundy','orange','lilac'],red:['pink'],pink:['burgundy','lilac','blue','green','red'],yellow:['lilac','blue'],orange:['blue','green'],burgundy:['pink','green'],lilac:['yellow','green','pink','blue']};
+const NEEDS={top:['bottom','shoes','outer'],bottom:['top','shoes','outer'],dress:['shoes','outer','acc'],outer:['top','bottom','dress','shoes'],shoes:['top','bottom','dress'],acc:['top','dress','outer']};
+const GP={top:'M8 3.5 4 6.5l1.8 4 2.2-1v11h8v-11l2.2 1 1.8-4-4-3c-1 1.6-2.4 2.3-4 2.3s-3-.7-4-2.3Z',bottom:'M7 3h10l1.2 18h-4.6L12 9.5 10.4 21H5.8Z',dress:'M9.2 3h5.6l-.9 5 4.6 13H5.5l4.6-13Z',outer:'M8.5 3 3.5 6l.8 14.5H11V8.5L12 6l1 2.5v12h6.7L20.5 6l-5-3L12 6Z',shoes:'M3 18.5V11h4.5l3 3.2 7.6 1.3c1.7.3 2.9 1.2 2.9 2.5v.5Z',acc:'M5 9h14l1 12H4Z'};
+const ICO={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',moon:'<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',
+ hanger:'<svg viewBox="0 0 24 24"><path d="M10 6a2 2 0 1 1 2 2c-.6.2-1 .7-1 1.3V10l8.6 5.4c.8.5.5 1.6-.5 1.6H4.9c-1 0-1.3-1.1-.5-1.6L12 10"/></svg>',grid:'<svg viewBox="0 0 24 24"><path d="M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z"/></svg>',heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6ZM9 8V6.5a3 3 0 0 1 6 0V8"/></svg>'};
+
+const KEY='wardrobe2.v1',TKEY='wardrobe2.theme';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const SAMPLE=()=>({people:['Он','Она'],who:1,sample:true,items:[
+ {id:'s1',name:'Белая рубашка',cat:'top',color:'white',owner:1},{id:'s2',name:'Чёрный топ',cat:'top',color:'black',owner:1},
+ {id:'s3',name:'Голубые джинсы',cat:'bottom',color:'denim',owner:1},{id:'s4',name:'Бежевые брюки',cat:'bottom',color:'beige',owner:1},
+ {id:'s5',name:'Красное платье',cat:'dress',color:'red',owner:1},{id:'s6',name:'Белые кеды',cat:'shoes',color:'white',owner:1},
+ {id:'s7',name:'Тренч',cat:'outer',color:'beige',owner:1},{id:'s8',name:'Серое худи',cat:'top',color:'grey',owner:0},
+ {id:'s9',name:'Чёрные джинсы',cat:'bottom',color:'black',owner:0},{id:'s10',name:'Кроссовки',cat:'shoes',color:'white',owner:0}],
+ outfits:[{id:'o1',name:'Прогулка по городу',occ:'Выходные',ids:['s1','s3','s6','s7'],owner:1}],
+ wish:[{id:'w1',name:'Чёрные лоферы',url:'',price:8900,owner:1,prio:1,done:false,cat:'shoes',color:'black'},{id:'w2',name:'Шёлковый платок',url:'',price:2500,owner:1,prio:0,done:false,cat:'acc',color:'pink'},{id:'w3',name:'Сумка через плечо',url:'',price:6400,owner:1,prio:1,done:true,cat:'acc',color:'brown'}]});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.items))S=SAMPLE();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не хватает места — удалите часть фото')}};
+let theme;try{theme=localStorage.getItem(TKEY)}catch(e){}
+theme=theme||(tg?tg.colorScheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));root.dataset.theme=theme;
+
+let tab='home',fcat='all',pickId='';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cat=k=>CATS.find(c=>c[0]===k)||CATS[0];
+const col=k=>COLORS.find(c=>c[0]===k)||COLORS[0];
+const mine=a=>a.filter(x=>x.owner===S.who);
+const rub=n=>n?Number(n).toLocaleString('ru-RU')+' ₽':'0 ₽';
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)};
+const comp=(a,b)=>!a||!b||a===b||NEUTRAL.includes(a)||NEUTRAL.includes(b)||(PAIR[a]||[]).includes(b)||(PAIR[b]||[]).includes(a);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gsvg=(c,h)=>`<svg viewBox="0 0 24 24" class="g"><path d="${GP[c]||GP.top}" fill="${h}" stroke="rgba(0,0,0,.35)" stroke-width=".6" stroke-linejoin="round"/>${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>':''}</svg>`;
+const thumb=i=>`<div class="ph">${i.photo?`<img src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
+const week=x=>x.t&&Date.now()-x.t<7*864e5;
+
+function vHome(){
+  const its=mine(S.items),ls=mine(S.outfits),ws=mine(S.wish),left=ws.filter(w=>!w.done),done=ws.length-left.length;
+  const pct=ws.length?Math.round(done/ws.length*100):0,h=new Date().getHours();
+  const hello=h<6?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
+  const nw=its.filter(week).length,nl=ls.filter(week).length;
+  const st=(ic,label,val,chg)=>`<div class="card st"><span><i>${ICO[ic]}</i>${label}</span><b>${val}</b><div class="chg">${chg}</div></div>`;
+  const C=2*Math.PI*40;let off=0;
+  const seg=CATS.map(c=>[c,its.filter(i=>i.cat===c[0]).length]).filter(x=>x[1]);
+  const ring=seg.map(([c,n])=>{const l=n/its.length*C,s=`<circle r="40" cx="60" cy="60" fill="none" stroke="${CATC[c[0]]}" stroke-width="16" stroke-dasharray="${l-2} ${C-l+2}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=l;return s}).join('');
+  const cc={};its.forEach(i=>cc[i.color]=(cc[i.color]||0)+1);const cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
+  return `<div class="hi"><h1>${hello}, ${esc(S.people[S.who])}</h1><p>Ваш гардероб, образы и хотелки — в одном месте. <button class="mini" data-act="names">Изменить имена</button></p></div>
+  <div class="dash">
+   <div class="hero"><span class="badge">Гардероб · ${esc(S.people[S.who])}</span>
+    <div><div class="big">${its.length}<small>${plural(its.length,'вещь','вещи','вещей').replace(/^\d+ /,'')}</small></div></div>
+    <div><div class="bar"><i style="width:${pct}%"></i></div><div class="foot"><span>Вишлист закрыт на ${pct}%</span><span>куплено ${done} из ${ws.length}</span></div></div></div>
+   <div class="stats">
+    ${st('hanger','Вещей',its.length,nw?`<em>+${nw}</em>за неделю`:'в гардеробе')}
+    ${st('grid','Образов',ls.length,nl?`<em>+${nl}</em>за неделю`:'собрано')}
+    ${st('heart','Хотелок',left.length,left.filter(w=>w.prio).length+' очень хочу')}
+    ${st('bag','Вишлист',rub(left.reduce((s,w)=>s+(+w.price||0),0)),'осталось купить')}
+   </div>
+   <div class="card panel"><h2>Гардероб по категориям</h2><p>Чего больше, а чего не хватает</p>
+    ${its.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Доли категорий"><circle r="40" cx="60" cy="60" fill="none" stroke="var(--soft)" stroke-width="16"/>${ring}<text x="60" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${its.length}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="var(--mut)">всего</text></svg>
+    <div class="leg">${CATS.map(c=>`<div><i class="dot" style="background:${CATC[c[0]]}"></i>${c[1]}<b>${its.filter(i=>i.cat===c[0]).length}</b></div>`).join('')}</div></div>`:'<p class="empty">Добавьте вещи — появится диаграмма.</p>'}
+   </div>
+   <div class="card panel"><h2>Палитра гардероба</h2><p>Какие цвета вы носите</p>
+    ${cs.length?`<div class="cbar">${cs.map(([k,n])=>`<i style="flex:${n};background:${col(k)[2]}"></i>`).join('')}</div>${cs.slice(0,6).map(([k,n])=>`<span class="sw"><i class="dot" style="background:${col(k)[2]}"></i>${col(k)[1]} · ${n}</span>`).join('')}`:'<p class="empty">Пока пусто.</p>'}
+    <div class="rowb" style="margin:12px 0 0"><button class="btn pri" data-act="random">Случайный образ</button><button class="btn" data-act="item">+ Вещь</button></div>
+   </div>
+  </div>`;
+}
+function vWardrobe(){
+  const all=mine(S.items),its=all.filter(i=>fcat==='all'||i.cat===fcat);
+  return `<div class="chips">${[['all','Все']].concat(CATS).map(c=>`<button class="chip" data-act="fcat" data-id="${c[0]}" aria-pressed="${fcat===c[0]}">${c[1]} ${c[0]==='all'?all.length:all.filter(i=>i.cat===c[0]).length}</button>`).join('')}</div>`+
+  (S.sample?`<p class="note">Здесь примеры вещей — замените их своими. <button data-act="clearsample">Убрать примеры</button></p>`:'')+
+  `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="card tag" data-act="item" data-id="${esc(i.id)}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`;
+}
+function vLooks(){
+  const ls=mine(S.outfits);
+  return `<div class="rowb"><button class="btn pri" data-act="look">+ Новый образ</button><button class="btn" data-act="random">Случайный образ</button></div>`+
+  (ls.length?ls.map(o=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean);
+    return `<article class="card look"><div class="strip">${its.map(thumb).join('')}</div><b>${esc(o.name)}</b><small>${esc(o.occ||'Без повода')} · ${plural(its.length,'вещь','вещи','вещей')}</small><div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
+  :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
+}
+function vWish(){
+  const ws=mine(S.wish).sort((a,b)=>(a.done-b.done)||(b.prio-a.prio));
+  return `<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
+  (ws.length?`<div class="card wl">${ws.map(w=>`<div class="wrow ${w.done?'done':''}"><button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>
+  <button class="wt" data-act="wish" data-id="${esc(w.id)}"><b>${esc(w.name)}</b><small>${w.prio?'<span class="hot">Очень хочу</span>':'Можно подождать'}${w.cat?' · '+cat(w.cat)[1]:''}</small></button>
+  <span class="pr">${w.price?rub(w.price):''}</span>${w.url?`<button class="mini" data-act="open" data-id="${esc(w.id)}">Ссылка</button>`:''}${w.done?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div>`).join('')}</div>`
+  :`<p class="empty">Вишлист пуст. Добавьте то, что хочется.</p>`);
+}
+const useful=(w,its)=>its.filter(i=>(NEEDS[w.cat]||[]).includes(i.cat)&&comp(i.color,w.color)).length;
+function vShop(){
+  const its=mine(S.items),it=its.find(i=>i.id===pickId);
+  let h=`<div class="tw"><section class="card panel"><h2>Что надеть с вещью</h2><p>Выберите вещь — покажу, что к ней есть и чего не хватает.</p>
+  <select class="big" id="pickSel"><option value="">Выберите вещь…</option>${its.map(i=>`<option value="${esc(i.id)}" ${pickId===i.id?'selected':''}>${esc(i.name)}</option>`).join('')}</select>`;
+  if(it)h+=`<div style="margin-top:12px">`+(NEEDS[it.cat]||[]).map(c=>{const m=its.filter(i=>i.cat===c&&i.id!==it.id&&comp(i.color,it.color));
+    const sug=COLORS.filter(x=>comp(x[0],it.color)).sort((a,b)=>NEUTRAL.includes(b[0])-NEUTRAL.includes(a[0])).slice(0,4);
+    return `<div class="need"><h3>${cat(c)[1]}</h3>${m.length?`<div class="strip">${m.map(thumb).join('')}</div>`:`<p>Подходящего нет. Идут цвета: ${sug.map(x=>`<span class="sw"><i class="dot" style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</p><button class="mini" data-act="addneed" data-id="${c}|${sug[0][0]}">+ ${cat(c)[1]} в вишлист</button>`}</div>`}).join('')+`</div>`;
+  h+=`</section>`;
+  const gaps=['top','bottom','shoes','outer'].map(c=>[c,its.filter(i=>i.cat===c).length]).filter(g=>g[1]<2);
+  h+=`<section class="card panel"><h2>Пробелы гардероба</h2>`+(gaps.length?gaps.map(g=>`<div class="need"><h3>${cat(g[0])[1]}: ${g[1]}</h3><p>Базовая вещь нейтрального цвета даст больше сочетаний.</p><button class="mini" data-act="addneed" data-id="${g[0]}|black">+ В вишлист</button></div>`).join(''):`<p>Базовые категории закрыты — можно добавлять акценты.</p>`)+`</section>`;
+  const ws=mine(S.wish).filter(w=>!w.done&&w.cat).map(w=>[w,useful(w,its)]).sort((a,b)=>b[1]-a[1]);
+  h+=`<section class="card panel"><h2>Самые полезные покупки</h2><p>Хотелки по числу вещей, с которыми они сочетаются.</p>`+(ws.length?ws.map(([w,n],k)=>`<div class="need"><h3>${k===0&&n?'<span class="hot">Лучший выбор · </span>':''}${esc(w.name)}</h3><p>Сочетается с ${n} ${n%10===1&&n%100!==11?'вещью':'вещами'}${w.price?' · '+rub(w.price):''}</p></div>`).join(''):`<p>Укажите у хотелок категорию и цвет — появится рейтинг.</p>`)+`</section></div>`;
+  return h;
+}
+const VIEWS={home:vHome,wardrobe:vWardrobe,looks:vLooks,wish:vWish,shop:vShop};
+const skel=()=>`<div class="sk" style="height:34px;width:60%;margin-bottom:18px"></div><div class="dash"><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div></div>`;
+function chrome(){
+  $('#who').innerHTML=S.people.map((p,i)=>`<button data-act="who" data-id="${i}" aria-pressed="${S.who===i}">${esc(p)}</button>`).join('');
+  $('#theme').innerHTML=root.dataset.theme==='dark'?ICO.sun:ICO.moon;
+  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
+  $('#hint').innerHTML=ORDER.map(t=>`<i class="${t===tab?'on':''}"></i>`).join('');
+}
+const app=$('#app');
+function paint(anim){app.innerHTML=VIEWS[tab]();if(anim){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter')}}
+function render(){chrome();paint(false)}
+let swT;
+const ORDER=['home','wardrobe','looks','wish','shop'];
+function go(t,swiped){
+  if(t===tab)return;const dir=ORDER.indexOf(t)>ORDER.indexOf(tab)?'fromR':'fromL';tab=t;chrome();scrollTo({top:0});
+  if(reduced){paint(false);return}
+  app.classList.remove('enter','fromR','fromL','back');app.style.transform='';app.style.opacity='';
+  if(swiped){app.innerHTML=VIEWS[tab]();void app.offsetWidth;app.classList.add(dir)}
+  else{app.innerHTML=skel();clearTimeout(swT);swT=setTimeout(()=>paint(true),220)}
+  const b=document.querySelector(`#nav [data-tab="${t}"]`);b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+function setTheme(e){
+  const next=root.dataset.theme==='dark'?'light':'dark',r=e.currentTarget.getBoundingClientRect();
+  root.style.setProperty('--x',r.left+r.width/2+'px');root.style.setProperty('--y',r.top+r.height/2+'px');
+  const apply=()=>{root.dataset.theme=next;try{localStorage.setItem(TKEY,next)}catch(err){}chrome()};
+  if(document.startViewTransition&&!reduced)document.startViewTransition(apply);else apply();buzz();
+}
+$('#theme').addEventListener('click',setTheme);
+let sx=0,sy=0,dx=0,lock=null,on=false;
+app.addEventListener('touchstart',e=>{if(!sh.hidden||e.touches.length>1||e.target.closest('.chips,.strip,.cbar,input,select,textarea'))return;on=true;lock=null;dx=0;sx=e.touches[0].clientX;sy=e.touches[0].clientY;app.classList.remove('back','fromR','fromL','enter')},{passive:true});
+app.addEventListener('touchmove',e=>{if(!on)return;const x=e.touches[0].clientX-sx,y=e.touches[0].clientY-sy;
+  if(lock===null&&Math.abs(x)+Math.abs(y)>10)lock=Math.abs(x)>Math.abs(y)*1.3?'x':'y';
+  if(lock!=='x')return;const i=ORDER.indexOf(tab),edge=(x>0&&i===0)||(x<0&&i===ORDER.length-1);
+  dx=edge?x/4:x;app.classList.add('drag');app.style.transform=`translateX(${dx}px)`;app.style.opacity=1-Math.min(Math.abs(dx)/600,.4)},{passive:true});
+function endSwipe(){if(!on)return;on=false;app.classList.remove('drag');if(lock!=='x')return;
+  const i=ORDER.indexOf(tab),n=dx<-70?i+1:dx>70?i-1:i;
+  if(n!==i&&n>=0&&n<ORDER.length){buzz();go(ORDER[n],true);const b=document.querySelector(`#nav [data-tab="${ORDER[n]}"]`);b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+  else{app.classList.add('back');app.style.transform='';app.style.opacity=''}}
+app.addEventListener('touchend',endSwipe);app.addEventListener('touchcancel',endSwipe);
+
+const sh=$('#sheet');
+function openSheet(h){$('#shb').innerHTML=h;sh.hidden=false;document.body.style.overflow='hidden';try{tg&&tg.BackButton.show()}catch(e){}}
+function closeSheet(){sh.hidden=true;$('#shb').innerHTML='';document.body.style.overflow='';try{tg&&tg.BackButton.hide()}catch(e){}}
+try{tg&&tg.BackButton.onClick(closeSheet)}catch(e){}
+sh.addEventListener('click',e=>{if(e.target===sh)closeSheet()});
+const opts=(arr,v)=>arr.map(c=>`<option value="${c[0]}" ${c[0]===v?'selected':''}>${c[1]}</option>`).join('');
+const colorPick=v=>`<div class="cols">${COLORS.map(c=>`<label title="${c[1]}"><input type="radio" name="color" value="${c[0]}" ${c[0]===v?'checked':''} aria-label="${c[1]}"><span style="background:${c[2]}"></span></label>`).join('')}</div>`;
+function itemSheet(id){
+  const i=S.items.find(x=>x.id===id)||{name:'',cat:'top',color:'black',photo:''};
+  openSheet(`<h2>${id?'Вещь':'Новая вещь'}</h2><form class="f" id="fItem" data-id="${esc(id||'')}">
+  <label>Фото<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev">${i.photo?`<img src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div><input type="file" accept="image/*" id="file"></div></label>
+  <input type="hidden" name="photo" value="${esc(i.photo||'')}">
+  <label>Название<input name="name" required maxlength="60" value="${esc(i.name)}" placeholder="Например, льняная рубашка"></label>
+  <label>Категория<select name="cat">${opts(CATS,i.cat)}</select></label><label>Цвет${colorPick(i.color)}</label>
+  <div class="row">${id?`<button type="button" class="btn danger" data-act="itemdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
+}
+function lookSheet(id,ids){
+  const o=S.outfits.find(x=>x.id===id)||{name:'',occ:'',ids:ids||[]},its=mine(S.items);
+  openSheet(`<h2>${id?'Образ':'Новый образ'}</h2><form class="f" id="fLook" data-id="${esc(id||'')}">
+  <label>Название<input name="name" required maxlength="60" value="${esc(o.name)}" placeholder="Например, свидание"></label>
+  <label>Повод<input name="occ" maxlength="40" value="${esc(o.occ)}" placeholder="Работа, выходные, отпуск…"></label>
+  <div><b style="font-size:13px">Вещи</b>${its.length?`<div class="pick" style="margin-top:6px">${its.map(i=>`<label><input type="checkbox" name="ids" value="${esc(i.id)}" ${o.ids.includes(i.id)?'checked':''}>${thumb(i)}${esc(i.name)}</label>`).join('')}</div>`:'<p class="empty">Сначала добавьте вещи.</p>'}</div>
+  <div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
+}
+function wishSheet(id){
+  const w=S.wish.find(x=>x.id===id)||{name:'',url:'',price:'',prio:1,cat:'',color:''};
+  openSheet(`<h2>${id?'Хотелка':'Хочу'}</h2><form class="f" id="fWish" data-id="${esc(id||'')}">
+  <label>Что<input name="name" required maxlength="80" value="${esc(w.name)}" placeholder="Например, белые кроссовки"></label>
+  <label>Ссылка на товар<input name="url" type="url" value="${esc(w.url)}" placeholder="https://…"></label>
+  <label>Цена, ₽<input name="price" type="number" min="0" inputmode="numeric" value="${esc(w.price)}"></label>
+  <label>Насколько хочется<select name="prio">${opts([['1','Очень хочу'],['0','Можно подождать']],String(w.prio))}</select></label>
+  <label>Категория — для подбора<select name="cat"><option value="">Не указана</option>${opts(CATS,w.cat)}</select></label><label>Цвет${colorPick(w.color)}</label>
+  <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
+}
+const okSet=s=>s.every((a,i)=>s.slice(i+1).every(b=>comp(a.color,b.color)));
+function randomLook(){
+  const its=mine(S.items),by=c=>its.filter(i=>i.cat===c);
+  for(let t=0;t<80;t++){const set=[],d=by('dress'),tb=by('top').length&&by('bottom').length;
+    if(d.length&&(!tb||Math.random()<.35))set.push(pick(d));else if(tb)set.push(pick(by('top')),pick(by('bottom')));else return null;
+    if(by('shoes').length)set.push(pick(by('shoes')));if(by('outer').length&&Math.random()<.5)set.push(pick(by('outer')));
+    if(okSet(set))return set}
+  return null;
+}
+function showRandom(){
+  const set=randomLook();if(!set){toast('Добавьте верх и низ или платье');return}
+  openSheet(`<h2>Как насчёт такого?</h2><div class="strip">${set.map(thumb).join('')}</div><p class="note">${set.map(i=>esc(i.name)).join(' · ')}</p>
+  <div class="row"><button class="btn" data-act="random">Ещё вариант</button><button class="btn pri" data-act="saverandom" data-id="${set.map(i=>i.id).join(',')}">Сохранить образ</button></div>`);
+}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+document.addEventListener('change',async e=>{
+  if(e.target.id==='file'&&e.target.files[0]){try{const d=await shrink(e.target.files[0]);document.querySelector('#fItem [name=photo]').value=d;$('#prev').innerHTML=`<img src="${esc(d)}" alt="">`}catch(err){toast('Не получилось открыть фото')}}
+  if(e.target.id==='pickSel'){pickId=e.target.value;paint(false)}
+});
+document.addEventListener('click',e=>{
+  const nb=e.target.closest('#nav button');if(nb){go(nb.dataset.tab);return}
+  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+  if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
+  else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
+  else if(a==='fcat'){fcat=id;paint(false)}
+  else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
+  else if(a==='item')itemSheet(id);
+  else if(a==='itemdel'){S.items=S.items.filter(x=>x.id!==id);S.outfits.forEach(o=>o.ids=o.ids.filter(x=>x!==id));save();closeSheet();paint(false)}
+  else if(a==='look')lookSheet(id);
+  else if(a==='lookdel'){S.outfits=S.outfits.filter(x=>x.id!==id);save();paint(false)}
+  else if(a==='random')showRandom();
+  else if(a==='saverandom')lookSheet('',id.split(','));
+  else if(a==='wish')wishSheet(id);
+  else if(a==='wishdel'){S.wish=S.wish.filter(x=>x.id!==id);save();closeSheet();paint(false)}
+  else if(a==='wdone'){const w=S.wish.find(x=>x.id===id);w.done=!w.done;buzz();save();paint(false)}
+  else if(a==='open'){const w=S.wish.find(x=>x.id===id);if(tg){try{tg.openLink(w.url)}catch(err){}}else window.open(w.url,'_blank','noopener')}
+  else if(a==='towardrobe'){const w=S.wish.find(x=>x.id===id);S.items.push({id:uid(),t:Date.now(),name:w.name,cat:w.cat||'top',color:w.color||'black',owner:w.owner});S.wish=S.wish.filter(x=>x.id!==id);save();toast('Добавлено в гардероб');paint(false)}
+  else if(a==='addneed'){const [c,k]=id.split('|');S.wish.push({id:uid(),name:`${cat(c)[1]} — ${col(k)[1].toLowerCase()}`,url:'',price:'',owner:S.who,prio:1,done:false,cat:c,color:k});save();buzz();toast('Добавлено в вишлист')}
+  else if(a==='share'){
+    const ws=mine(S.wish).filter(w=>!w.done);if(!ws.length){toast('Вишлист пуст');return}
+    const txt=`Вишлист — ${S.people[S.who]}:\n`+ws.map(w=>`• ${w.name}${w.price?' — '+rub(w.price):''}${w.url?'\n  '+w.url:''}`).join('\n');
+    if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(txt))}catch(err){}}
+    else navigator.clipboard.writeText(txt).then(()=>toast('Скопировано — вставьте в чат'),()=>toast('Не удалось скопировать'));
+  }
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,d=new FormData(f),id=f.dataset.id;
+  if(f.id==='fItem'){const v={name:d.get('name').trim(),cat:d.get('cat'),color:d.get('color')||'black',photo:d.get('photo')||''};
+    const ex=S.items.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.items.push(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));}
+  else if(f.id==='fLook'){const v={name:d.get('name').trim(),occ:d.get('occ').trim(),ids:d.getAll('ids')};
+    const ex=S.outfits.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.outfits.unshift(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));if(tab!=='looks'){closeSheet();save();go('looks');return}}
+  else if(f.id==='fWish'){const v={name:d.get('name').trim(),url:d.get('url').trim(),price:d.get('price'),prio:+d.get('prio'),cat:d.get('cat'),color:d.get('color')||''};
+    const ex=S.wish.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.wish.push(Object.assign({id:uid(),owner:S.who,done:false},v));}
+  else if(f.id==='fNames'){S.people=[d.get('p0').trim(),d.get('p1').trim()];chrome()}
+  buzz();save();closeSheet();paint(false);
+});
+render();app.classList.add('enter');
+}
+</script>
+</body>
+</html>
