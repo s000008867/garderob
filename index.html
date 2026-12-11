@@ -162,17 +162,20 @@ const ICO={sun:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d=
 
 const KEY='wardrobe2.v1',TKEY='wardrobe2.theme';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const SAMPLE=()=>({people:['Он','Она'],who:1,sample:true,items:[
- {id:'s1',name:'Белая рубашка',cat:'top',color:'white',owner:1},{id:'s2',name:'Чёрный топ',cat:'top',color:'black',owner:1},
- {id:'s3',name:'Голубые джинсы',cat:'bottom',color:'denim',owner:1},{id:'s4',name:'Бежевые брюки',cat:'bottom',color:'beige',owner:1},
- {id:'s5',name:'Красное платье',cat:'dress',color:'red',owner:1},{id:'s6',name:'Белые кеды',cat:'shoes',color:'white',owner:1},
- {id:'s7',name:'Тренч',cat:'outer',color:'beige',owner:1},{id:'s8',name:'Серое худи',cat:'top',color:'grey',owner:0},
- {id:'s9',name:'Чёрные джинсы',cat:'bottom',color:'black',owner:0},{id:'s10',name:'Кроссовки',cat:'shoes',color:'white',owner:0}],
- outfits:[{id:'o1',name:'Прогулка по городу',occ:'Выходные',ids:['s1','s3','s6','s7'],owner:1}],
- wish:[{id:'w1',name:'Чёрные лоферы',url:'',price:8900,owner:1,prio:1,done:false,cat:'shoes',color:'black'},{id:'w2',name:'Шёлковый платок',url:'',price:2500,owner:1,prio:0,done:false,cat:'acc',color:'pink'},{id:'w3',name:'Сумка через плечо',url:'',price:6400,owner:1,prio:1,done:true,cat:'acc',color:'brown'}]});
+const SAMPLE=()=>({people:['Он','Она'],who:1,sample:false,items:[],outfits:[],wish:[]});
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.items))S=SAMPLE();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не хватает места — удалите часть фото')}};
+if(S.sample){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const save=()=>{S.u=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не хватает места — удалите часть фото')}cloudPush()};
+const CS=tg&&tg.CloudStorage&&tg.isVersionAtLeast&&tg.isVersionAtLeast('6.9')?tg.CloudStorage:null;
+const lite=()=>JSON.stringify(Object.assign({},S,{items:S.items.map(i=>Object.assign({},i,{photo:i.photo?1:''}))}));
+let cpT;function cloudPush(){if(!CS)return;clearTimeout(cpT);cpT=setTimeout(()=>{try{const j=lite(),n=Math.ceil(j.length/4000);const old=+(S._n||0);
+  for(let k=0;k<n;k++)CS.setItem('d'+k,j.slice(k*4000,k*4000+4000));for(let k=n;k<old;k++)CS.removeItem('d'+k);S._n=n;CS.setItem('n',String(n))}catch(e){}},700)}
+function cloudPull(done){if(!CS)return done();try{CS.getItem('n',(e,v)=>{const n=+v||0;if(e||!n)return done();
+  CS.getItems(Array.from({length:n},(_,k)=>'d'+k),(e2,r)=>{try{if(e2)return done();const c=JSON.parse(Array.from({length:n},(_,k)=>r['d'+k]||'').join(''));
+   if(c&&Array.isArray(c.items)&&(c.u||0)>(S.u||0)){const ph={};S.items.forEach(i=>{if(i.photo)ph[i.id]=i.photo});
+    if(c.sample){const sid=x=>/^[sow]\d+$/.test(x.id);c.items=c.items.filter(x=>!sid(x));c.outfits=(c.outfits||[]).filter(x=>!sid(x));c.wish=(c.wish||[]).filter(x=>!sid(x));c.sample=false}
+    c.items.forEach(i=>{i.photo=i.photo&&ph[i.id]?ph[i.id]:''});c._n=n;S=c;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(x){}}}catch(x){}done()})})}catch(e){done()}}
 let theme;try{theme=localStorage.getItem(TKEY)}catch(e){}
 theme=theme||(tg?tg.colorScheme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));root.dataset.theme=theme;
 
@@ -390,6 +393,7 @@ document.addEventListener('submit',e=>{
   buzz();save();closeSheet();paint(false);
 });
 render();app.classList.add('enter');
+cloudPull(()=>{render()});
 }
 </script>
 </body>
