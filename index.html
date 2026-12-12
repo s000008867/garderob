@@ -72,7 +72,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
   <button class="tsw" id="theme" role="switch" aria-label="Тёмная тема"><span class="kn"><canvas width="72" height="72"></canvas></span></button>
 </header>
 <div class="navw"><nav class="nav" id="nav">
-  <button data-tab="home">Обзор</button><button data-tab="wardrobe">Гардероб</button><button data-tab="looks">Образы</button><button data-tab="wish">Вишлист</button><button data-tab="shop">Подбор</button>
+  <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Обзор</span></button><button data-tab="wardrobe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5a2 2 0 1 1 2-2c0 1-1 1.4-2 2.3v1.2l8.6 5.6c.9.6.5 1.9-.6 1.9H4c-1.1 0-1.5-1.3-.6-1.9L12 9"/></svg><span>Гардероб</span></button><button data-tab="looks"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Образы</span></button><button data-tab="wish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg><span>Вишлист</span></button><button data-tab="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/></svg><span>Подбор</span></button>
 </nav></div>
 
 <style>
@@ -361,8 +361,8 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 .unw.lift .stage{transform:translateY(-50px) scale(1.2);filter:blur(10px);opacity:0}
 .taps{display:flex;gap:12px}.taps i{width:30px;height:30px;border-radius:50%;background:#f4d9bb;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.12);transition:background .25s}
 .taps i.on{background:#e58a2e;animation:pop .45s cubic-bezier(.3,1.9,.5,1)}.unw.t2 .taps i{background:rgba(255,255,255,.35)}.unw.t2 .taps i.on{background:#fff;color:#e0306e}
-.hint{margin:0;font-weight:800;font-size:15px;color:#b49a80;text-align:center;min-height:22px}.unw.t2 .hint{color:#fff}
-.hint.in{animation:tierin .4s cubic-bezier(.3,1.7,.5,1)}
+.uh{margin:0;font-weight:800;font-size:15px;color:#b49a80;text-align:center;min-height:22px}.unw.t2 .uh{color:#fff}
+.uh.in{animation:tierin .4s cubic-bezier(.3,1.7,.5,1)}
 .spk{position:absolute;color:#ffd36b;font-size:14px;pointer-events:none;animation:twk 1.8s ease-in-out infinite}.unw.t2 .spk{color:#fff}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
 .dia{position:absolute;left:50%;top:45%;width:12px;height:12px;margin:-6px;background:#fff;transform:rotate(45deg);border-radius:2px;box-shadow:0 0 8px #fff;pointer-events:none}
@@ -442,6 +442,95 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 .wc .wa{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .wlp{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.wlp button{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:600}
 .toast[hidden]{display:none}
+</style>
+<style id="lux">
+/* «дорого»: спокойная палитра, фото вместо плашек, тонкие линии, нижняя стеклянная панель */
+:root{--bg:#f5f4f1;--card:#fff;--ink:#0e0e10;--mut:#8b8a90;--line:#e7e5e0;--soft:#efede9;--acc:#c42d5c;--pill:#0e0e10;--pillink:#fff;--glass:#fff;--gline:rgba(15,15,20,.06);--ghi:transparent;--tile:#fff;--bar:rgba(255,255,255,.72)}
+:root[data-theme=dark]{--bg:#000;--card:#131315;--ink:#f5f5f7;--mut:#8e8e93;--line:#222226;--soft:#1b1b1e;--acc:#ff5a8a;--pill:#f5f5f7;--pillink:#0e0e10;--glass:#131315;--gline:rgba(255,255,255,.06);--ghi:transparent;--tile:#161618;--bar:rgba(30,30,33,.66)}
+.blobs{display:none}
+body{letter-spacing:-.005em}
+h2{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em}
+.pr,.wbar b,.dd b{font-family:Manrope,system-ui,sans-serif;font-weight:700}
+.card{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--gline);border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+@media (hover:hover){.card:hover{transform:none;box-shadow:0 1px 2px rgba(0,0,0,.03)}}
+.btn,.chip,.mini,.wbar,.col,.dkbtn,.avc,.ach span,.wck,.heat>label>span,.bwk{box-shadow:none!important}
+.btn{border-radius:16px;min-height:46px;font-weight:600}.btn:active,.mini:active,.chip:active{transform:scale(.97)}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.unw .btn{box-shadow:0 4px 0 var(--ld)!important}
+.mini{border-radius:12px;border-color:var(--line);background:var(--card)}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom));border-radius:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.who{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:var(--gline)}
+/* нижняя панель */
+.navw{position:fixed;top:auto;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;padding:0 16px;pointer-events:none}
+.nav{max-width:420px;margin:0 auto;padding:5px;gap:0;justify-content:space-between;border-radius:30px;background:var(--bar);border:1px solid var(--gline);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);box-shadow:0 12px 34px -12px rgba(0,0,0,.35);pointer-events:auto;overflow:visible}
+.nav button{flex:1;min-height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:600;color:var(--mut);border-radius:24px}
+.nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nav button[aria-current=page]{color:var(--ink);font-weight:700}.nav button[aria-current=page] svg{transform:translateY(-1px) scale(1.06);fill:color-mix(in srgb,currentColor 12%,transparent)}
+.nav .liq{top:5px;height:calc(100% - 10px);border-radius:24px;background:var(--soft);box-shadow:none}
+:root[data-theme=dark] .nav .liq{background:rgba(255,255,255,.1)}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+#hint{display:none}
+/* обзор */
+.wbar{background:var(--ink);color:var(--bg);border-radius:22px}.wbar i{background:color-mix(in srgb,var(--bg) 22%,transparent)}.wbar em{background:var(--bg)}.wbar em::after{display:none}.wbar:active{transform:scale(.99)}
+.gcard,.hcard{background:var(--card)}
+.hce{font-size:26px;animation:none}
+/* вишлист */
+.wtop{margin:4px 0 14px;display:flex;flex-direction:column;gap:14px}
+.avs{display:flex;gap:8px;grid-template-columns:none}
+.av{flex:1;flex-direction:row;justify-content:flex-start;gap:10px;padding:8px 12px 8px 8px;border-radius:18px;border:1px solid var(--gline);background:var(--card);text-align:start}
+.av[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.avc{width:38px;height:38px;margin:0;font-size:16px;flex:none;background:var(--soft);color:var(--ink);font-family:Unbounded,Manrope,sans-serif}
+.av[aria-pressed=true] .avc{background:var(--ink);color:var(--bg);transform:none}.av:not([aria-pressed=true]) .avc{filter:none;opacity:1}
+.avt{display:flex;flex-direction:column;line-height:1.2}.av b{font-size:14px}.avt>small{font-size:12px;color:var(--mut)}
+.wprof h1{font-size:clamp(30px,9vw,40px);line-height:1}.wline{margin:6px 0 0;text-align:start;font-size:14px;color:var(--mut)}
+.ptiles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+.pt{flex:none;min-width:118px;min-height:84px;padding:12px 14px;border-radius:20px;border:1px solid var(--gline);background:var(--tile);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start}
+.pt small{font-size:12px;font-weight:600;color:var(--mut);line-height:1.2}.pt b{font:600 24px/1 Unbounded,Manrope,sans-serif}
+.pt.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.pt.on small{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.pt.dk1{background:var(--acc);border-color:var(--acc);color:#fff}.pt.dk1 small{color:rgba(255,255,255,.85)}.pt.dk1:active{transform:scale(.97)}
+.szl{background:var(--card);border-color:var(--gline);border-radius:16px}
+.col{width:132px;min-height:96px;border-radius:20px;border:1px solid var(--gline);background:var(--tile);color:var(--ink);position:relative;padding:12px 14px}
+.col .em{position:absolute;right:12px;bottom:10px;margin:0;font-size:22px;filter:grayscale(1) contrast(1.1);opacity:.85}
+.col b{font-size:13px;font-weight:700}.col small{font-size:11px;color:var(--mut);opacity:1;padding-right:26px}
+.col[aria-pressed=true]{outline:0;background:var(--ink);color:var(--bg);border-color:var(--ink)}.col[aria-pressed=true] small{color:color-mix(in srgb,var(--bg) 60%,transparent)}.col[aria-pressed=true] .em{filter:grayscale(1) invert(1)}
+.col:active{transform:scale(.97)}
+.vt{background:var(--card);border-color:var(--gline)}
+.fl3{gap:3px;align-items:center;vertical-align:1px}.fl3 i{width:6px;height:6px;border-radius:50%;background:var(--line);filter:none}.fl3 i.on{background:var(--acc)}
+.fl3.big i{width:9px;height:9px}.fl3.sm i{width:5px;height:5px}
+.occ{border-radius:8px;font-weight:600;background:var(--soft)}.occ.wk{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.wboard{columns:2 160px;column-gap:10px}
+.bc{break-inside:avoid;margin:0 0 18px;display:flex;flex-direction:column;gap:8px;background:none;border:0;padding:0;box-shadow:none}
+.bcw{position:relative}
+.bcp{border-radius:22px;background:color-mix(in srgb,var(--c) 16%,var(--soft))}
+:root[data-theme=dark] .bcp{background:color-mix(in srgb,var(--c) 14%,#1a1a1d)}
+.bcp svg{width:58%;height:58%;filter:drop-shadow(3px 8px 8px rgba(0,0,0,.22))}
+.bdots,.bplus{position:absolute;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(20,20,22,.42);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bdots{top:10px;right:10px;display:flex;gap:2.5px;align-items:center;justify-content:center}.bdots i{width:3.5px;height:3.5px;border-radius:50%;background:#fff}
+.bplus{right:10px;bottom:10px;width:38px;height:38px;font-size:22px;font-weight:400;line-height:1;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s}
+.bplus:active{transform:scale(.88)}.bplus.on{background:#fff;color:#0e0e10;font-size:17px;font-weight:800}
+.bwk{top:12px;left:10px;right:auto;background:rgba(20,20,22,.42);color:#fff;font-size:11px;font-weight:700;padding:4px 9px;border-radius:10px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:none}
+.bwk.g{background:rgba(255,255,255,.9);color:#0e0e10}
+.bci{padding:0 4px;gap:3px}.bci b{font-size:14px;font-weight:600;line-height:1.3}
+.bcm{display:block;font-size:13px;color:var(--mut);font-weight:500}.bcm em{font-style:normal;color:var(--acc);font-weight:600}
+.bc.done .bcp{filter:grayscale(.8) opacity(.6)}.bc.done b{text-decoration:none;color:var(--mut)}
+.gifts{background:var(--card)}
+.wall .pol{box-shadow:0 10px 24px -12px rgba(0,0,0,.4)}
+.ach span{background:var(--soft);filter:grayscale(1);opacity:.5}.ach.on span{background:var(--ink);opacity:1;filter:none}
+.heat>label>span{border:1px solid var(--line);border-radius:14px}.heat input:checked+span{border-color:var(--ink);background:var(--card)}.heat input:checked+span small{color:var(--ink)}
+/* карточка на весь экран и колода */
+.wvp{background:color-mix(in srgb,var(--c) 18%,var(--soft));border-radius:0 0 32px 32px}
+:root[data-theme=dark] .wvp{background:color-mix(in srgb,var(--c) 14%,#18181b)}
+.wvb h2{font:600 26px/1.15 Unbounded,Manrope,sans-serif;letter-spacing:-.02em}.wvpr{font-size:20px;color:var(--ink)}
+.wvs{background:var(--card);border:1px solid var(--gline)}
+.wkb.on{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:transparent;color:var(--acc)}
+.dk{background:var(--bg)}
+.dkc{box-shadow:0 24px 50px -24px rgba(0,0,0,.45),0 0 0 1px var(--gline)}
+.dkp{background:color-mix(in srgb,var(--c) 18%,var(--soft))}
+.dkbtn{box-shadow:none}.dkbtn.no{background:var(--card);border:1px solid var(--line);color:var(--ink)}.dkbtn.yes{background:var(--ink);color:var(--bg);font-size:28px}
+.stamp{border-width:3px;font-size:22px}
+.fx{background:var(--card);border-color:var(--gline);-webkit-backdrop-filter:none;backdrop-filter:none}
+.shb{border-radius:28px 28px 0 0}
+.dki .bcm{display:flex;align-items:center;justify-content:space-between;gap:8px}.dki .pr{color:var(--ink)}
 </style>
 <div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -672,12 +761,12 @@ function unwrap(id){const w=S.wish.find(x=>x.id===id);if(!w)return;const c=col(w
   const o=document.createElement('div');o.className='unw t1';
   o.innerHTML=`<button class="ux" aria-label="Закрыть">✕</button>
    <div class="ust"><div class="tier">Подарок</div><div class="stage"><div class="glow"></div><div class="swoosh"></div><span class="box idle"><i></i><b></b></span></div>
-    <div class="taps"><i>↑</i><i>↑</i><i>↑</i></div><p class="hint">${who} дарит тебе подарок — нажимай!</p></div>
+    <div class="taps"><i>↑</i><i>↑</i><i>↑</i></div><p class="uh">${who} дарит тебе подарок — нажимай!</p></div>
    <div class="flash"></div>
    <div class="rev"><div class="bl2"><i></i><i></i><i></i></div><div class="rgift">${pic}</div>
     <div class="rtx"><div class="big">${esc(w.name)}</div><p>${who} дарит это тебе 💝${w.price?' · '+rub(w.price):''}</p><div class="rowb">${w.cat?`<button class="btn" data-u="ward">В гардероб</button>`:''}<button class="btn ghost" data-u="x">Ура!</button></div></div></div>`;
   document.body.appendChild(o);
-  const st=o.querySelector('.stage'),bx=o.querySelector('.box'),tier=o.querySelector('.tier'),hint=o.querySelector('.hint'),dots=o.querySelectorAll('.taps i');
+  const st=o.querySelector('.stage'),bx=o.querySelector('.box'),tier=o.querySelector('.tier'),hint=o.querySelector('.uh'),dots=o.querySelectorAll('.taps i');
   for(let k=0;k<9;k++){const p=document.createElement('span');p.className='spk';p.textContent='✦';p.style.left=(8+Math.random()*84)+'%';p.style.top=(18+Math.random()*60)+'%';p.style.animationDelay=(Math.random()*1.8)+'s';p.style.fontSize=(10+Math.random()*12)+'px';o.querySelector('.ust').appendChild(p)}
   const say=(el,t)=>{el.textContent=t;el.classList.remove('in');void el.offsetWidth;el.classList.add('in')};
   const hop=()=>{bx.classList.remove('idle','hop');void bx.offsetWidth;bx.classList.add('hop');setTimeout(()=>{bx.classList.remove('hop');if(taps<3)bx.classList.add('idle')},560)};
@@ -758,11 +847,11 @@ const CG=[['#ff6b9a','#e0306e','#a3134a'],['#9d8cff','#6c5ce7','#4434b0'],['#34d
 let wlist='all',wvw='grid';try{wvw=localStorage.getItem('wardrobe2.wvw')||'grid'}catch(e){}
 const splitEm=l=>{const m=String(l).match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[m[1],m[2]||l]:['🎁',l]};
 const heatOf=w=>w.heat||(w.prio?3:1),HEATL=['','Можно подождать','Хочу','Очень хочу'];
-const flames=(n,c='')=>`<span class="fl3 ${c}" title="${HEATL[n]}">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}">🔥</i>`).join('')}</span>`;
+const flames=(n,c='')=>`<span class="fl3 ${c}" title="${HEATL[n]}">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
 const live=a=>a.filter(w=>!w.arch);
 const leftTxt=n=>n===0?'сегодня':n===1?'завтра':'через '+plural(n,'день','дня','дней');
 const occOf=w=>{const d=w.occ&&S.dates.find(x=>x.id===w.occ);return d&&d.date?[d,...nextDate(d.date)]:null};
-const occChip=w=>{const o=occOf(w);return o?`<span class="occ ${o[2]<=14?'hot':''}">📅 ${esc(o[0].title)} · ${leftTxt(o[2])}</span>`:''};
+const occChip=w=>{const o=occOf(w);return o?`<span class="occ ${o[2]<=14?'hot':''}">${esc(o[0].title)} · ${leftTxt(o[2])}</span>`:''};
 const nextOcc=p=>S.dates.filter(d=>d.date&&(d.who===p||d.who===2)).map(d=>[d,...nextDate(d.date)]).sort((a,b)=>a[2]-b[2])[0]||null;
 const wsort=(a,b)=>(a.done-b.done)||((b.wink?1:0)-(a.wink?1:0))||(heatOf(b)-heatOf(a));
 const wpic=(w,c)=>w.photo||w.img?`<img src="${esc(w.photo||w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:vsvg(w.cat||'acc',c);
@@ -777,19 +866,21 @@ function vWish(){
   const vtog=`<div class="vt"><button data-act="wvw" data-id="grid" aria-pressed="${wvw!=='list'}">Доска</button><button data-act="wvw" data-id="list" aria-pressed="${wvw==='list'}">Список</button></div>`;
   const left=wsAll.filter(w=>!w.done),oc=nextOcc(S.who),res=mineList?0:left.filter(w=>w.gift).length;
   const av=i=>{const n=live(S.wish.filter(w=>w.owner===i&&!w.done)).length,L=String(S.people[i]||'?').trim().charAt(0).toUpperCase()||'?';
-    return `<button class="av" data-act="who" data-id="${i}" aria-pressed="${S.who===i}"><span class="avc" style="--g1:${i?'#ff8db4':'#8ea2ff'};--g2:${i?'#e0306e':'#6c5ce7'}">${esc(L)}</span><b>${esc(S.people[i])}${ME===i?' <small>· я</small>':''}</b><small>${plural(n,'желание','желания','желаний')}</small></button>`};
-  const line=[oc?`<b>${esc(oc[0].title)}</b> ${leftTxt(oc[2])}`:'',plural(left.length,'желание','желания','желаний'),res?`${res} уже забронировано`:''].filter(Boolean).join(' · ');
-  const head=`<div class="card wtop"><div class="avs">${av(0)}${av(1)}</div><p class="wline">${line}</p>${!mineList&&left.some(w=>!w.gift)?`<button class="btn deckb" data-act="deck">🃏 Выбрать подарок</button>`:''}</div>`;
+    return `<button class="av" data-act="who" data-id="${i}" aria-pressed="${S.who===i}"><span class="avc">${esc(L)}</span><span class="avt"><b>${esc(S.people[i])}${ME===i?' <small>· я</small>':''}</b><small>${plural(n,'желание','желания','желаний')}</small></span></button>`};
+  const line=[oc?`${esc(oc[0].title)} — ${leftTxt(oc[2])}`:'',res?`${res} уже забронировано`:''].filter(Boolean).join(' · ');
+  const gotN=S.wish.filter(w=>w.owner===S.who&&w.handed&&(w.opened||!mineList)).length,myRes=mineList?0:left.filter(w=>w.gift&&w.gift.by===ME).length;
+  const head=`<div class="wtop"><div class="avs">${av(0)}${av(1)}</div><div class="wprof"><h1>${esc(S.people[S.who])}</h1>${line?`<p class="wline">${line}</p>`:''}</div>
+   <div class="ptiles"><div class="pt on"><small>${mineList?'Мои желания':'Желания'}</small><b>${left.length}</b></div>${!mineList&&left.some(w=>!w.gift)?`<button class="pt dk1" data-act="deck"><small>Выбрать подарок</small><b>→</b></button>`:''}${!mineList?`<div class="pt"><small>Ты даришь</small><b>${myRes}</b></div>`:''}<div class="pt"><small>Подарено</small><b>${gotN}</b></div></div></div>`;
   const filled=SZ.filter(([k])=>P[k]&&k!=='note');
-  const sizes=`<button class="szl" data-act="prof"><span>📏</span><b>Размеры</b><em>${filled.length?filled.map(([k])=>esc(P[k])).join(' · '):'добавить'}</em><i>›</i></button>`;
+  const sizes=`<button class="szl" data-act="prof"><b>Размеры</b><em>${filled.length?filled.map(([k])=>esc(P[k])).join(' · '):'добавить'}</em><i>›</i></button>`;
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
-  const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small><div class="boxes">${mineGifts.map((w,k)=>`<div><span class="box wig" style="--bs:52px;--bc:${BOXC[k%BOXC.length]};animation-delay:${k*.3}s"><i></i><b></b></span><small>${esc(w.name)}</small></div>`).join('')}</div></div>`:'';
+  const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small><div class="boxes">${mineGifts.map((w,k)=>`<div><span class="box wig" style="--bs:52px;--bc:${BOXC[k%BOXC.length]};animation-delay:${k*.3}s"><i></i><b></b></span><small>${esc(w.name)}</small></div>`).join('')}</div></div>`:'';
   const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>${on?`<button class="mini" data-act="handgift" data-id="${esc(w.id)}">Вручить</button>`:''}`};
-  const badge=w=>{const on=!mineList&&w.gift&&w.gift.by===ME;return w.done?'':w.wink?'<span class="bwk">😉 Намёк</span>':on?'<span class="bwk g">🎁 Ты даришь</span>':''};
-  const bcard=(w,k)=>{const c=col(w.color||'beige')[2];return `<div class="card bc ${w.done?'done':''}" style="--c:${c}"><button class="bcp" style="aspect-ratio:${w.photo||w.img?AR[(k+w.name.length)%AR.length]:'1/1'}" data-act="wopen" data-id="${esc(w.id)}">${wpic(w,c)}</button>
-    ${mineList?`<button class="wck" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>`:''}${badge(w)}
-    <div class="bci"><b>${esc(w.name)}</b><div class="bcm">${flames(heatOf(w))}${w.price?`<span class="pr">${rub(w.price)}</span>`:''}</div>${occChip(w)}</div>
-    <div class="wa">${giftBtn(w)}${w.done&&mineList?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div></div>`};
+  const badge=w=>{const on=!mineList&&w.gift&&w.gift.by===ME;return w.done?'<span class="bwk">Куплено</span>':w.wink?'<span class="bwk">Намёк</span>':on?'<span class="bwk g">Ты даришь</span>':''};
+  const bcard=(w,k)=>{const c=col(w.color||'beige')[2],on=!mineList&&w.gift&&w.gift.by===ME,I=esc(w.id);return `<div class="bc ${w.done?'done':''}" style="--c:${c}"><div class="bcw"><button class="bcp" style="aspect-ratio:${w.photo||w.img?AR[(k+w.name.length)%AR.length]:AR[(k*7+w.name.length)%AR.length]}" data-act="wopen" data-id="${I}" aria-label="${esc(w.name)}">${wpic(w,c)}</button>
+    <button class="bdots" data-act="wopen" data-id="${I}" aria-label="Подробнее"><i></i><i></i><i></i></button>${badge(w)}
+    ${mineList?`<button class="bplus ${w.done?'on':''}" data-act="wdone" data-id="${I}" aria-pressed="${!!w.done}" aria-label="Куплено">✓</button>`:w.done?'':`<button class="bplus ${on?'on':''}" data-act="gift" data-id="${I}" aria-pressed="${!!on}" aria-label="${on?'Снять бронь':'Подарю'}">${on?'✓':'+'}</button>`}</div>
+    <div class="bci"><b>${esc(w.name)}</b><span class="bcm">${w.price?rub(w.price):''}${heatOf(w)===3&&!w.done?`${w.price?' · ':''}<em>очень хочу</em>`:''}</span>${occChip(w)}</div></div>`};
   const lrow=w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}">${mineList?`<button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>`:''}
   ${w.photo||w.img?`<img class="wimg" src="${esc(w.photo||w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
   <button class="wt" data-act="wopen" data-id="${esc(w.id)}"><b>${w.wink&&!w.done?'😉 ':''}${esc(w.name)}</b><small>${flames(heatOf(w),'sm')}${w.cat?' · '+cat(w.cat)[1]:''}${w.price?' · <span class="pr">'+rub(w.price)+'</span>':''}</small>${occChip(w)}${w.desc?`<small class="wdesc">${esc(w.desc)}</small>`:''}</button>
@@ -822,8 +913,8 @@ function wishView(id,re){const w=S.wish.find(x=>x.id===id);if(!w)return;const ke
   const v=document.createElement('div');v.className='wv'+(re?' re':'');v.dataset.id=w.id;v.style.setProperty('--c',c[2]);
   v.innerHTML=`<div class="wvp">${wpic(w,c[2])}</div><button class="fx" data-v="x" aria-label="Закрыть">✕</button>
    <div class="wvb"><div class="wvt">${flames(h,'big')}<span>${HEATL[h]}</span></div><h2>${esc(w.name)}</h2>${w.price?`<div class="pr wvpr">${rub(w.price)}</div>`:''}
-   <div class="wvc">${w.wink&&!w.done?'<span class="occ wk">😉 Намёк</span>':''}${occChip(w)}${w.list?`<span class="occ">${esc(w.list)}</span>`:''}${w.cat?`<span class="occ">${cat(w.cat)[1]}</span>`:''}${w.color?`<span class="occ"><i class="dot" style="background:${c[2]}"></i>${c[1]}</span>`:''}</div>
-   ${w.desc?`<p class="wvd">${esc(w.desc)}</p>`:''}${!mineList&&sz?`<div class="wvs">📏 Размер — ${nm(w.owner)}: <b>${esc(sz)}</b></div>`:''}${!mineList&&!w.done&&w.wink?`<div class="wvs">😉 ${nm(w.owner)} очень ждёт именно это</div>`:''}
+   <div class="wvc">${w.wink&&!w.done?'<span class="occ wk">Намёк</span>':''}${occChip(w)}${w.list?`<span class="occ">${esc(w.list)}</span>`:''}${w.cat?`<span class="occ">${cat(w.cat)[1]}</span>`:''}${w.color?`<span class="occ"><i class="dot" style="background:${c[2]}"></i>${c[1]}</span>`:''}</div>
+   ${w.desc?`<p class="wvd">${esc(w.desc)}</p>`:''}${!mineList&&sz?`<div class="wvs">Размер — ${nm(w.owner)}: <b>${esc(sz)}</b></div>`:''}${!mineList&&!w.done&&w.wink?`<div class="wvs">${nm(w.owner)} намекает: очень ждёт именно это</div>`:''}
    <div class="wvr">${w.url?`<button class="mini" data-act="open" data-id="${I}">Открыть ссылку ↗</button>`:''}${mineList?`<button class="mini" data-act="wish" data-id="${I}">Изменить</button>`:''}</div>
    <div class="wvcta">${cta}</div></div>`;
   document.body.appendChild(v);WV=v;v.scrollTop=keep;try{tg&&tg.BackButton.show()}catch(e){}
