@@ -638,7 +638,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .wtile b{display:block;max-width:100%;margin-top:10px;font-size:14px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ltile{position:relative;display:flex;flex-direction:column;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--card);color:inherit;min-width:0;transition:transform .15s}
 .ltile:active{transform:scale(.97)}
-.flat{position:relative;aspect-ratio:1;background:linear-gradient(#fff 70%,#ecebe8)}
+.flat{position:relative;width:100%;flex:none;aspect-ratio:1;background:linear-gradient(#fff 70%,#ecebe8)}
 .flat span{position:absolute;display:grid;place-items:center}
 .flat svg{width:100%;height:100%;filter:drop-shadow(2px 6px 6px rgba(0,0,0,.16))}.flat img{max-width:100%;max-height:100%;object-fit:contain}.flat img.pic{border-radius:8px}
 .flat em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:#aaa;font-size:13px}
@@ -866,7 +866,7 @@ function pairAct(a,id){
     <p class="note">Код пары: <b style="user-select:all;word-break:break-all">${esc(PCODE)}</b></p>`);
   else if(a==='pairshare'){const u=inviteLink(),txt='Присоединяйся к нашему общему шкафу 👗';if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt))}catch(e){}}else pairAct('paircopy')}
   else if(a==='paircopy')navigator.clipboard.writeText(inviteLink()).then(()=>toast('Ссылка скопирована'),()=>toast('Скопируйте код пары вручную'));
-  else if(a==='pairjoin')openSheet(`<h2>Войти в пару</h2><form class="f" id="fJoin"><label>Код пары<input name="code" required minlength="20" maxlength="64" autocomplete="off" placeholder="Вставьте код из приглашения"></label><div class="row"><span></span><button class="btn pri">Подключиться</button></div></form>`);
+  else if(a==='pairjoin')openSheet(`<h2>Войти в пару</h2><p class="note">Код создаётся на втором телефоне: «Обзор» → «Создать пару» → «Отправить в чат». Проще всего просто открыть присланную ссылку — тогда код вводить не нужно. А если ссылка не открылась — скопируйте её целиком и вставьте сюда.</p><form class="f" id="fJoin"><label>Код пары<input name="code" required minlength="20" maxlength="64" autocomplete="off" placeholder="Ссылка-приглашение или код"></label><div class="row"><span></span><button class="btn pri">Подключиться</button></div></form>`);
   else if(a==='pairyes'){closeSheet();setPair(id);toast('Готово — гардероб общий');if(ME===null)setTimeout(askMe,800)}
   else if(a==='pairoff')openSheet(`<h2>Отключить общий гардероб?</h2><p class="note">Вещи останутся на этом телефоне, но перестанут обновляться у вас обоих. Подключиться снова можно по той же ссылке.</p><div class="row"><button class="btn" data-act="closesheet">Отмена</button><button class="btn danger" data-act="pairoffyes">Отключить</button></div>`);
   else if(a==='pairoffyes'){closeSheet();setPair('')}
@@ -971,7 +971,7 @@ function vHome(){
   <div class="hstats">${pt('Вещей',its.length,nw?`+${nw} за неделю`:'в гардеробе',1)}${pt('Образов',ls.length,nl?`+${nl} за неделю`:'собрано')}${pt('Хотелок',left.length,left.filter(w=>heatOf(w)===3).length+' очень хочу')}${pt('Осталось купить',rub(left.reduce((s,w)=>s+(+w.price||0),0)),left.length?'по вишлисту':'вишлист пуст')}</div>
   ${ws.length?`<button class="wbar" data-go="wish"><span><b>Вишлист ${pct}%</b><small>куплено ${done} из ${ws.length}</small></span><i><em style="width:${pct}%"></em></i></button>`:''}
   ${sec('Гардероб','wardrobe',its.length)}<div class="hrow">${its.length?its.slice(-10).reverse().map(wtile).join(''):'<button class="wtile hadd" data-act="item"><span class="wtp">+</span><b>Добавить вещь</b></button>'}</div>
-  ${sec('Образы','looks',ls.length)}<div class="hrow">${ls.length?ls.slice(0,8).map(ltileHTML).join(''):'<button class="ltile hadd" data-act="look"><div class="flat"><em>+ Новый образ</em></div><b>Собрать образ</b></button>'}</div>
+  ${sec('Образы','looks',ls.length)}<div class="hrow">${ls.length?ls.slice(0,8).map(ltileHTML).join(''):'<button class="wtile hadd" data-act="look"><span class="wtp">+</span><b>Собрать образ</b></button>'}</div>
   ${left.length?sec('Вишлист','wish',left.length)+`<div class="hrow">${left.slice().sort(wsort).slice(0,10).map(wmini).join('')}</div>`:''}
   ${sec('Аналитика')}<div class="dash"><div class="card panel"><h2>Гардероб по категориям</h2><p>Чего больше, а чего не хватает</p>
     ${its.length?`<div class="donut"><svg viewBox="0 0 120 120" role="img" aria-label="Доли категорий"><defs><mask id="rm"><circle class="rmask" r="40" cx="60" cy="60" fill="none" stroke="#fff" stroke-width="18" stroke-dasharray="252" transform="rotate(-90 60 60)"/></mask></defs><circle r="40" cx="60" cy="60" fill="none" stroke="var(--soft)" stroke-width="16"/><g mask="url(#rm)">${ring}</g><text x="60" y="58" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${its.length}</text><text x="60" y="74" text-anchor="middle" font-size="9" fill="var(--mut)">всего</text></svg>
