@@ -743,6 +743,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 :root[data-theme=dark] .stage .fig{fill:color-mix(in srgb,var(--ink) 16%,var(--bg))}
 .sheet{z-index:28}.wv.lv{z-index:26}
 </style>
+<style id="lucss">.li{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}.li.sm{width:1em;height:1em}.li.lg{width:30px;height:30px}.em .li,.hce .li{width:1em;height:1em;vertical-align:middle}.ach span .li{width:24px;height:24px}.bst s .li{width:16px;height:16px;stroke:var(--acc);fill:color-mix(in srgb,var(--acc) 25%,transparent)}.dkbtn .li{width:28px;height:28px}</style>
 <div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
 <div class="toast" id="toast" hidden></div>
 <style>
@@ -789,7 +790,7 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
       <path d="M48 66v14a44 14 0 0 0 88 0V66Z" fill="#119c8c"/><ellipse cx="92" cy="66" rx="44" ry="14" fill="#28d1bb"/>
       <path d="M30 40v14a44 14 0 0 0 88 0V40Z" fill="#d7a800"/><ellipse cx="74" cy="40" rx="44" ry="14" fill="#ffd23f"/>
       <ellipse cx="62" cy="36" rx="18" ry="4" fill="#fff" opacity=".5"/></g></svg>
-    <b>Образы</b><span>Собирайте луки, ставьте ❤️ и пишите комментарии</span>
+    <b>Образы</b><span>Собирайте луки, ставьте лайки и пишите комментарии</span>
    </div>
    <div class="ixc" style="background:#ffc49a;animation-delay:.44s">
     <svg viewBox="0 0 160 130" aria-hidden="true"><defs><radialGradient id="ih4" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f2f0f5"/><stop offset="1" stop-color="#c9c4d2"/></radialGradient><filter id="is4" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#a2521a" flood-opacity=".35"/></filter></defs>
@@ -988,6 +989,10 @@ const gsvg=(c,h)=>vsvg(c,h,'art g');
 const HOOK='<svg class="hk" viewBox="0 0 56 44"><path d="M24 9a4 4 0 1 1 4 4c-1.2.3-2 1.2-2 2.4V18L50 34c1.3.9.7 2.6-.9 2.6H6.9c-1.6 0-2.2-1.7-.9-2.6L28 18"/></svg>';
 const vis=i=>i.photo?`<img class="${i.cut?'cut':'pic'}" src="${esc(i.photo)}" alt="">`:vsvg(i.cat,col(i.color)[2]);
 const thumb=i=>`<div class="ph">${i.photo?`<img ${i.cut?'class="cut" ':''}src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
+/* иконки Lucide (ISC, lucide.dev) — вместо смайликов */
+const LUC={"gift": "<path d=\"M12 7v14\" /> <path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\" /> <path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\" /> <rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "sparkles": "<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\" /> <path d=\"M20 2v4\" /> <path d=\"M22 4h-4\" /> <circle cx=\"4\" cy=\"20\" r=\"2\" />", "cake": "<path d=\"M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8\" /> <path d=\"M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1\" /> <path d=\"M2 21h20\" /> <path d=\"M7 8v3\" /> <path d=\"M12 8v3\" /> <path d=\"M17 8v3\" /> <path d=\"M7 4h.01\" /> <path d=\"M12 4h.01\" /> <path d=\"M17 4h.01\" />", "camera": "<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\" /> <circle cx=\"12\" cy=\"13\" r=\"3\" />", "thumbs-up": "<path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88\" /> <path d=\"M7 10v12\" />", "thumbs-down": "<path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88\" /> <path d=\"M17 14V2\" />", "heart": "<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />", "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\" /> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\" /> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\" /> <path d=\"M4 22h16\" /> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\" /> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "gem": "<path d=\"M10.5 3 8 9l4 13 4-13-2.5-6\" /> <path d=\"M17 3a2 2 0 0 1 1.6.8l3 4a2 2 0 0 1 .013 2.382l-7.99 10.986a2 2 0 0 1-3.247 0l-7.99-10.986A2 2 0 0 1 2.4 7.8l2.998-3.997A2 2 0 0 1 7 3z\" /> <path d=\"M2 9h20\" />", "calendar": "<path d=\"M8 2v3\" /> <path d=\"M16 2v3\" /> <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" /> <path d=\"M3 9h18\" />", "tree-pine": "<path d=\"m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7z\" /> <path d=\"M12 22v-3\" />", "house": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />", "party-popper": "<path d=\"M10 2.015a3 3 0 0 1 .836 3.216\" /> <path d=\"M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2\" /> <path d=\"M15 2h.01\" /> <path d=\"M21 16h.01\" /> <path d=\"M22 11.764a3 3 0 0 0-4.246.247\" /> <path d=\"M22 7h.01\" /> <path d=\"M3.828 15.828 8.13 20.13\" /> <path d=\"m5.46 11.462 7.001 7\" /> <path d=\"M6 3h.01\" /> <path d=\"M6.591 8.465a1 1 0 0 1 1.585-.249l7.595 7.454a1 1 0 0 1-.341 1.646l-12.134 4.68A1 1 0 0 1 2 20.713L6.54 8.579z\" />", "user-round": "<circle cx=\"12\" cy=\"8\" r=\"5\" /> <path d=\"M20 21a8 8 0 0 0-16 0\" />", "shirt": "<path d=\"M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23\" />"};
+const ico=(n,c='')=>`<svg class="li ${c}" viewBox="0 0 24 24" aria-hidden="true">${LUC[n]||''}</svg>`;
+const EMI={'🎂':'cake','🎄':'tree-pine','🏠':'house','✨':'sparkles','💍':'gem','🎁':'gift'};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 const week=x=>x.t&&Date.now()-x.t<7*864e5;
 
@@ -1003,7 +1008,7 @@ function unwrap(id){const w=S.wish.find(x=>x.id===id);if(!w)return;const c=col(w
     <div class="taps"><i>↑</i><i>↑</i><i>↑</i></div><p class="uh">${who} дарит тебе подарок — нажимай!</p></div>
    <div class="flash"></div>
    <div class="rev"><div class="bl2"><i></i><i></i><i></i></div><div class="rgift">${pic}</div>
-    <div class="rtx"><div class="big">${esc(w.name)}</div><p>${who} дарит это тебе 💝${w.price?' · '+rub(w.price):''}</p><div class="rowb">${w.cat?`<button class="btn" data-u="ward">В гардероб</button>`:''}<button class="btn ghost" data-u="x">Ура!</button></div></div></div>`;
+    <div class="rtx"><div class="big">${esc(w.name)}</div><p>${who} дарит это тебе${w.price?' · '+rub(w.price):''}</p><div class="rowb">${w.cat?`<button class="btn" data-u="ward">В гардероб</button>`:''}<button class="btn ghost" data-u="x">Ура!</button></div></div></div>`;
   document.body.appendChild(o);
   const st=o.querySelector('.stage'),bx=o.querySelector('.box'),tier=o.querySelector('.tier'),hint=o.querySelector('.uh'),dots=o.querySelectorAll('.taps i');
   for(let k=0;k<9;k++){const p=document.createElement('span');p.className='spk';p.textContent='✦';p.style.left=(8+Math.random()*84)+'%';p.style.top=(18+Math.random()*60)+'%';p.style.animationDelay=(Math.random()*1.8)+'s';p.style.fontSize=(10+Math.random()*12)+'px';o.querySelector('.ust').appendChild(p)}
@@ -1082,7 +1087,7 @@ function lookArticle(o){const ls=S.outfits.filter(x=>x.owner===o.owner),k=ls.ind
     dt=new Date(o.m||Date.now()).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(/\s*г\.?$/,'');
     return `<article class="card look"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div><div class="lmeta"><b>${esc(o.name||'Без названия')}</b><small>${esc(o.occ?o.occ+' · ':'')}${plural(its.length,'вещь','вещи','вещей')}</small></div>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
       return `<div class="soc"><button class="ib lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}" aria-label="Нравится"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg><span>${L.length?L.map(x=>nm(x.by)).join(', '):''}</span></button><button class="ib" data-act="cmts" data-id="${esc(o.id)}" aria-label="Комментарии"><svg viewBox="0 0 24 24"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5Z"/></svg><span>${C.length||''}</span></button><i class="sp"></i><button class="ib" data-act="look" data-id="${esc(o.id)}" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L15.5 5.5a2 2 0 0 1 3 3L9 18Z"/></svg></button><button class="ib" data-act="lookdel" data-id="${esc(o.id)}" aria-label="Удалить"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}</article>`}
-const ltileHTML=o=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),L=likesOf(o.id).length;return `<button class="ltile" data-act="lopen" data-id="${esc(o.id)}">${flat(its)}${L?`<i class="lkc">♥ ${L}</i>`:''}<b>${esc(o.name||'Без названия')}</b></button>`};
+const ltileHTML=o=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),L=likesOf(o.id).length;return `<button class="ltile" data-act="lopen" data-id="${esc(o.id)}">${flat(its)}${L?`<i class="lkc">${ico('heart','sm')} ${L}</i>`:''}<b>${esc(o.name||'Без названия')}</b></button>`};
 function vLooks(){
   const ls=mine(S.outfits),occs=[...new Set(ls.map(o=>(o.occ||'').trim()).filter(Boolean))];if(locc!=='all'&&!occs.includes(locc))locc='all';
   const v=locc==='all'?ls:ls.filter(o=>(o.occ||'').trim()===locc);
@@ -1096,10 +1101,10 @@ function lookView(id,re){const o=S.outfits.find(x=>x.id===id);if(!o)return;const
   document.body.appendChild(v);LV=v;v.scrollTop=keep;try{tg&&tg.BackButton.show()}catch(e){}v.addEventListener('click',e=>{if(e.target.closest('[data-v=x]'))lvClose()})}
 const SZ=[['top','Одежда (верх)'],['bottom','Брюки / джинсы'],['shoes','Обувь'],['ring','Кольцо'],['height','Рост'],['note','Любит / не любит']];
 const BOXC=['#e0306e','#6c5ce7','#10b981','#f59e0b','#3b82f6'];
-const WL0=['🎂 День рождения','🎄 Новый год','🏠 Для дома','✨ Для себя','💍 Особый повод'];
+const WL0=['День рождения','Новый год','Для дома','Для себя','Особый повод'];
 const CG=[['#ff6b9a','#e0306e','#a3134a'],['#9d8cff','#6c5ce7','#4434b0'],['#34d399','#10b981','#0b7a55'],['#fbbf24','#f59e0b','#b45309'],['#60a5fa','#3b82f6','#1d4ed8'],['#f472b6','#db2777','#9d174d']];
 let wlist='all',wvw='grid';try{wvw=localStorage.getItem('wardrobe2.wvw')||'grid'}catch(e){}
-const splitEm=l=>{const m=String(l).match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[m[1],m[2]||l]:['🎁',l]};
+const splitEm=l=>{const m=String(l).match(/^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u);return m?[ico(EMI[m[1].replace(/\uFE0F/,'')]||'gift'),m[2]||l]:[ico({'День рождения':'cake','Новый год':'tree-pine','Для дома':'house','Для себя':'sparkles','Особый повод':'gem'}[l]||'gift'),l]};
 const heatOf=w=>w.heat||(w.prio?3:1),HEATL=['','Можно подождать','Хочу','Очень хочу'];
 const flames=(n,c='')=>`<span class="fl3 ${c}" title="${HEATL[n]}">${[1,2,3].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</span>`;
 const live=a=>a.filter(w=>!w.arch);
@@ -1115,7 +1120,7 @@ function vWish(){
   const P=S.prof[S.who]||PROF0(),mineList=ME===null||S.who===ME;
   const wsAll=live(mine(S.wish)).sort(wsort),lists=[...new Set(wsAll.map(w=>w.list).filter(Boolean))].sort((a,b)=>splitEm(a)[1].localeCompare(splitEm(b)[1],'ru'));
   if(wlist!=='all'&&!lists.includes(wlist))wlist='all';const ws=wlist==='all'?wsAll:wsAll.filter(w=>w.list===wlist);
-  const colls=lists.length?`<div class="colls">${[['all','✨','Все желания',wsAll]].concat(lists.map(l=>{const [e,n]=splitEm(l);return [l,e,n,wsAll.filter(w=>w.list===l)]})).map(([k,e,n,a],i)=>{const g=CG[i%CG.length];const sum=a.filter(w=>!w.done).reduce((x,w)=>x+(+w.price||0),0);
+  const colls=lists.length?`<div class="colls">${[['all',ico('sparkles'),'Все желания',wsAll]].concat(lists.map(l=>{const [e,n]=splitEm(l);return [l,e,n,wsAll.filter(w=>w.list===l)]})).map(([k,e,n,a],i)=>{const g=CG[i%CG.length];const sum=a.filter(w=>!w.done).reduce((x,w)=>x+(+w.price||0),0);
     return `<button class="col" data-act="wlist" data-id="${esc(k)}" aria-pressed="${wlist===k}" style="--a:${g[0]};--b:${g[1]};--d:${g[2]}"><span class="em">${e}</span><b>${esc(n)}</b><small>${plural(a.length,'желание','желания','желаний')}${sum?' · '+rub(sum):''}</small></button>`}).join('')}</div>`:'';
   const vtog=`<div class="vt"><button data-act="wvw" data-id="grid" aria-pressed="${wvw!=='list'}">Доска</button><button data-act="wvw" data-id="list" aria-pressed="${wvw==='list'}">Список</button></div>`;
   const left=wsAll.filter(w=>!w.done),oc=nextOcc(S.who),res=mineList?0:left.filter(w=>w.gift).length;
@@ -1129,7 +1134,7 @@ function vWish(){
   const sizes=`<button class="szl" data-act="prof"><b>Размеры</b><em>${filled.length?filled.map(([k])=>esc(P[k])).join(' · '):'добавить'}</em><i>›</i></button>`;
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
   const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small><div class="boxes">${mineGifts.map((w,k)=>`<div><span class="box wig" style="--bs:52px;--bc:${BOXC[k%BOXC.length]};animation-delay:${k*.3}s"><i></i><b></b></span><small>${esc(w.name)}</small></div>`).join('')}</div></div>`:'';
-  const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>${on?`<button class="mini" data-act="handgift" data-id="${esc(w.id)}">Вручить</button>`:''}`};
+  const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?ico('gift')+' Ты даришь':ico('gift')+' Подарю'}</button>${on?`<button class="mini" data-act="handgift" data-id="${esc(w.id)}">Вручить</button>`:''}`};
   const badge=w=>{const on=!mineList&&w.gift&&w.gift.by===ME;return w.done?'<span class="bwk">Куплено</span>':w.wink?'<span class="bwk">Намёк</span>':on?'<span class="bwk g">Ты даришь</span>':''};
   const bcard=(w,k)=>{const c=col(w.color||'beige')[2],on=!mineList&&w.gift&&w.gift.by===ME,I=esc(w.id);return `<div class="bc ${w.done?'done':''}" style="--c:${c}"><div class="bcw"><button class="bcp" style="aspect-ratio:${w.photo||w.img?AR[(k+w.name.length)%AR.length]:AR[(k*7+w.name.length)%AR.length]}" data-act="wopen" data-id="${I}" aria-label="${esc(w.name)}">${wpic(w,c)}</button>
     <button class="bdots" data-act="wopen" data-id="${I}" aria-label="Подробнее"><i></i><i></i><i></i></button>${badge(w)}
@@ -1137,7 +1142,7 @@ function vWish(){
     <div class="bci"><b>${esc(w.name)}</b><span class="bcm">${w.price?rub(w.price):''}${heatOf(w)===3&&!w.done?`${w.price?' · ':''}<em>очень хочу</em>`:''}</span>${occChip(w)}</div></div>`};
   const lrow=w=>`<div class="wrow ${w.done?'done':''}" data-id="${esc(w.id)}">${mineList?`<button class="chk" data-act="wdone" data-id="${esc(w.id)}" aria-pressed="${!!w.done}" aria-label="Куплено">${w.done?'✓':''}</button>`:''}
   ${w.photo||w.img?`<img class="wimg" src="${esc(w.photo||w.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
-  <button class="wt" data-act="wopen" data-id="${esc(w.id)}"><b>${w.wink&&!w.done?'😉 ':''}${esc(w.name)}</b><small>${flames(heatOf(w),'sm')}${w.cat?' · '+cat(w.cat)[1]:''}${w.price?' · <span class="pr">'+rub(w.price)+'</span>':''}</small>${occChip(w)}${w.desc?`<small class="wdesc">${esc(w.desc)}</small>`:''}</button>
+  <button class="wt" data-act="wopen" data-id="${esc(w.id)}"><b>${w.wink&&!w.done?ico('lightbulb','sm')+' ':''}${esc(w.name)}</b><small>${flames(heatOf(w),'sm')}${w.cat?' · '+cat(w.cat)[1]:''}${w.price?' · <span class="pr">'+rub(w.price)+'</span>':''}</small>${occChip(w)}${w.desc?`<small class="wdesc">${esc(w.desc)}</small>`:''}</button>
   <div class="wa">${giftBtn(w)}${w.done&&mineList?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div></div>`;
   const body=!ws.length?`<p class="empty">Вишлист пуст. Добавьте то, что хочется.</p>`:wvw!=='list'?`<div class="wboard">${ws.map(bcard).join('')}</div>`:
     (mineList?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+`<div class="card wl">${ws.map(lrow).join('')}</div>`;
@@ -1146,24 +1151,24 @@ function vWish(){
 }
 function wall(p,mineList){
   const all=S.wish.filter(w=>w.handed),g=all.filter(w=>w.owner===p&&(w.opened||!mineList)).sort((a,b)=>b.handed.at-a.handed.at);
-  const A=[['🎁','Первый подарок',all.length>=1],['🏆','5 подарков',all.length>=5],['🎯','Угадал без намёка',all.some(w=>w.handed.hint===false)],['🎂','К празднику',all.some(w=>w.occ)],['💎','Щедрость',all.reduce((s,w)=>s+(+w.price||0),0)>=20000]];
+  const A=[['gift','Первый подарок',all.length>=1],['trophy','5 подарков',all.length>=5],['target','Угадал без намёка',all.some(w=>w.handed.hint===false)],['cake','К празднику',all.some(w=>w.occ)],['gem','Щедрость',all.reduce((s,w)=>s+(+w.price||0),0)>=20000]];
   const dt=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
   return `<div class="card panel wall"><h2>Стена подарков</h2><p>${g.length?plural(g.length,'подарок','подарка','подарков')+' · '+rub(g.reduce((s,w)=>s+(+w.price||0),0)):'Вручённые подарки появятся здесь'}</p>
-   ${g.length?`<div class="pols">${g.map((w,k)=>`<div class="pol" style="--r:${k%2?2:-2}deg;--c:${col(w.color||'beige')[2]}"><div class="polp">${w.opened?wpic(w,col(w.color||'beige')[2]):'<span class="box" style="--bs:54px"><i></i><b></b></span>'}</div><b>${esc(w.name)}</b><small>🎁 ${nm(w.handed.by)} · ${dt(w.handed.at)}${w.opened?'':' · ещё в коробке'}</small></div>`).join('')}</div>`:''}
-   <div class="achs">${A.map(([e,t,on])=>`<div class="ach ${on?'on':''}"><span>${on?e:'🔒'}</span><small>${t}</small></div>`).join('')}</div></div>`;
+   ${g.length?`<div class="pols">${g.map((w,k)=>`<div class="pol" style="--r:${k%2?2:-2}deg;--c:${col(w.color||'beige')[2]}"><div class="polp">${w.opened?wpic(w,col(w.color||'beige')[2]):'<span class="box" style="--bs:54px"><i></i><b></b></span>'}</div><b>${esc(w.name)}</b><small>${ico('gift','sm')} ${nm(w.handed.by)} · ${dt(w.handed.at)}${w.opened?'':' · ещё в коробке'}</small></div>`).join('')}</div>`:''}
+   <div class="achs">${A.map(([e,t,on])=>`<div class="ach ${on?'on':''}"><span>${ico(on?e:'lock')}</span><small>${t}</small></div>`).join('')}</div></div>`;
 }
 function giftHint(){if(ME===null)return'';const p=1-ME,L=live(S.wish.filter(w=>w.owner===p&&!w.done));if(!L.length)return'';
   const oc=nextOcc(p),mineRes=L.some(w=>w.gift&&w.gift.by===ME),wk=L.find(w=>w.wink&&!w.gift);
-  if(oc&&oc[2]<=30&&!mineRes)return `<div class="card hcard"><span class="hce">📅</span><span><h2>Подарок ещё не выбран</h2><p>«${esc(oc[0].title)}» ${leftTxt(oc[2])}${wk?` · ${nm(p)} намекает на «${esc(wk.name)}»`:''}</p></span><button class="btn pri" data-act="deck" data-id="${p}">Выбрать</button></div>`;
-  if(wk)return `<div class="card hcard"><span class="hce">😉</span><span><h2>${nm(p)} намекает</h2><p>«${esc(wk.name)}» — можно тайно забронировать</p></span><button class="btn pri" data-act="wopen" data-id="${esc(wk.id)}">Смотреть</button></div>`;
+  if(oc&&oc[2]<=30&&!mineRes)return `<div class="card hcard"><span class="hce">${ico('calendar')}</span><span><h2>Подарок ещё не выбран</h2><p>«${esc(oc[0].title)}» ${leftTxt(oc[2])}${wk?` · ${nm(p)} намекает на «${esc(wk.name)}»`:''}</p></span><button class="btn pri" data-act="deck" data-id="${p}">Выбрать</button></div>`;
+  if(wk)return `<div class="card hcard"><span class="hce">${ico('lightbulb')}</span><span><h2>${nm(p)} намекает</h2><p>«${esc(wk.name)}» — можно тайно забронировать</p></span><button class="btn pri" data-act="wopen" data-id="${esc(wk.id)}">Смотреть</button></div>`;
   return''}
 let WV=null,DK=null;
 function wvClose(now){if(!WV)return;const v=WV;WV=null;if(now)v.remove();else{v.classList.add('out');setTimeout(()=>v.remove(),250)}try{if(sh.hidden&&!DK)tg&&tg.BackButton.hide()}catch(e){}}
 function wishView(id,re){const w=S.wish.find(x=>x.id===id);if(!w)return;const keep=re&&WV?WV.scrollTop:0;wvClose(true);
   const mineList=ME===null||w.owner===ME,c=col(w.color||'beige'),h=heatOf(w),P=S.prof[w.owner]||PROF0(),sz=w.cat&&SZC[w.cat]&&P[SZC[w.cat]],on=w.gift&&w.gift.by===ME,I=esc(w.id);
   const cta=mineList?(w.done?`${w.cat?`<button class="btn pri big" data-act="towardrobe" data-id="${I}">В гардероб</button>`:''}<button class="btn" data-act="wdone" data-id="${I}">Вернуть в вишлист</button>`:
-    `<button class="btn wkb ${w.wink?'on':''}" data-act="wink" data-id="${I}">${w.wink?'😉 Намёк есть':'😉 Намекнуть'}</button><button class="btn pri big" data-act="wdone" data-id="${I}">✓ Куплено</button>`):
-    w.done?`<p class="note">Уже куплено</p>`:on?`<button class="btn" data-act="gift" data-id="${I}">Снять бронь</button><button class="btn pri big" data-act="handgift" data-id="${I}">🎁 Вручить</button>`:`<button class="btn pri big" data-act="gift" data-id="${I}">🎁 Подарю</button>`;
+    `<button class="btn wkb ${w.wink?'on':''}" data-act="wink" data-id="${I}">${ico('lightbulb')} ${w.wink?'Намёк есть':'Намекнуть'}</button><button class="btn pri big" data-act="wdone" data-id="${I}">✓ Куплено</button>`):
+    w.done?`<p class="note">Уже куплено</p>`:on?`<button class="btn" data-act="gift" data-id="${I}">Снять бронь</button><button class="btn pri big" data-act="handgift" data-id="${I}">${ico('gift')} Вручить</button>`:`<button class="btn pri big" data-act="gift" data-id="${I}">${ico('gift')} Подарю</button>`;
   const v=document.createElement('div');v.className='wv'+(re?' re':'');v.dataset.id=w.id;v.style.setProperty('--c',c[2]);
   v.innerHTML=`<div class="wvp">${wpic(w,c[2])}</div><button class="fx" data-v="x" aria-label="Закрыть">✕</button>
    <div class="wvb"><div class="wvt">${flames(h,'big')}<span>${HEATL[h]}</span></div><h2>${esc(w.name)}</h2>${w.price?`<div class="pr wvpr">${rub(w.price)}</div>`:''}
@@ -1174,22 +1179,22 @@ function wishView(id,re){const w=S.wish.find(x=>x.id===id);if(!w)return;const ke
   document.body.appendChild(v);WV=v;v.scrollTop=keep;try{tg&&tg.BackButton.show()}catch(e){}
   v.addEventListener('click',e=>{if(e.target.closest('[data-v=x]'))wvClose()});
   if(re){const bt=v.querySelector('.wvcta .btn');bt&&bt.classList.add('pop')}}
-function deck(p){if(ME===null){askMe();return}if(p===ME)return;const L=live(S.wish.filter(w=>w.owner===p&&!w.done&&!w.gift)).sort(wsort);if(!L.length){toast('Все желания уже разобраны 🎁');return}
+function deck(p){if(ME===null){askMe();return}if(p===ME)return;const L=live(S.wish.filter(w=>w.owner===p&&!w.done&&!w.gift)).sort(wsort);if(!L.length){toast('Все желания уже разобраны');return}
   const el=document.createElement('div');el.className='dk';DK=el;let i=0,got=0;try{tg&&tg.BackButton.show()}catch(e){}
   el.innerHTML=`<div class="dkh"><button class="fx" data-k="x" aria-label="Закрыть">✕</button><div><b>Выбрать подарок</b><small>вишлист · ${nm(p)}</small></div><span class="dkn"></span></div><div class="dks"></div>
-   <div class="dkb"><button class="dkbtn no" data-k="no" aria-label="Дальше">✕</button><button class="dkbtn yes" data-k="yes" aria-label="Подарю">🎁</button></div>`;
-  const card=w=>{const c=col(w.color||'beige')[2];return `<div class="dkc" style="--c:${c}"><div class="dkp">${wpic(w,c)}</div><span class="stamp y">ПОДАРЮ</span><span class="stamp n">ДАЛЬШЕ</span>${w.wink?'<span class="bwk">😉 Намёк</span>':''}
+   <div class="dkb"><button class="dkbtn no" data-k="no" aria-label="Дальше">✕</button><button class="dkbtn yes" data-k="yes" aria-label="Подарю">${ico('gift')}</button></div>`;
+  const card=w=>{const c=col(w.color||'beige')[2];return `<div class="dkc" style="--c:${c}"><div class="dkp">${wpic(w,c)}</div><span class="stamp y">ПОДАРЮ</span><span class="stamp n">ДАЛЬШЕ</span>${w.wink?'<span class="bwk">'+ico('lightbulb','sm')+' Намёк</span>':''}
     <div class="dki"><b>${esc(w.name)}</b><div class="bcm">${flames(heatOf(w))}${w.price?`<span class="pr">${rub(w.price)}</span>`:''}</div>${occChip(w)}${w.desc?`<p>${esc(w.desc)}</p>`:''}</div></div>`};
   const stack=el.querySelector('.dks'),cnt=el.querySelector('.dkn');
   const pos=()=>{[...stack.querySelectorAll('.dkc:not([data-f])')].reverse().forEach((c,k)=>{c.style.transform=k?`translateY(${k*24}px) scale(${1-k*.06})`:'';c.style.zIndex=10-k;c.style.opacity=k>2?0:1})};
   stack.innerHTML=L.slice(0,3).map(card).reverse().join('');document.body.appendChild(el);pos();cnt.textContent=`1 / ${L.length}`;
   const end=()=>{el.querySelector('.dkb').style.visibility='hidden';cnt.textContent='';
-    stack.innerHTML=`<div class="dkend"><span class="box wig" style="--bs:96px"><i></i><b></b></span><h2>${got?`Ты даришь: ${plural(got,'подарок','подарка','подарков')}`:'Ничего не выбрано'}</h2><p>${got?`${nm(p)} не увидит бронь — это секрет 🤫`:'Можно вернуться позже'}</p><button class="btn pri" data-k="x">Готово</button></div>`;
+    stack.innerHTML=`<div class="dkend"><span class="box wig" style="--bs:96px"><i></i><b></b></span><h2>${got?`Ты даришь: ${plural(got,'подарок','подарка','подарков')}`:'Ничего не выбрано'}</h2><p>${got?`${nm(p)} не увидит бронь — это секрет`:'Можно вернуться позже'}</p><button class="btn pri" data-k="x">Готово</button></div>`;
     if(got){const r=stack.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,{c:['#e0306e','#ffd36b','#6c5ce7','#10b981'],ring:'#e0306e',n:18})}};
   const top=()=>{const a=stack.querySelectorAll('.dkc:not([data-f])');return a[a.length-1]};
   const fly=dir=>{const c=top();if(!c||i>=L.length)return;c.dataset.f=1;const w=L[i];
     c.style.zIndex=20;c.style.transition='transform .45s cubic-bezier(.3,.6,.4,1),opacity .45s';c.style.transform=`translate(${dir*innerWidth*1.2}px,-40px) rotate(${dir*26}deg)`;c.style.opacity=0;c.style.setProperty(dir>0?'--y':'--n',1);
-    if(dir>0){w.gift={by:ME,at:Date.now()};got++;save();try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}const r=el.querySelector('.yes').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,{e:'🎁',n:8,ring:'#e0306e'})}else tick();
+    if(dir>0){w.gift={by:ME,at:Date.now()};got++;save();try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}const r=el.querySelector('.yes').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,{e:'gift',n:8,ring:'#e0306e'})}else tick();
     i++;pos();if(i<L.length)cnt.textContent=`${i+1} / ${L.length}`;
     setTimeout(()=>{c.remove();if(L[i+2]){stack.insertAdjacentHTML('afterbegin',card(L[i+2]));pos()}if(i>=L.length)end()},420)};
   let st=null;
@@ -1260,7 +1265,7 @@ function focusClose(now){if(!FZ)return;const f=FZ;FZ=null;if(now){f.remove();ret
 /* салют из частиц и кольцо — как отклик в играх */
 function burst(x,y,o={}){if(reduced)return;const n=o.n||14,C=o.c||['#ff4f8b'],d=document.createElement('div');d.className='bst';d.style.left=x+'px';d.style.top=y+'px';
   const u=document.createElement('u');u.style.setProperty('--rc',o.ring||C[0]);d.appendChild(u);u.animate([{transform:'scale(.3)',opacity:1},{transform:'scale(2.2)',opacity:0}],{duration:500,easing:'ease-out',fill:'forwards'});
-  for(let k=0;k<n;k++){const p=document.createElement(o.e?'s':'i');if(o.e)p.textContent=o.e;else p.style.background=C[k%C.length];d.appendChild(p);
+  for(let k=0;k<n;k++){const p=document.createElement(o.e?'s':'i');if(o.e)p.innerHTML=ico(o.e);else p.style.background=C[k%C.length];d.appendChild(p);
     const a=k/n*Math.PI*2+Math.random()*.4,v=34+Math.random()*30;p.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v}px) scale(1)`,opacity:1,offset:.55},{transform:`translate(${Math.cos(a)*v*1.25}px,${Math.sin(a)*v*1.25+14}px) scale(.3)`,opacity:0}],{duration:650+Math.random()*200,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'})}
   document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
 function countUp(){if(reduced)return;app.querySelectorAll('.st b').forEach((el,i)=>{const t=el.textContent,m=t.match(/^([\d\s\u00a0\u202f]+)(.*)$/);if(!m)return;const n=+m[1].replace(/\D/g,'');if(!n)return;
@@ -1386,11 +1391,11 @@ function wishSheet(id){
   <label>Ссылка на товар<div style="display:flex;gap:8px"><input name="url" type="url" value="${esc(w.url)}" placeholder="Вставьте ссылку из магазина" style="flex:1"><button type="button" class="btn" data-act="fillurl" style="flex:none">Заполнить</button></div></label>
   <input type="hidden" name="img" value="${esc(w.img||'')}"><input type="hidden" name="photo" value="${esc(w.photo||'')}">
   <div id="wprev">${w.photo||w.img?`<img class="wimg big" src="${esc(w.photo||w.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>
-  <div class="wph"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">📷 ${w.photo?'Заменить фото':'Своё фото'}<input type="file" accept="image/*" id="wfile" hidden></label>${w.photo?'<button type="button" class="btn" data-act="wphotodel">Убрать фото</button>':''}</div>
+  <div class="wph"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">${ico('camera')} ${w.photo?'Заменить фото':'Своё фото'}<input type="file" accept="image/*" id="wfile" hidden></label>${w.photo?'<button type="button" class="btn" data-act="wphotodel">Убрать фото</button>':''}</div>
   <label>Что<input name="name" required maxlength="120" value="${esc(w.name)}" placeholder="Например, белые кроссовки"></label>
   <label>Цена, ₽<input name="price" type="number" min="0" inputmode="numeric" value="${esc(w.price)}"></label>
   <label>Описание<textarea name="desc" rows="3" maxlength="500" placeholder="Размер, цвет, где видели, почему хочется…" style="border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:400 16px/1.4 Manrope,system-ui,sans-serif;resize:vertical">${esc(w.desc||'')}</textarea></label>
-  <label>Подборка<input name="list" maxlength="40" value="${esc(w.list||'')}" placeholder="Например, 🎂 День рождения"></label>
+  <label>Подборка<input name="list" maxlength="40" value="${esc(w.list||'')}" placeholder="Например, День рождения"></label>
   <div class="wlp">${[...new Set(WL0.concat(S.wish.map(x=>x.list).filter(Boolean)))].map(l=>`<button type="button" data-act="wlpick" data-id="${esc(l)}">${esc(l)}</button>`).join('')}</div>
   <div class="lb">Насколько хочется<div class="heat">${[1,2,3].map(v=>`<label><input type="radio" name="heat" value="${v}" ${heatOf(w)===v?'checked':''}><span>${flames(v)}<small>${HEATL[v]}</small></span></label>`).join('')}</div></div>
   <label>Повод${ds.length?`<select name="occ"><option value="">Без повода</option>${ds.map(d=>`<option value="${esc(d.id)}" ${w.occ===d.id?'selected':''}>${esc(d.title)} · ${leftTxt(nextDate(d.date)[1])}</option>`).join('')}</select>`:`<small class="lbn">Добавьте даты (день рождения, годовщину) на «Обзоре» — и привяжите желание к поводу.</small>`}</label>
@@ -1516,15 +1521,15 @@ function cmtSheet(id){const o=S.outfits.find(x=>x.id===id);if(!o)return;const it
 /* оцени покупку */
 function askCard(){
   const recent0=S.asks.filter(a=>Date.now()-a.at<7*864e5),pend=ME===null?0:recent0.filter(a=>a.by!==ME&&!a.v).length+recent0.filter(a=>a.by===ME).length;
-  if(!pend)return `<button class="askmini" data-act="ask"><span class="em">📸</span><span class="tx"><b>Брать?</b><small>Спросить мнение о вещи из примерочной</small></span><span class="go">›</span></button>`;
+  if(!pend)return `<button class="askmini" data-act="ask"><span class="em">${ico('camera')}</span><span class="tx"><b>Брать?</b><small>Спросить мнение о вещи из примерочной</small></span><span class="go">›</span></button>`;
   const recent=S.asks.filter(a=>Date.now()-a.at<7*864e5).sort((a,b)=>b.at-a.at);
   const forMe=ME===null?[]:recent.filter(a=>a.by!==ME&&!a.v);
   const mineA=ME===null?[]:recent.filter(a=>a.by===ME);
   const pic=a=>a.photo?`<img src="${esc(a.photo)}" alt="">`:`<div class="noph">фото загружается…</div>`;
-  return `<div class="card panel ask" style="margin-bottom:12px"><div class="askh"><h2>Оцени покупку</h2><button class="btn pri" data-act="ask">📸 Брать?</button></div>
+  return `<div class="card panel ask" style="margin-bottom:12px"><div class="askh"><h2>Оцени покупку</h2><button class="btn pri" data-act="ask">${ico('camera')} Брать?</button></div>
    ${forMe.map(a=>`<div class="aq"><div class="aph">${pic(a)}</div><div class="at"><b>${nm(a.by)} спрашивает: брать?</b>${a.text?`<span>«${esc(a.text)}»</span>`:''}${a.price?`<span class="pr">${rub(a.price)}</span>`:''}<small>${ago(a.at)}</small>
-     <div class="rowb" style="margin:8px 0 0"><button class="btn pri" data-act="vote" data-id="${esc(a.id)}|1">Бери 👍</button><button class="btn" data-act="vote" data-id="${esc(a.id)}|-1">Не надо 👎</button></div></div></div>`).join('')}
-   ${mineA.map(a=>`<div class="aq sm"><div class="aph">${pic(a)}</div><div class="at"><b>${a.text?esc(a.text):'Без комментария'}</b><span class="${a.v?(a.v.val>0?'yes':'no'):''}">${a.v?`${nm(a.v.by)}: ${a.v.val>0?'бери 👍':'не надо 👎'}`:'ждёт ответа…'}</span><small>${ago(a.at)} · <button class="lnk" data-act="askdel" data-id="${esc(a.id)}">удалить</button></small></div></div>`).join('')}
+     <div class="rowb" style="margin:8px 0 0"><button class="btn pri" data-act="vote" data-id="${esc(a.id)}|1">${ico('thumbs-up')} Бери</button><button class="btn" data-act="vote" data-id="${esc(a.id)}|-1">${ico('thumbs-down')} Не надо</button></div></div></div>`).join('')}
+   ${mineA.map(a=>`<div class="aq sm"><div class="aph">${pic(a)}</div><div class="at"><b>${a.text?esc(a.text):'Без комментария'}</b><span class="${a.v?(a.v.val>0?'yes':'no'):''}">${a.v?`${nm(a.v.by)}: ${a.v.val>0?'бери':'не надо'}`:'ждёт ответа…'}</span><small>${ago(a.at)} · <button class="lnk" data-act="askdel" data-id="${esc(a.id)}">удалить</button></small></div></div>`).join('')}
    ${!forMe.length&&!mineA.length?'<p style="margin:6px 0 0">Сфотографируйте вещь в примерочной — вторая половинка ответит «бери» или «не надо».</p>':''}</div>`;
 }
 /* удаление фона */
@@ -1539,7 +1544,7 @@ async function removeBg(btn){
     const url=URL.createObjectURL(out),im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url});
     const k=Math.min(1,360/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
     let d=c.toDataURL('image/webp',.85);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');
-    f.photo.value=d;f.cut.value='1';$('#prev').innerHTML=`<img class="cut" src="${esc(d)}" alt="">`;toast('Фон убран ✨')
+    f.photo.value=d;f.cut.value='1';$('#prev').innerHTML=`<img class="cut" src="${esc(d)}" alt="">`;toast('Фон убран')
   }catch(e){toast('Не получилось убрать фон — попробуйте другое фото')}
   finally{btn.disabled=false;lbl('Убрать фон')}
 }
@@ -1603,11 +1608,11 @@ document.addEventListener('click',e=>{
   if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
   else if(a==='wopen'){wishView(id);tick()}
   else if(a==='deck'){deck(id!==undefined?+id:S.who)}
-  else if(a==='wink'){const w=S.wish.find(x=>x.id===id);if(!w)return;const on=!w.wink;S.wish.forEach(x=>{if(x.owner===w.owner&&x.wink)x.wink=0});if(on)w.wink=Date.now();buzz();save();paint(false);toast(on?`Намёк отправлен — ${S.people[1-w.owner]} увидит 😉`:'Намёк убран');if(WV)wishView(id,true)}
+  else if(a==='wink'){const w=S.wish.find(x=>x.id===id);if(!w)return;const on=!w.wink;S.wish.forEach(x=>{if(x.owner===w.owner&&x.wink)x.wink=0});if(on)w.wink=Date.now();buzz();save();paint(false);toast(on?`Намёк отправлен — ${S.people[1-w.owner]} увидит`:'Намёк убран');if(WV)wishView(id,true)}
   else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
   else if(a==='unwrap'){unwrap(id);return}
-  else if(a==='handgift'){const w=S.wish.find(x=>x.id===id);if(!w||ME===null)return;w.handed={by:ME,at:Date.now(),hint:!!w.wink};buzz();save();paint(false);toast(`Вручено — у ${S.people[w.owner]} появится коробка 🎁`);return}
-  else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет 🤫');if(WV)wishView(id,true)}
+  else if(a==='handgift'){const w=S.wish.find(x=>x.id===id);if(!w||ME===null)return;w.handed={by:ME,at:Date.now(),hint:!!w.wink};buzz();save();paint(false);toast(`Вручено — у ${S.people[w.owner]} появится коробка`);return}
+  else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет');if(WV)wishView(id,true)}
   else if(a==='prof'){const P=S.prof[S.who];const ph={top:'Например, S / 42',bottom:'Например, 27 / M',shoes:'Например, 38',ring:'Например, 16.5',height:'Например, 165 см',note:'Цвета, бренды, ткани'};openSheet(`<h2>Размеры · ${esc(S.people[S.who])}</h2><form class="f" id="fProf">${SZ.map(([k,l])=>`<label>${l}<input name="${k}" maxlength="60" value="${esc(P[k])}" placeholder="${ph[k]}"></label>`).join('')}<div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`)}
   else if(a==='date'){const d=S.dates.find(x=>x.id===id)||{title:'',date:'',who:1};openSheet(`<h2>${id?'Дата':'Новая дата'}</h2><form class="f" id="fDate" data-id="${esc(id||'')}">
     <label>Что за дата<input name="title" required maxlength="60" value="${esc(d.title)}" placeholder="Например, день рождения"></label>
@@ -1617,13 +1622,13 @@ document.addEventListener('click',e=>{
   else if(a==='datedel'){S.dates=S.dates.filter(x=>x.id!==id);save();closeSheet();paint(false)}
   else if(a==='me'){setMe(+id);S.who=+id;closeSheet();save();chrome();paint(false)}
   else if(a==='fillurl'){fillUrl(b)}
-  else if(a==='like'){if(needMe())return;const lid='l_'+id+'_'+ME,ex=S.social.find(x=>x.id===lid),r=b.getBoundingClientRect();if(ex)S.social=S.social.filter(x=>x.id!==lid);else S.social.push({id:lid,k:'like',ref:id,by:ME,at:Date.now()});buzz();save();paint(false);if(!ex){burst(r.left+22,r.top+r.height/2,{e:'❤️',n:9,ring:'#ff4f8b'});const c=app.querySelector(`[data-act=like][data-id="${CSS.escape(id)}"]`);c&&c.classList.add('pop')}if(LV){lookView(id,true);const c=LV.querySelector('[data-act=like]');c&&!ex&&c.classList.add('pop')}}
+  else if(a==='like'){if(needMe())return;const lid='l_'+id+'_'+ME,ex=S.social.find(x=>x.id===lid),r=b.getBoundingClientRect();if(ex)S.social=S.social.filter(x=>x.id!==lid);else S.social.push({id:lid,k:'like',ref:id,by:ME,at:Date.now()});buzz();save();paint(false);if(!ex){burst(r.left+22,r.top+r.height/2,{e:'heart',n:9,ring:'#ff4f8b'});const c=app.querySelector(`[data-act=like][data-id="${CSS.escape(id)}"]`);c&&c.classList.add('pop')}if(LV){lookView(id,true);const c=LV.querySelector('[data-act=like]');c&&!ex&&c.classList.add('pop')}}
   else if(a==='cmts'){if(needMe())return;cmtSheet(id)}
   else if(a==='cmtdel'){const c=S.social.find(x=>x.id===id);S.social=S.social.filter(x=>x.id!==id);save();cmtSheet(c&&c.ref)}
-  else if(a==='ask'){if(needMe())return;openSheet(`<h2>Брать?</h2><form class="f" id="fAsk"><label>Фото вещи<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev"><span style="font-size:28px">📸</span></div><input type="file" accept="image/*" id="file" required></div></label>
+  else if(a==='ask'){if(needMe())return;openSheet(`<h2>Брать?</h2><form class="f" id="fAsk"><label>Фото вещи<div style="display:flex;gap:12px;align-items:center"><div class="ph prev" id="prev">${ico('camera','lg')}</div><input type="file" accept="image/*" id="file" required></div></label>
     <input type="hidden" name="photo"><label>Комментарий<input name="text" maxlength="140" placeholder="Например, сидит норм? цвет мой?"></label><label>Цена, ₽<input name="price" type="number" min="0" inputmode="numeric"></label>
     <div class="row"><span></span><button class="btn pri">Спросить</button></div></form>`)}
-  else if(a==='vote'){if(needMe())return;const [aid,v]=id.split('|'),q=S.asks.find(x=>x.id===aid);if(q){q.v={by:ME,val:+v,at:Date.now()};buzz();save();paint(false);toast(+v>0?'Ответ: бери 👍':'Ответ: не надо 👎')}}
+  else if(a==='vote'){if(needMe())return;const [aid,v]=id.split('|'),q=S.asks.find(x=>x.id===aid);if(q){q.v={by:ME,val:+v,at:Date.now()};buzz();save();paint(false);toast(+v>0?'Ответ: бери':'Ответ: не надо')}}
   else if(a==='askdel'){S.asks=S.asks.filter(x=>x.id!==id);save();paint(false)}
   else if(a==='askshare'){const txt='Оцени покупку 👀 Открой «Наш шкаф»';if(tg){try{tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent('https://t.me/'+BOT+'/'+APPN)+'&text='+encodeURIComponent(txt))}catch(err){}}closeSheet()}
   else if(a==='rmbg'){removeBg(b)}
@@ -1680,7 +1685,7 @@ document.addEventListener('click',e=>{
   else if(a==='wish')wishSheet(id);
   else if(a==='wishdel'){S.wish=S.wish.filter(x=>x.id!==id);save();closeSheet();paint(false)}
   else if(a==='wdone'){const w=S.wish.find(x=>x.id===id),r=b.getBoundingClientRect();w.done=!w.done;save();paint(false);
-    if(w.done){burst(r.left+r.width/2,r.top+r.height/2,{c:['#22c55e','#ffd36b','#ff4f8b','#60a5fa'],ring:'#22c55e'});try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}const c=app.querySelector(`[data-act=wdone][data-id="${CSS.escape(id)}"]`);c&&c.classList.add('pop');toast(['Мечта сбылась! ✨','Ура, куплено! 🎉','Есть! 💫'][Math.floor(Math.random()*3)])}else buzz()}
+    if(w.done){burst(r.left+r.width/2,r.top+r.height/2,{c:['#22c55e','#ffd36b','#ff4f8b','#60a5fa'],ring:'#22c55e'});try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}const c=app.querySelector(`[data-act=wdone][data-id="${CSS.escape(id)}"]`);c&&c.classList.add('pop');toast(['Мечта сбылась!','Ура, куплено!','Есть!'][Math.floor(Math.random()*3)])}else buzz()}
   else if(a==='wlist'){wlist=id;tick();paint(false);const c=app.querySelector(`.col[data-id="${CSS.escape(id)}"]`);c&&c.classList.add('bump')}
   else if(a==='wvw'){wvw=id;try{localStorage.setItem('wardrobe2.wvw',id)}catch(e){}tick();paint(true)}
   else if(a==='wlpick'){const f=b.closest('form');if(f)f.list.value=id;tick();b.classList.add('bump');setTimeout(()=>b.classList.remove('bump'),450);return}
@@ -1713,6 +1718,7 @@ document.addEventListener('submit',e=>{
   else if(f.id==='fJoin'){const c=d.get('code').trim().replace(/^.*startapp=p_/,'').replace(/^p_/,'');if(!/^[A-Za-z0-9]{20,64}$/.test(c)){toast('Код не похож на код пары');return}closeSheet();setPair(c);toast('Готово — гардероб общий');return}
   buzz();save();closeSheet();paint(false);
 });
+{let ch=0;S.wish.forEach(w=>{if(w.list){const n=w.list.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'');if(n!==w.list){w.list=n;ch=1}}});if(ch)save()}
 render();stag();app.classList.add('enter');
 {const sp=$('#splash');if(sp){const go=()=>{setTimeout(()=>{sp.classList.add('sk');setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),450)},reduced?0:520);if(!reduced){app.classList.remove('enter');void app.offsetWidth;stag();app.classList.add('enter')}},reduced?0:Math.max(0,1450-performance.now()))};Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1800))]).then(go,go)}}
 {const IK='wardrobe2.intro',el=$('#intro');let seen=false;try{seen=!!localStorage.getItem(IK)}catch(e){}
