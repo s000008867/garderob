@@ -135,8 +135,38 @@ main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform
 .hz{position:relative;padding-top:6px}
 .rod{position:absolute;left:0;right:0;top:20px;height:10px;border-radius:5px;background:linear-gradient(#fff,#b9b9c2 40%,#6c6c77 62%,#d9d9df);box-shadow:0 7px 9px -3px rgba(0,0,0,.4)}
 .hang,.srow{display:flex;overflow-x:auto;scrollbar-width:none;perspective:900px;position:relative;z-index:2;scroll-snap-type:x proximity}.hang::-webkit-scrollbar,.srow::-webkit-scrollbar{display:none}
-.hang{padding:0 14px 14px;min-height:170px}
-.hg{flex:none;width:118px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;scroll-snap-align:center;transform-origin:50% 22px;transform:rotateY(var(--ry,0deg)) rotate(var(--r,0deg));color:inherit}
+.hang{padding:0 14px 0;min-height:140px}
+.hz .hang{scroll-snap-type:none}
+.hg{flex:none;width:30px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 22px;transform:rotate(var(--r,0deg));color:inherit;transition:width .6s cubic-bezier(.3,.8,.2,1)}
+.hg.on{width:138px}
+.hw{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;transform:perspective(520px) rotateY(76deg);filter:brightness(.82);transition:transform .65s cubic-bezier(.3,.8,.2,1),filter .65s}
+.hg.on .hw{transform:perspective(520px) rotateY(0);filter:none}
+.hg:nth-child(even):not(.on) .hw{transform:perspective(520px) rotateY(-76deg)}
+.hname{text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--lbl);min-height:18px;margin:2px 0 4px;transition:opacity .25s}
+.hname.sw{opacity:0}
+/* крупный просмотр вещи */
+.focus{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(240,234,226,.6);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);animation:fade .3s}
+:root[data-theme=dark] .focus{background:rgba(16,13,11,.62)}
+.focus.out{opacity:0;transition:opacity .25s}
+.fz{position:relative;display:flex;flex-direction:column;align-items:center;animation:fin .75s cubic-bezier(.3,1.3,.5,1)}
+.fz.l{animation-name:finl}.fz.r{animation-name:finr}
+@keyframes fin{from{transform:translateY(-50px) rotate(7deg) scale(.85);opacity:0}}
+@keyframes finl{from{transform:translateX(-90px) perspective(600px) rotateY(70deg);opacity:0}}@keyframes finr{from{transform:translateX(90px) perspective(600px) rotateY(-70deg);opacity:0}}
+.fz .hk{width:96px;height:76px;margin-bottom:-56px}
+.fz .gm{width:min(70vw,280px);height:min(76vw,300px)}
+.fz .gm svg,.fz .gm img.cut{filter:drop-shadow(14px 22px 14px rgba(0,0,0,.3))}.fz .gm img.pic{width:min(62vw,240px);height:min(74vw,290px)}
+.tags{position:absolute;top:70px;right:-6px;display:flex;gap:6px;transform-origin:50% 0;animation:tagsw 1.6s .4s ease-in-out both}
+@keyframes tagsw{0%{transform:rotate(-14deg)}35%{transform:rotate(8deg)}65%{transform:rotate(-4deg)}100%{transform:rotate(0)}}
+.tg{position:relative;width:28px;height:70px;border-radius:5px 5px 4px 4px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 10px -4px rgba(0,0,0,.4)}
+.tg::before{content:"";position:absolute;top:-16px;left:50%;width:1px;height:18px;background:rgba(0,0,0,.45)}
+.tg::after{content:"";position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.tg:nth-child(2){margin-top:12px}
+.fname{font:600 clamp(18px,5vw,24px)/1.15 Unbounded,Manrope,sans-serif;text-align:center;margin-top:8px;padding:0 20px}
+.fsub{font-size:13px;color:var(--mut);text-align:center}
+.fbar{display:flex;gap:8px;align-items:center;margin-top:14px}
+.fbar .btn{min-height:42px}.fnav{width:44px;height:44px;border-radius:50%;border:1px solid var(--gline);background:var(--glass);font-size:20px;line-height:1}
+.fin{display:flex;flex-direction:column;align-items:center}
+.fx{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--gline);background:var(--glass);font-size:18px}
 .hk{width:54px;height:42px;margin-bottom:-31px;position:relative;z-index:2;fill:none;stroke:url(#metal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
 .gm{width:110px;height:122px;display:grid;place-items:center}
 .gm svg{width:100%;height:100%;filter:drop-shadow(9px 13px 7px rgba(0,0,0,.3))}
@@ -446,7 +476,7 @@ function pairAct(a,id){
   else return false;return true;
 }
 
-let tab='home',fcat='all',pickId='',wview='rail';try{wview=localStorage.getItem('wardrobe2.view')||'rail'}catch(e){}
+let tab='home',fcat='all',pickId='',wview='rail',hA=0,HL=[];try{wview=localStorage.getItem('wardrobe2.view')||'rail'}catch(e){}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cat=k=>CATS.find(c=>c[0]===k)||CATS[0];
@@ -459,6 +489,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const gsvg=(c,h)=>`<svg viewBox="0 0 24 24" class="g"><path d="${GP[c]||GP.top}" fill="${h}" stroke="rgba(0,0,0,.35)" stroke-width=".6" stroke-linejoin="round"/>${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>':''}</svg>`;
 const vsvg=(c,h)=>{const d=GP[c]||GP.top,one=`<path d="${d}" fill="${h}"/><path d="${d}" fill="url(#vsh)"/><path d="${d}" fill="url(#vtl)"/><path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".4" stroke-linejoin="round"/>`;
   return `<svg viewBox="0 0 24 24">${c==='shoes'?`<g transform="translate(-1.6 -2.2)" opacity=".8">${one}</g><g transform="translate(1 0)">${one}</g>`:one}${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="#5a4636" stroke-width="1.3" stroke-linecap="round"/>':''}</svg>`};
+const HOOK='<svg class="hk" viewBox="0 0 56 44"><path d="M24 9a4 4 0 1 1 4 4c-1.2.3-2 1.2-2 2.4V18L50 34c1.3.9.7 2.6-.9 2.6H6.9c-1.6 0-2.2-1.7-.9-2.6L28 18"/></svg>';
 const vis=i=>i.photo?`<img class="${i.cut?'cut':'pic'}" src="${esc(i.photo)}" alt="">`:vsvg(i.cat,col(i.color)[2]);
 const thumb=i=>`<div class="ph">${i.photo?`<img ${i.cut?'class="cut" ':''}src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
@@ -501,9 +532,9 @@ function vWardrobe(){
   return `<div class="chips">${[['all','Все']].concat(CATS).map(c=>`<button class="chip" data-act="fcat" data-id="${c[0]}" aria-pressed="${fcat===c[0]}">${c[1]} ${c[0]==='all'?all.length:all.filter(i=>i.cat===c[0]).length}</button>`).join('')}</div>`+
   (S.sample?`<p class="note">Здесь примеры вещей — замените их своими. <button data-act="clearsample">Убрать примеры</button></p>`:'')+
   `<div class="vt"><button data-act="wview" data-id="rail" aria-pressed="${wview==='rail'}">Вешалка</button><button data-act="wview" data-id="grid" aria-pressed="${wview==='grid'}">Сетка</button></div>`+
-  (wview==='rail'?(()=>{const sh=['acc','shoes'],H=its.filter(i=>!sh.includes(i.cat)),B=its.filter(i=>i.cat==='acc'),Sh=its.filter(i=>i.cat==='shoes'),A=fcat==='all';
+  (wview==='rail'?(()=>{const sh=['acc','shoes'],H=HL=its.filter(i=>!sh.includes(i.cat));if(hA>=H.length)hA=0;const B=its.filter(i=>i.cat==='acc'),Sh=its.filter(i=>i.cat==='shoes'),A=fcat==='all';
     const shelf=(t,a)=>`<div class="sz"><div class="srow">${a.length?a.map(i=>`<button class="si" data-act="item" data-id="${esc(i.id)}" aria-label="${esc(i.name)}"><div class="gm">${vis(i)}</div></button>`).join(''):`<p class="cz">${t} — пока пусто</p>`}</div><div class="board"><span>${t}</span></div></div>`;
-    return `<div class="closet">${A||!sh.includes(fcat)?`<div class="hz"><div class="rod"></div><div class="hang">${H.length?H.map(i=>`<button class="hg" data-act="item" data-id="${esc(i.id)}"><svg class="hk" viewBox="0 0 56 44"><path d="M24 9a4 4 0 1 1 4 4c-1.2.3-2 1.2-2 2.4V18L50 34c1.3.9.7 2.6-.9 2.6H6.9c-1.6 0-2.2-1.7-.9-2.6L28 18"/></svg><div class="gm">${vis(i)}</div><small>${esc(i.name)}</small></button>`).join(''):'<p class="cz">Повесьте первую вещь</p>'}</div></div>`:''}${A||fcat==='acc'?shelf('Сумки и аксессуары',B):''}${A||fcat==='shoes'?shelf('Обувь',Sh):''}</div>`})()+`<button class="btn" data-act="item" style="width:100%">+ Добавить вещь</button>`:
+    return `<div class="closet">${A||!sh.includes(fcat)?`<div class="hz"><div class="rod"></div><div class="hang">${H.length?H.map((i,n)=>`<button class="hg${n===hA?' on':''}" data-act="hpick" data-id="${n}" aria-label="${esc(i.name)}"><span class="hw">${HOOK}<div class="gm">${vis(i)}</div></span></button>`).join(''):'<p class="cz">Повесьте первую вещь</p>'}</div><div class="hname">${H[hA]?esc(H[hA].name):''}</div></div>`:''}${A||fcat==='acc'?shelf('Сумки и аксессуары',B):''}${A||fcat==='shoes'?shelf('Обувь',Sh):''}</div>`})()+`<button class="btn" data-act="item" style="width:100%">+ Добавить вещь</button>`:
   `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="card tag" data-act="item" data-id="${esc(i.id)}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`);
 }
 function vLooks(){
@@ -575,9 +606,22 @@ function swing(imp){const els=[...app.querySelectorAll('.hg')];if(!els.length||r
     es.forEach((e,i)=>{if(HG.a[i]===undefined){HG.a[i]=0;HG.v[i]=0}const k=.06+(i%3)*.008;HG.v[i]+=-k*HG.a[i];HG.v[i]*=.93;HG.a[i]=Math.max(-16,Math.min(16,HG.a[i]+HG.v[i]));en+=Math.abs(HG.a[i])+Math.abs(HG.v[i]);e.style.setProperty('--r',HG.a[i].toFixed(2)+'deg')});
     HG.raf=en>.05*es.length&&es.length?requestAnimationFrame(f):0})}
 function cf(row){const W=row.clientWidth,sl=row.scrollLeft;for(const el of row.children){if(!el.matches('.hg,.si'))continue;const c=el.offsetLeft-sl+el.offsetWidth/2-W/2;el.style.setProperty('--ry',Math.max(-36,Math.min(36,-c/W*50)).toFixed(1)+'deg')}}
-new MutationObserver(()=>requestAnimationFrame(()=>app.querySelectorAll('.hang,.srow').forEach(cf))).observe(app,{childList:true});
-addEventListener('resize',()=>app.querySelectorAll('.hang,.srow').forEach(cf));
-app.addEventListener('scroll',e=>{const h=e.target;if(!h.classList)return;if(h.classList.contains('srow')){cf(h);return}if(!h.classList.contains('hang'))return;cf(h);const x=h.scrollLeft;if(h._x!==undefined)swing(Math.max(-2.2,Math.min(2.2,(x-h._x)*-.09)));h._x=x},{capture:true,passive:true});
+new MutationObserver(()=>requestAnimationFrame(()=>{app.querySelectorAll('.srow').forEach(cf);const o=app.querySelector('.hg.on');o&&o.parentNode.scrollTo({left:o.offsetLeft-o.parentNode.clientWidth/2+69})})).observe(app,{childList:true});
+addEventListener('resize',()=>app.querySelectorAll('.srow').forEach(cf));
+app.addEventListener('scroll',e=>{const h=e.target;if(!h.classList)return;if(h.classList.contains('srow')){cf(h);return}if(!h.classList.contains('hang'))return;const x=h.scrollLeft;if(h._x!==undefined)swing(Math.max(-2.2,Math.min(2.2,(x-h._x)*-.09)));h._x=x},{capture:true,passive:true});
+/* крупный просмотр: вещь по центру, вокруг размыто, бирки цвета и категории */
+let FZ=null;
+function fzHTML(n,dir){const i=HL[n];if(!i)return'';const c=col(i.color);const dark=['black','navy','brown','denim'].includes(i.color);
+  return `<div class="fz ${dir||''}"><div class="hw" style="transform:none;filter:none">${HOOK}<div class="gm">${vis(i)}</div></div>
+   <div class="tags"><span class="tg" style="background:${c[2]};color:${dark?'#fff':'#222'}">${esc(c[1])}</span><span class="tg" style="background:#151515;color:#fff">${esc(cat(i.cat)[1])}</span></div></div>
+   <div class="fname">${esc(i.name)}</div><div class="fsub">${esc(cat(i.cat)[1])} · ${esc(c[1])}</div>
+   <div class="fbar"><button class="fnav" data-f="-1" aria-label="Предыдущая"${HL.length<2?' disabled':''}>‹</button><button class="btn pri" data-act="item" data-id="${esc(i.id)}">Открыть</button><button class="fnav" data-f="1" aria-label="Следующая"${HL.length<2?' disabled':''}>›</button></div>`}
+function focusOpen(n){focusClose(true);FZ=document.createElement('div');FZ.className='focus';FZ.innerHTML=`<button class="fx" data-f="x" aria-label="Закрыть">✕</button><div class="fin">${fzHTML(n)}</div>`;FZ.dataset.n=n;document.body.appendChild(FZ);buzz();
+  FZ.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(e.target===FZ||(f&&f.dataset.f==='x')){focusClose();return}
+    if(f){const d=+f.dataset.f,m=(+FZ.dataset.n+d+HL.length)%HL.length;FZ.dataset.n=m;hA=m;FZ.querySelector('.fin').innerHTML=fzHTML(m,d>0?'r':'l');tick();return}
+    if(e.target.closest('[data-act=item]'))focusClose()});
+  let fx0=null;FZ.addEventListener('touchstart',e=>{fx0=e.touches[0].clientX},{passive:true});FZ.addEventListener('touchend',e=>{if(fx0===null)return;const d=e.changedTouches[0].clientX-fx0;fx0=null;if(Math.abs(d)>50&&HL.length>1){const s=d<0?1:-1,m=(+FZ.dataset.n+s+HL.length)%HL.length;FZ.dataset.n=m;hA=m;FZ.querySelector('.fin').innerHTML=fzHTML(m,s>0?'r':'l');tick()}})}
+function focusClose(now){if(!FZ)return;const f=FZ;FZ=null;if(now){f.remove();return}f.classList.add('out');setTimeout(()=>f.remove(),250);if(tab==='wardrobe')paint(false)}
 function stag(){let k=0;app.querySelectorAll('.hi,.card,.wbar,.askmini').forEach(el=>{el.style.animationDelay=Math.min(k++,12)*55+'ms'})}
 function paint(anim){app.innerHTML=VIEWS[tab]();if(anim){app.classList.remove('enter');void app.offsetWidth;stag();app.classList.add('enter')}}
 /* жидкая плашка: перетекает к выбранному пункту, растягиваясь по пути */
@@ -840,6 +884,9 @@ document.addEventListener('click',e=>{
     S.wish.push({id:uid(),name:((p.brand?p.brand+' ':'')+(p.name||'')).trim().slice(0,120),url:`https://www.wildberries.ru/catalog/${p.id}/detail.aspx`,img,price:p.price?Math.round(p.price):'',owner:S.who,prio:1,done:false,cat:'',color:''});
     buzz();save();b.textContent='✓ В вишлисте';b.disabled=true;if(tab==='wish'||tab==='home')paint(false)}
   else if(a==='wphotodel'){const f=b.closest('form');f.photo.value='';const im=f.img.value;$('#wprev').innerHTML=im?`<img class="wimg big" src="${esc(im)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'';b.remove()}
+  else if(a==='hpick'){const n=+id;if(n===hA){focusOpen(n);return}hA=n;tick();
+    app.querySelectorAll('.hg').forEach((e,k)=>e.classList.toggle('on',k===n));const hn=app.querySelector('.hname');if(hn){hn.classList.add('sw');setTimeout(()=>{hn.textContent=HL[n]?HL[n].name:'';hn.classList.remove('sw')},220)}
+    const row=b.parentNode;setTimeout(()=>row.scrollTo({left:b.offsetLeft-row.clientWidth/2+69,behavior:'smooth'}),60);swing(1.2)}
   else if(a==='fcat'){fcat=id;tick();paint(false);swing(8)}
   else if(a==='wview'){wview=id;try{localStorage.setItem('wardrobe2.view',id)}catch(e){}tick();paint(true)}
   else if(a==='clearsample'){const sid=x=>/^[sow]\d+$/.test(x.id);S.items=S.items.filter(x=>!sid(x));S.outfits=S.outfits.filter(x=>!sid(x));S.wish=S.wish.filter(x=>!sid(x));S.sample=false;save();paint(true)}
