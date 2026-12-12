@@ -531,6 +531,59 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .fx{background:var(--card);border-color:var(--gline);-webkit-backdrop-filter:none;backdrop-filter:none}
 .shb{border-radius:28px 28px 0 0}
 .dki .bcm{display:flex;align-items:center;justify-content:space-between;gap:8px}.dki .pr{color:var(--ink)}
+/* живые вещи */
+.art{overflow:visible}
+.art path{vector-effect:none}
+.bcp .art,.wvp .art,.dkp .art,.tag .art,.polp .art,.rgift .art{transform-origin:50% 8%;animation:breathe2 5.5s ease-in-out infinite}
+.bc:nth-child(3n+1) .art{animation-delay:-1.8s}.bc:nth-child(3n+2) .art{animation-delay:-3.4s}.tag:nth-child(odd) .art{animation-delay:-2.6s}
+@keyframes breathe2{0%,100%{transform:rotate(-1.2deg) scale(1)}50%{transform:rotate(1.2deg) scale(1.025,1.01)}}
+.wvp .art{animation-duration:4.5s}
+/* живые иконки панели */
+.nav button svg{overflow:visible}
+.nav button[aria-current=page] svg{fill:currentColor;stroke:currentColor}
+.nav button[data-tab=wish][aria-current=page]{color:var(--acc)}
+.nav button.bump{animation:none}
+.nav button.bump[data-tab=home] svg{animation:ihome .6s cubic-bezier(.3,1.6,.5,1)}@keyframes ihome{30%{transform:translateY(-4px) scale(1.12,.9)}60%{transform:translateY(0) scale(.94,1.08)}}
+.nav button.bump[data-tab=wardrobe] svg{transform-origin:50% 25%;animation:ihang .9s ease-out}@keyframes ihang{20%{transform:rotate(16deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(5deg)}}
+.nav button.bump[data-tab=looks] svg{animation:igrid .6s cubic-bezier(.3,1.5,.5,1)}@keyframes igrid{50%{transform:rotate(90deg) scale(.82)}100%{transform:rotate(90deg)}}
+.nav button.bump[data-tab=wish] svg{animation:iheart .7s ease-out}@keyframes iheart{15%{transform:scale(1.3)}30%{transform:scale(.92)}45%{transform:scale(1.18)}65%{transform:scale(1)}}
+.nav button.bump[data-tab=shop] svg{animation:ispark .7s cubic-bezier(.3,1.4,.5,1)}@keyframes ispark{50%{transform:rotate(180deg) scale(1.25)}100%{transform:rotate(360deg)}}
+.nav button[data-tab=shop][aria-current=page] svg path:last-child{animation:twk 2.4s ease-in-out infinite;transform-origin:18.5px 18px}@keyframes twk{50%{opacity:.35;transform:scale(.6)}}
+/* гардероб в стиле бутика */
+.chips{margin-bottom:12px}.chip{border-color:var(--gline);background:var(--card);border-radius:14px;font-weight:600}.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.closet{border-radius:28px;padding:14px 6px 12px;background:radial-gradient(80% 50% at 50% 0,#fff,transparent 72%),linear-gradient(#f7f5f1,#ebe7e1);box-shadow:inset 0 0 0 1px var(--gline),0 1px 2px rgba(0,0,0,.03);--lbl:#9a958d}
+:root[data-theme=dark] .closet{background:radial-gradient(80% 50% at 50% 0,rgba(255,255,255,.09),transparent 72%),linear-gradient(#141416,#0b0b0c);box-shadow:inset 0 0 0 1px var(--gline);--lbl:#7d7c82}
+.rod{height:5px;top:22px;left:14px;right:14px;border-radius:3px;background:linear-gradient(#fff,#c9c9cf 45%,#86868f 70%,#dedee3);box-shadow:0 6px 10px -4px rgba(0,0,0,.3)}
+:root[data-theme=dark] .rod{background:linear-gradient(#9a9aa2,#55555c 50%,#2a2a2e 75%,#6a6a72)}
+.hk path{stroke-width:2.2}
+.hname{font-weight:600;letter-spacing:.14em;font-size:11px;color:var(--ink)}
+.board{height:6px;margin:0 10px;border-radius:3px;background:linear-gradient(#e3ded6,#cfc8be);box-shadow:0 10px 14px -8px rgba(0,0,0,.25)}
+.board::before{height:16px;background:linear-gradient(#dcd6cd,#efebe5);transform:perspective(240px) rotateX(55deg)}
+:root[data-theme=dark] .board{background:linear-gradient(#2c2c30,#1c1c1f)}:root[data-theme=dark] .board::before{background:linear-gradient(#1f1f22,#2a2a2e)}
+.board span{top:calc(100% + 10px);font-size:9px;letter-spacing:.2em;color:var(--lbl);font-weight:700}
+.sz{padding-top:14px;padding-bottom:20px}.si::after{bottom:3px;opacity:.6}
+.gm svg{filter:drop-shadow(5px 10px 8px rgba(0,0,0,.22))}
+.focus{background:color-mix(in srgb,var(--bg) 80%,transparent)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 10px}
+.tag{border:0;background:none;padding:0;color:inherit;display:flex;flex-direction:column;gap:4px;text-align:start}
+.tag .ph{border-radius:22px;aspect-ratio:4/5;background:color-mix(in srgb,var(--c) 16%,var(--soft));margin-bottom:4px}
+:root[data-theme=dark] .tag .ph{background:color-mix(in srgb,var(--c) 14%,#1a1a1d)}
+.tag .g{width:66%;height:66%;filter:drop-shadow(3px 8px 8px rgba(0,0,0,.22))}
+.tag b{padding:0 4px;font-size:14px}.tag .meta{padding:0 4px}
+.add{border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:22px;min-height:0;aspect-ratio:4/5;color:var(--mut);font-weight:600;background:none}
+/* образы */
+.look{padding:0;border:0;background:none;box-shadow:none;margin-bottom:26px}
+.cover{border-radius:26px;margin-bottom:10px;background:radial-gradient(120% 80% at 80% 10%,color-mix(in srgb,var(--c2) 22%,#f6f3ee),transparent 62%),radial-gradient(90% 70% at 10% 90%,color-mix(in srgb,var(--c1) 18%,#efebe5),transparent 70%),#f1eee9}
+.cover::after{background:linear-gradient(transparent 62%,rgba(0,0,0,.42))}
+.ci .ph{background:#fff;border-radius:16px;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.lmeta{display:flex;flex-direction:column;padding:0 4px}.lmeta b{font-size:16px;font-weight:700}.look .lmeta small{font-size:13px}
+.soc{display:flex;align-items:center;gap:4px;margin-top:6px}.soc .sp{flex:1}
+.ib{display:inline-flex;align-items:center;gap:6px;min-height:40px;min-width:40px;padding:0 8px;border:0;border-radius:20px;background:none;color:var(--ink);font-size:13px;font-weight:600}
+.ib svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.ib:active svg{transform:scale(.85)}.ib span:empty{display:none}
+.lk[aria-pressed=true]{color:var(--acc);border:0}.lk[aria-pressed=true] svg{fill:currentColor}
+.lk.pop svg{animation:iheart .7s ease-out}
+.lastc{background:none;padding:2px 12px 0;color:var(--ink)}
 </style>
 <div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -743,9 +796,34 @@ const rub=n=>n?Number(n).toLocaleString('ru-RU')+' ₽':'0 ₽';
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)};
 const comp=(a,b)=>!a||!b||a===b||NEUTRAL.includes(a)||NEUTRAL.includes(b)||(PAIR[a]||[]).includes(b)||(PAIR[b]||[]).includes(a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const gsvg=(c,h)=>`<svg viewBox="0 0 24 24" class="g"><path d="${GP[c]||GP.top}" fill="${h}" stroke="rgba(0,0,0,.35)" stroke-width=".6" stroke-linejoin="round"/>${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2"/>':''}</svg>`;
-const vsvg=(c,h)=>{const d=GP[c]||GP.top,one=`<path d="${d}" fill="${h}"/><path d="${d}" fill="url(#vsh)"/><path d="${d}" fill="url(#vtl)"/><path d="${d}" fill="none" stroke="rgba(0,0,0,.3)" stroke-width=".4" stroke-linejoin="round"/>`;
-  return `<svg viewBox="0 0 24 24">${c==='shoes'?`<g transform="translate(-1.6 -2.2)" opacity=".8">${one}</g><g transform="translate(1 0)">${one}</g>`:one}${c==='acc'?'<path d="M9 9V7.5a3 3 0 0 1 6 0V9" fill="none" stroke="#5a4636" stroke-width="1.3" stroke-linecap="round"/>':''}</svg>`};
+/* вещи: детальные иллюстрации — ткань, швы, складки, фурнитура */
+const ART={
+ top:{b:'M17 6c2 2.6 4.4 3.6 7 3.6S29 8.6 31 6l8.2 4 4.8 9-5.6 3.2-2.4-2.8V42c0 1-.8 1.6-2 1.6H14c-1.2 0-2-.6-2-1.6V19.4l-2.4 2.8L4 19l4.8-9Z',
+  f:[['M17 6c2 2.6 4.4 3.6 7 3.6S29 8.6 31 6c-1.4 4.4-4 6.2-7 6.2S18.4 10.4 17 6Z','#000',.22],['M4 19l5.6 3.2 1.1-1.3-5.5-3.3Z','#000',.12],['M44 19l-5.6 3.2-1.1-1.3 5.5-3.3Z','#000',.12]],
+  l:['M12 19.4v-5.6','M36 19.4v-5.6','M16.5 24c1.6 6 .8 12 1.6 18','M31.5 25.5c-1 6 .4 11.4-1.2 16.6','M12.6 40.6h22.8','M18.4 8.4c1.6 2 3.6 2.8 5.6 2.8s4-.8 5.6-2.8']},
+ bottom:{b:'M13.6 5h20.8l2.4 38.4h-9.6L24 17.6l-3.2 25.8h-9.6Z',
+  f:[['M13.6 5h20.8l.3 4.4H13.3Z','#000',.2],['M24 9.4v8.2','#fff',0],['M27.2 43.4l-.2-1.6h9.6l.2 1.6ZM11.2 43.4l.2-1.6H21l-.2 1.6Z','#000',.14]],
+  l:['M24 9.6v7.6','M14 10.4c3 .8 5 2.8 5.6 5.4','M34 10.4c-3 .8-5 2.8-5.6 5.4','M18.6 19 16.4 41.6','M29.4 19l2.2 22.6','M16 5v4.4','M32 5v4.4','M24 5v4.4'],
+  d:[[24,7.2,.9,'#d8b56a']]},
+ dress:{b:'M18.6 4.6h10.8l.9 4.8c0 2.6-1.6 4.6-1.6 6.6l11 27c-5.6 1.6-10.6 2.2-15.7 2.2s-10.1-.6-15.7-2.2l11-27c0-2-1.6-4-1.6-6.6Z',
+  f:[['M19.4 16c3 1.4 6.2 1.4 9.2 0l.6 1.8c-3.4 1.4-7 1.4-10.4 0Z','#000',.2],['M18.6 4.6 17.8 1M29.4 4.6l.8-3.6','#000',0]],
+  l:['M18.6 4.6 17.6 1.2','M29.4 4.6l1-3.4','M24 18.4v26','M20.4 18.6 14 43','M27.6 18.6 34 43','M21 6.6c1 1.6 2 2.2 3 2.2s2-.6 3-2.2']},
+ outer:{b:'M17 4l7 4.4L31 4l8.6 4 3.4 32-6.2 1.2-.8-18.4V44H12V22.8l-.8 18.4L5 40 8.4 8Z',
+  f:[['M17 4l7 4.4-3 11.6-4.6-7.6Z','#000',.16],['M31 4l-7 4.4 3 11.6 4.6-7.6Z','#000',.1],['M14 32.4h6v2.2h-6ZM28 32.4h6v2.2h-6Z','#000',.16]],
+  l:['M24 8.4V44','M12 22.8V14','M36 22.8V14','M12.2 42.4h23.6','M5.6 36.6l5.6.8','M42.4 36.6l-5.6.8'],
+  d:[[26.4,24,1,'#3a2a1c'],[26.4,30.6,1,'#3a2a1c'],[26.4,37.2,1,'#3a2a1c']]},
+ shoes:{b:'M4 33.4c0-5.6 1.8-8.8 5-9.8l6-2.2c2.2 3 5 5 9 5.6l13 2.4c4.6.9 8 3 8 6.2V37H4Z',
+  f:[['M4 36.2h41v2.6c0 1.2-1 2.2-2.2 2.2H6.2C5 41 4 40 4 38.8Z','#fff',.92],['M4 36.2h41v1.2H4Z','#000',.12],['M36.6 29.2c4.4.9 8.4 2.8 8.4 6.4V37h-6.4c0-3.4-.8-6-2-7.4Z','#000',.1],['M4 33.4c0-3 .6-5.3 1.8-6.9l2 .3c-.8 2.4-.8 5.4-.6 9.4H4Z','#000',.12]],
+  l:['M15.4 23.4l3.4-1.8','M18.4 25.4l3.4-2','M21.8 26.8l3-2','M12.6 31.4c8.4-1.4 16.4-.6 23.4 2','M6 36.2h38.8']},
+ acc:{b:'M9 18h30l2.5 24c.1 1.2-.7 2-1.9 2H8.4c-1.2 0-2-.8-1.9-2Z',
+  f:[['M9 18h30l-.8 9c-5.2 3-23.2 3-28.4 0Z','#000',.16],['M21.6 26.2h4.8v4h-4.8Z','#d8b56a',1]],
+  l:['M10.2 21l-1.4 20.6','M37.8 21l1.4 20.6','M9.6 41.4h28.8','M10 27c5.4 2.6 22.6 2.6 28 0'],
+  h:'M16 18v-4.6c0-6.4 16-6.4 16 0V18'}};
+const vsvg=(c,h,cls='art')=>{const A=ART[c]||ART.top;
+  const L=A.l.map(d=>`<path d="${d}" fill="none" stroke="rgba(0,0,0,.2)" stroke-width=".7" stroke-linecap="round"/><path d="${d}" transform="translate(.5 .4)" fill="none" stroke="rgba(255,255,255,.22)" stroke-width=".6" stroke-linecap="round"/>`).join('');
+  const one=`${A.h?`<path d="${A.h}" fill="none" stroke="#4a3626" stroke-width="2.6" stroke-linecap="round"/><path d="${A.h}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width=".7" stroke-linecap="round" transform="translate(-.5 -.3)"/>`:''}<path d="${A.b}" fill="${h}"/>${A.f.map(([d,f,o])=>o?`<path d="${d}" fill="${f}" fill-opacity="${o}"/>`:'').join('')}<path d="${A.b}" fill="url(#vsh)"/><path d="${A.b}" fill="url(#vtl)"/>${L}${(A.d||[]).map(([x,y,r,f])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/><circle cx="${x-.25}" cy="${y-.25}" r="${r*.4}" fill="#fff" fill-opacity=".5"/>`).join('')}<path d="${A.b}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width=".55" stroke-linejoin="round"/>`;
+  return `<svg viewBox="0 0 48 48" class="${cls}">${c==='shoes'?`<g transform="translate(-3.4 -6.2)" opacity=".55">${one}</g>${one}`:one}</svg>`};
+const gsvg=(c,h)=>vsvg(c,h,'art g');
 const HOOK='<svg class="hk" viewBox="0 0 56 44"><path d="M24 9a4 4 0 1 1 4 4c-1.2.3-2 1.2-2 2.4V18L50 34c1.3.9.7 2.6-.9 2.6H6.9c-1.6 0-2.2-1.7-.9-2.6L28 18"/></svg>';
 const vis=i=>i.photo?`<img class="${i.cut?'cut':'pic'}" src="${esc(i.photo)}" alt="">`:vsvg(i.cat,col(i.color)[2]);
 const thumb=i=>`<div class="ph">${i.photo?`<img ${i.cut?'class="cut" ':''}src="${esc(i.photo)}" alt="">`:gsvg(i.cat,col(i.color)[2])}</div>`;
@@ -829,15 +907,15 @@ function vWardrobe(){
   (wview==='rail'?(()=>{const sh=['acc','shoes'],H=HL=its.filter(i=>!sh.includes(i.cat));if(hA>=H.length)hA=0;const B=its.filter(i=>i.cat==='acc'),Sh=its.filter(i=>i.cat==='shoes'),A=fcat==='all';
     const shelf=(t,a)=>`<div class="sz"><div class="srow">${a.length?a.map(i=>`<button class="si" data-act="item" data-id="${esc(i.id)}" aria-label="${esc(i.name)}"><div class="gm">${vis(i)}</div></button>`).join(''):`<p class="cz">${t} — пока пусто</p>`}</div><div class="board"><span>${t}</span></div></div>`;
     return `<div class="closet">${A||!sh.includes(fcat)?`<div class="hz"><div class="rod"></div><div class="hang">${H.length?H.map((i,n)=>`<button class="hg${n===hA?' on':''}" data-act="hpick" data-id="${n}" aria-label="${esc(i.name)}"><span class="hw">${HOOK}<div class="gm">${vis(i)}</div></span></button>`).join(''):'<p class="cz">Повесьте первую вещь</p>'}</div><div class="hname">${H[hA]?esc(H[hA].name):''}</div></div>`:''}${A||fcat==='acc'?shelf('Сумки и аксессуары',B):''}${A||fcat==='shoes'?shelf('Обувь',Sh):''}</div>`})()+`<button class="btn" data-act="item" style="width:100%">+ Добавить вещь</button>`:
-  `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="card tag" data-act="item" data-id="${esc(i.id)}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`);
+  `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="tag" data-act="item" data-id="${esc(i.id)}" style="--c:${col(i.color)[2]}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`);
 }
 function vLooks(){
   const ls=mine(S.outfits);
   return `<div class="rowb"><button class="btn pri" data-act="look">+ Новый образ</button><button class="btn" data-act="random">Случайный образ</button></div>`+
   (ls.length?ls.map((o,k)=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),c1=its[0]?col(its[0].color)[2]:'#e0306e',c2=its[1]?col(its[1].color)[2]:c1,
     dt=new Date(o.m||Date.now()).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(/\s*г\.?$/,'');
-    return `<article class="card look"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div><small>${plural(its.length,'вещь','вещи','вещей')}${its.length>4?' · на обложке 4':''}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
-      return `<div class="soc"><button class="mini lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}">${mineL?'❤️':'🤍'} ${L.length?L.map(x=>nm(x.by)).join(', '):'Нравится'}</button><button class="mini" data-act="cmts" data-id="${esc(o.id)}">💬 ${C.length||'Комментировать'}</button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}<div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
+    return `<article class="card look"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div><div class="lmeta"><b>${esc(o.name||'Без названия')}</b><small>${esc(o.occ?o.occ+' · ':'')}${plural(its.length,'вещь','вещи','вещей')}</small></div>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
+      return `<div class="soc"><button class="ib lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}" aria-label="Нравится"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></svg><span>${L.length?L.map(x=>nm(x.by)).join(', '):''}</span></button><button class="ib" data-act="cmts" data-id="${esc(o.id)}" aria-label="Комментарии"><svg viewBox="0 0 24 24"><path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8.5Z"/></svg><span>${C.length||''}</span></button><i class="sp"></i><button class="ib" data-act="look" data-id="${esc(o.id)}" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M5 19l1-4L15.5 5.5a2 2 0 0 1 3 3L9 18Z"/></svg></button><button class="ib" data-act="lookdel" data-id="${esc(o.id)}" aria-label="Удалить"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}</article>`}).join('')
   :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
 }
 const SZ=[['top','Одежда (верх)'],['bottom','Брюки / джинсы'],['shoes','Обувь'],['ring','Кольцо'],['height','Рост'],['note','Любит / не любит']];
