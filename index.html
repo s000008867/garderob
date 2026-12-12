@@ -274,18 +274,7 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 .unw .txt2{opacity:0;transform:translateY(10px);transition:all .5s .9s}.unw.open .txt2{opacity:1;transform:none}.unw.open .txt1{display:none}
 .unw .rowb{margin-top:6px}.unw .btn{color:#121214}.unw .btn.pri{background:#fff;border-color:#fff}
 .cf{position:absolute;left:50%;top:48%;width:8px;height:12px;border-radius:2px;pointer-events:none}
-/* манекен */
-.flip{perspective:1400px;margin-bottom:10px}.fl{position:relative;transition:transform .85s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}.flip.on .fl{transform:rotateY(180deg)}
-.flip .cover{margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
-.manq{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;cursor:pointer;background:radial-gradient(60% 50% at 50% 35%,#fffaf2,transparent 70%),linear-gradient(#efe8de,#dcd2c4)}
-:root[data-theme=dark] .manq{background:radial-gradient(60% 50% at 50% 35%,rgba(255,220,170,.18),transparent 70%),linear-gradient(#2a241f,#171310)}
-.mq{position:absolute;left:50%;top:5%;height:88%;aspect-ratio:200/340;transform:translateX(-50%)}
-.mq>svg{position:absolute;inset:0;width:100%;height:100%}
-.sl{position:absolute;display:grid;place-items:center}.sl svg{width:100%;height:100%;filter:drop-shadow(4px 8px 6px rgba(0,0,0,.25))}.sl img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(4px 8px 6px rgba(0,0,0,.25))}.sl img.pic{border-radius:10px}
-.s-top{left:20%;top:15%;width:60%;height:33%;z-index:3}.s-outer{left:14%;top:13%;width:72%;height:40%;z-index:4}.s-dress{left:16%;top:14%;width:68%;height:52%;z-index:2}
-.s-bottom{left:24%;top:42%;width:52%;height:44%;z-index:1}.s-shoes{left:26%;top:86%;width:48%;height:12%;z-index:1}.s-acc{left:70%;top:42%;width:34%;height:20%;z-index:5}
-.mql{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lbl,#6b5440);opacity:.8}
-main:is(.enter,.tin) .flip.on .sl{animation:dress .6s cubic-bezier(.3,1.3,.5,1) backwards}@keyframes dress{from{opacity:0;transform:translateY(-20px) scale(1.1)}}.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .wimg{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.wimg.big{width:100%;height:auto;max-height:220px;object-fit:contain}
 .wa{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.gb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .drow{width:100%;display:flex;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;text-align:start;color:inherit}.drow:first-of-type{border-top:0}
@@ -625,17 +614,12 @@ function vWardrobe(){
     return `<div class="closet">${A||!sh.includes(fcat)?`<div class="hz"><div class="rod"></div><div class="hang">${H.length?H.map((i,n)=>`<button class="hg${n===hA?' on':''}" data-act="hpick" data-id="${n}" aria-label="${esc(i.name)}"><span class="hw">${HOOK}<div class="gm">${vis(i)}</div></span></button>`).join(''):'<p class="cz">Повесьте первую вещь</p>'}</div><div class="hname">${H[hA]?esc(H[hA].name):''}</div></div>`:''}${A||fcat==='acc'?shelf('Сумки и аксессуары',B):''}${A||fcat==='shoes'?shelf('Обувь',Sh):''}</div>`})()+`<button class="btn" data-act="item" style="width:100%">+ Добавить вещь</button>`:
   `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="card tag" data-act="item" data-id="${esc(i.id)}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`);
 }
-const FLIP=new Set();
-const MQ='<svg viewBox="0 0 200 340" aria-hidden="true"><defs><linearGradient id="mqg" x1="0" x2="1"><stop offset="0" stop-color="#cbbfae"/><stop offset=".45" stop-color="#f3ece2"/><stop offset="1" stop-color="#bfb2a0"/></linearGradient></defs><g fill="url(#mqg)"><ellipse cx="100" cy="30" rx="15" ry="19"/><rect x="93" y="46" width="14" height="14" rx="4"/><path d="M62 64c10-6 26-8 38-8s28 2 38 8l6 54c-6 16-10 30-10 50l-2 20H68l-2-20c0-20-4-34-10-50Z"/><path d="M58 66c-8 4-12 16-14 34l-6 60c-1 8 7 9 9 2l10-58ZM142 66c8 4 12 16 14 34l6 60c1 8-7 9-9 2l-10-58Z"/><path d="M70 186h28l-2 128c0 6-12 6-12 0ZM102 186h28l-12 128c0 6-12 6-12 0Z"/></g><rect x="96" y="314" width="8" height="14" fill="#9a8b78"/><ellipse cx="100" cy="331" rx="38" ry="6" fill="#8a7b68"/></svg>';
-function manq(id,its){const by={};its.forEach(i=>{(by[i.cat]=by[i.cat]||[]).push(i)});
-  const sl=Object.entries(by).map(([c,a])=>a.slice(0,1).map(i=>`<div class="sl s-${c}">${vis(i)}</div>`).join('')).join('');
-  return `<div class="manq" data-act="flip" data-id="${esc(id)}"><div class="mq">${MQ}${sl}</div><div class="mql">Примерочная</div></div>`}
 function vLooks(){
   const ls=mine(S.outfits);
   return `<div class="rowb"><button class="btn pri" data-act="look">+ Новый образ</button><button class="btn" data-act="random">Случайный образ</button></div>`+
   (ls.length?ls.map((o,k)=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),c1=its[0]?col(its[0].color)[2]:'#e0306e',c2=its[1]?col(its[1].color)[2]:c1,
     dt=new Date(o.m||Date.now()).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(/\s*г\.?$/,'');
-    return `<article class="card look"><div class="flip${FLIP.has(o.id)?' on':''}"><div class="fl"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}" data-act="flip" data-id="${esc(o.id)}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div>${manq(o.id,its)}</div></div><button class="mini" data-act="flip" data-id="${esc(o.id)}" style="margin-bottom:6px">${FLIP.has(o.id)?'📖 Обложка':'👗 На манекене'}</button> <small>${plural(its.length,'вещь','вещи','вещей')}${its.length>4?' · на обложке 4':''}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
+    return `<article class="card look"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div><small>${plural(its.length,'вещь','вещи','вещей')}${its.length>4?' · на обложке 4':''}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
       return `<div class="soc"><button class="mini lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}">${mineL?'❤️':'🤍'} ${L.length?L.map(x=>nm(x.by)).join(', '):'Нравится'}</button><button class="mini" data-act="cmts" data-id="${esc(o.id)}">💬 ${C.length||'Комментировать'}</button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}<div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
   :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
 }
@@ -974,7 +958,6 @@ document.addEventListener('click',e=>{
   if(a.startsWith('pair')||a==='closesheet'){pairAct(a,id);return}
   if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
   else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
-  else if(a==='flip'){if(FLIP.has(id))FLIP.delete(id);else FLIP.add(id);tick();const f=b.closest('article').querySelector('.flip');f.classList.toggle('on',FLIP.has(id));const t=b.closest('article').querySelector('button.mini[data-act=flip]');if(t)t.textContent=FLIP.has(id)?'📖 Обложка':'👗 На манекене';return}
   else if(a==='unwrap'){unwrap(id);return}
   else if(a==='handgift'){const w=S.wish.find(x=>x.id===id);if(!w||ME===null)return;w.handed={by:ME,at:Date.now()};buzz();save();paint(false);toast(`Вручено — у ${S.people[w.owner]} появится коробка 🎁`);return}
   else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет 🤫')}
