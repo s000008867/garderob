@@ -246,7 +246,46 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 .aq.sm .aph{width:56px}.aph img{width:100%;height:100%;object-fit:cover}.noph{font-size:11px;color:var(--mut);padding:8px}
 .at{display:flex;flex-direction:column;gap:3px;min-width:0}.at span{font-size:14px}.at small{font-size:12px;color:var(--mut)}.at .yes{color:#16a34a;font-weight:600}.at .no{color:var(--acc);font-weight:600}
 .szg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}.szg small{display:block;color:var(--mut);font-size:12px}.szg b{font-weight:600;overflow-wrap:anywhere}
-.gifts{background:linear-gradient(135deg,rgba(242,90,146,.14),rgba(108,92,231,.1))}.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.gifts{background:linear-gradient(135deg,rgba(242,90,146,.14),rgba(108,92,231,.1))}
+/* подарочная коробка */
+.box{--bc:#e0306e;--rb:#ffd36b;position:relative;width:var(--bs,64px);height:calc(var(--bs,64px)*.82);margin-top:calc(var(--bs,64px)*.3);flex:none}
+.box i{position:absolute;inset:0;border-radius:calc(var(--bs,64px)*.08);background:linear-gradient(90deg,transparent 42%,var(--rb) 42% 58%,transparent 58%),linear-gradient(160deg,color-mix(in srgb,var(--bc) 80%,#fff),var(--bc) 55%,color-mix(in srgb,var(--bc) 70%,#000));box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),0 10px 18px -8px rgba(0,0,0,.45)}
+.box b{position:absolute;left:-7%;right:-7%;top:-18%;height:30%;border-radius:calc(var(--bs,64px)*.07);background:linear-gradient(90deg,transparent 41%,var(--rb) 41% 59%,transparent 59%),linear-gradient(color-mix(in srgb,var(--bc) 75%,#fff),var(--bc));box-shadow:0 4px 6px -2px rgba(0,0,0,.35);transform-origin:20% 100%}
+.box b::before,.box b::after{content:"";position:absolute;bottom:88%;left:50%;width:34%;height:110%;border:calc(var(--bs,64px)*.06) solid var(--rb);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform-origin:0 100%;filter:drop-shadow(0 2px 1px rgba(0,0,0,.2))}
+.box b::before{transform:rotate(-38deg) translateX(-8%)}.box b::after{transform:scaleX(-1) rotate(-38deg) translateX(-8%)}
+.box.wig{animation:wig 2.4s ease-in-out infinite}@keyframes wig{0%,70%,100%{transform:none}75%{transform:rotate(-6deg)}80%{transform:rotate(5deg)}85%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+.boxes{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none}.boxes div{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none;width:76px}.boxes small{font-size:11px;text-align:center;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gcard{display:flex;align-items:center;gap:16px;padding:14px 18px;margin-bottom:12px;width:100%;text-align:start;color:inherit;background:linear-gradient(135deg,rgba(242,90,146,.2),rgba(255,196,107,.18)),var(--glass)}
+.gcard h2{font-size:16px}.gcard p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+/* распаковка */
+.unw{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(14,10,18,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;animation:fade .3s;overflow:hidden}
+.unw .stage{position:relative;width:240px;height:260px;display:grid;place-items:end center}
+.unw .box{--bs:150px;cursor:pointer}
+.unw .rays{pointer-events:none;position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,120,.22) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);opacity:0;transition:opacity .6s;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.unw.open .rays{opacity:1}
+.unw.shake .box{animation:shake .5s ease-in-out 2}@keyframes shake{20%{transform:rotate(-8deg)}40%{transform:rotate(7deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+.unw.open .box b{transition:transform .7s cubic-bezier(.3,1.2,.5,1),opacity .7s .3s;transform:translate(-40px,-170px) rotate(-38deg);opacity:0}
+.unw.open .box i{transition:transform .6s .25s,opacity .5s .35s;transform:translateY(40px) scale(.9);opacity:0}
+.unw .gift{pointer-events:none;position:absolute;left:50%;bottom:30px;width:180px;height:200px;margin-left:-90px;display:grid;place-items:center;opacity:0;transform:translateY(60px) scale(.4)}
+.unw.open .gift{transition:transform .9s .35s cubic-bezier(.3,1.4,.5,1),opacity .4s .35s;opacity:1;transform:translateY(-10px) scale(1)}
+.unw .gift img{max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}.unw .gift svg{width:100%;height:100%;filter:drop-shadow(0 18px 24px rgba(0,0,0,.4))}
+.unw h2{font-size:22px;text-align:center;padding:0 24px}.unw p{margin:0;opacity:.75;font-size:14px;text-align:center}
+.unw .txt2{opacity:0;transform:translateY(10px);transition:all .5s .9s}.unw.open .txt2{opacity:1;transform:none}.unw.open .txt1{display:none}
+.unw .rowb{margin-top:6px}.unw .btn{color:#121214}.unw .btn.pri{background:#fff;border-color:#fff}
+.cf{position:absolute;left:50%;top:48%;width:8px;height:12px;border-radius:2px;pointer-events:none}
+/* манекен */
+.flip{perspective:1400px;margin-bottom:10px}.fl{position:relative;transition:transform .85s cubic-bezier(.3,.8,.2,1);transform-style:preserve-3d}.flip.on .fl{transform:rotateY(180deg)}
+.flip .cover{margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer}
+.manq{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;cursor:pointer;background:radial-gradient(60% 50% at 50% 35%,#fffaf2,transparent 70%),linear-gradient(#efe8de,#dcd2c4)}
+:root[data-theme=dark] .manq{background:radial-gradient(60% 50% at 50% 35%,rgba(255,220,170,.18),transparent 70%),linear-gradient(#2a241f,#171310)}
+.mq{position:absolute;left:50%;top:5%;height:88%;aspect-ratio:200/340;transform:translateX(-50%)}
+.mq>svg{position:absolute;inset:0;width:100%;height:100%}
+.sl{position:absolute;display:grid;place-items:center}.sl svg{width:100%;height:100%;filter:drop-shadow(4px 8px 6px rgba(0,0,0,.25))}.sl img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(4px 8px 6px rgba(0,0,0,.25))}.sl img.pic{border-radius:10px}
+.s-top{left:20%;top:15%;width:60%;height:33%;z-index:3}.s-outer{left:14%;top:13%;width:72%;height:40%;z-index:4}.s-dress{left:16%;top:14%;width:68%;height:52%;z-index:2}
+.s-bottom{left:24%;top:42%;width:52%;height:44%;z-index:1}.s-shoes{left:26%;top:86%;width:48%;height:12%;z-index:1}.s-acc{left:70%;top:42%;width:34%;height:20%;z-index:5}
+.mql{position:absolute;left:0;right:0;bottom:4%;text-align:center;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--lbl,#6b5440);opacity:.8}
+main:is(.enter,.tin) .flip.on .sl{animation:dress .6s cubic-bezier(.3,1.3,.5,1) backwards}@keyframes dress{from{opacity:0;transform:translateY(-20px) scale(1.1)}}.gifts small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .wimg{width:48px;height:48px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.wimg.big{width:100%;height:auto;max-height:220px;object-fit:contain}
 .wa{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.gb[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .drow{width:100%;display:flex;align-items:center;gap:12px;border:0;border-top:1px solid var(--line);background:none;padding:10px 0;text-align:start;color:inherit}.drow:first-of-type{border-top:0}
@@ -495,6 +534,22 @@ const thumb=i=>`<div class="ph">${i.photo?`<img ${i.cut?'class="cut" ':''}src="$
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)};
 const week=x=>x.t&&Date.now()-x.t<7*864e5;
 
+const myGifts=()=>ME===null?[]:S.wish.filter(w=>w.owner===ME&&w.handed&&!w.opened);
+function giftCard(){const g=myGifts();if(!g.length)return'';const w=g[0];
+  return `<button class="card gcard" data-act="unwrap" data-id="${esc(w.id)}"><span class="box wig" style="--bs:58px"><i></i><b></b></span><span><h2>${nm(w.handed.by)} дарит тебе ${g.length>1?'подарки':'подарок'}!</h2><p>${g.length>1?plural(g.length,'коробка','коробки','коробок')+' · ':''}Нажми, чтобы открыть</p></span></button>`}
+function unwrap(id){const w=S.wish.find(x=>x.id===id);if(!w)return;const c=col(w.color||'beige');
+  const pic=w.photo||w.img?`<img src="${esc(w.photo||w.img)}" alt="" referrerpolicy="no-referrer">`:vsvg(w.cat||'acc',c[2]);
+  const o=document.createElement('div');o.className='unw';o.innerHTML=`<div class="stage"><div class="rays"></div><span class="box"><i></i><b></b></span><div class="gift">${pic}</div></div>
+   <div class="txt1"><h2>${nm(w.handed.by)} дарит тебе подарок</h2><p>Нажми на коробку</p></div>
+   <div class="txt2"><h2>${esc(w.name)}</h2><p>${w.price?rub(w.price)+' · ':''}из твоего вишлиста</p><div class="rowb">${w.cat?`<button class="btn pri" data-u="ward">В гардероб</button>`:''}<button class="btn" data-u="x">Ура!</button></div></div>`;
+  document.body.appendChild(o);let opened=false;
+  const open=()=>{if(opened)return;opened=true;o.classList.add('shake');try{tg&&tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+    setTimeout(()=>{o.classList.remove('shake');o.classList.add('open');confetti(o);w.opened=Date.now();w.done=true;save()},1000)};
+  o.addEventListener('click',e=>{const u=e.target.closest('[data-u]');if(!opened){if(e.target.closest('.stage'))open();else if(e.target===o)o.remove();return}
+    if(u){o.style.transition='opacity .25s';o.style.opacity=0;setTimeout(()=>o.remove(),250);if(u.dataset.u==='ward'){const t=document.createElement('button');t.dataset.act='towardrobe';t.dataset.id=w.id;document.body.appendChild(t);t.click();t.remove()}else paint(false)}})}
+function confetti(o){if(reduced)return;const C=['#ff4f8b','#ffd36b','#6c5ce7','#10b981','#fff','#3b82f6'];for(let k=0;k<70;k++){const d=document.createElement('i');d.className='cf';d.style.background=C[k%C.length];o.appendChild(d);
+  const a=Math.random()*Math.PI*2,v=160+Math.random()*260,x=Math.cos(a)*v,y=Math.sin(a)*v-180;
+  d.animate([{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.6},{transform:`translate(${x*1.1}px,${y+380}px) rotate(${Math.random()*1080}deg)`,opacity:0}],{duration:1800+Math.random()*900,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'})}}
 function vHome(){
   const its=mine(S.items),ls=mine(S.outfits),ws=mine(S.wish),left=ws.filter(w=>!w.done),done=ws.length-left.length;
   const pct=ws.length?Math.round(done/ws.length*100):0,h=new Date().getHours();
@@ -507,6 +562,7 @@ function vHome(){
   const cc={};its.forEach(i=>cc[i.color]=(cc[i.color]||0)+1);const cs=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
   return `<div class="hi"><h1>${hello}, ${esc(S.people[S.who])}</h1><p>Ваш гардероб, образы и хотелки — в одном месте. <button class="mini" data-act="names">Изменить имена</button>${PCODE&&SB_OK?' <button class="mini" data-act="pairmenu">Общий гардероб ✓</button>':''}</p></div>
   ${pairCard()}
+  ${giftCard()}
   ${askCard()}
   ${ws.length?`<button class="wbar" data-go="wish"><span><b>Вишлист ${pct}%</b><small>куплено ${done} из ${ws.length}</small></span><i><em style="width:${pct}%"></em></i></button>`:''}
   <div class="dash">
@@ -537,16 +593,22 @@ function vWardrobe(){
     return `<div class="closet">${A||!sh.includes(fcat)?`<div class="hz"><div class="rod"></div><div class="hang">${H.length?H.map((i,n)=>`<button class="hg${n===hA?' on':''}" data-act="hpick" data-id="${n}" aria-label="${esc(i.name)}"><span class="hw">${HOOK}<div class="gm">${vis(i)}</div></span></button>`).join(''):'<p class="cz">Повесьте первую вещь</p>'}</div><div class="hname">${H[hA]?esc(H[hA].name):''}</div></div>`:''}${A||fcat==='acc'?shelf('Сумки и аксессуары',B):''}${A||fcat==='shoes'?shelf('Обувь',Sh):''}</div>`})()+`<button class="btn" data-act="item" style="width:100%">+ Добавить вещь</button>`:
   `<div class="grid"><button class="add" data-act="item">+ Добавить вещь</button>${its.map(i=>`<button class="card tag" data-act="item" data-id="${esc(i.id)}">${thumb(i)}<b>${esc(i.name)}</b><span class="meta"><i class="dot" style="background:${col(i.color)[2]}"></i>${col(i.color)[1]} · ${cat(i.cat)[1]}</span></button>`).join('')}</div>`);
 }
+const FLIP=new Set();
+const MQ='<svg viewBox="0 0 200 340" aria-hidden="true"><defs><linearGradient id="mqg" x1="0" x2="1"><stop offset="0" stop-color="#cbbfae"/><stop offset=".45" stop-color="#f3ece2"/><stop offset="1" stop-color="#bfb2a0"/></linearGradient></defs><g fill="url(#mqg)"><ellipse cx="100" cy="30" rx="15" ry="19"/><rect x="93" y="46" width="14" height="14" rx="4"/><path d="M62 64c10-6 26-8 38-8s28 2 38 8l6 54c-6 16-10 30-10 50l-2 20H68l-2-20c0-20-4-34-10-50Z"/><path d="M58 66c-8 4-12 16-14 34l-6 60c-1 8 7 9 9 2l10-58ZM142 66c8 4 12 16 14 34l6 60c1 8-7 9-9 2l-10-58Z"/><path d="M70 186h28l-2 128c0 6-12 6-12 0ZM102 186h28l-12 128c0 6-12 6-12 0Z"/></g><rect x="96" y="314" width="8" height="14" fill="#9a8b78"/><ellipse cx="100" cy="331" rx="38" ry="6" fill="#8a7b68"/></svg>';
+function manq(id,its){const by={};its.forEach(i=>{(by[i.cat]=by[i.cat]||[]).push(i)});
+  const sl=Object.entries(by).map(([c,a])=>a.slice(0,1).map(i=>`<div class="sl s-${c}">${vis(i)}</div>`).join('')).join('');
+  return `<div class="manq" data-act="flip" data-id="${esc(id)}"><div class="mq">${MQ}${sl}</div><div class="mql">Примерочная</div></div>`}
 function vLooks(){
   const ls=mine(S.outfits);
   return `<div class="rowb"><button class="btn pri" data-act="look">+ Новый образ</button><button class="btn" data-act="random">Случайный образ</button></div>`+
   (ls.length?ls.map((o,k)=>{const its=o.ids.map(id=>S.items.find(i=>i.id===id)).filter(Boolean),c1=its[0]?col(its[0].color)[2]:'#e0306e',c2=its[1]?col(its[1].color)[2]:c1,
     dt=new Date(o.m||Date.now()).toLocaleDateString('ru',{month:'long',year:'numeric'}).replace(/\s*г\.?$/,'');
-    return `<article class="card look"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div><small>${plural(its.length,'вещь','вещи','вещей')}${its.length>4?' · на обложке 4':''}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
+    return `<article class="card look"><div class="flip${FLIP.has(o.id)?' on':''}"><div class="fl"><div class="cover n${Math.min(its.length,4)}" style="--c1:${c1};--c2:${c2}" data-act="flip" data-id="${esc(o.id)}"><div class="mast">Шкаф</div><div class="iss"><span>№ ${ls.length-k}</span><span>${esc(dt)}</span></div>${its.slice(0,4).map((i,n)=>`<div class="ci ci${n}">${thumb(i)}</div>`).join('')}<div class="hl"><small>${esc(o.occ||'Образ')}</small><b>${esc(o.name||'Без названия')}</b></div></div>${manq(o.id,its)}</div></div><button class="mini" data-act="flip" data-id="${esc(o.id)}" style="margin-bottom:6px">${FLIP.has(o.id)?'📖 Обложка':'👗 На манекене'}</button> <small>${plural(its.length,'вещь','вещи','вещей')}${its.length>4?' · на обложке 4':''}</small>${(()=>{const L=likesOf(o.id),mineL=ME!==null&&L.some(x=>x.by===ME),C=cmtsOf(o.id),last=C[C.length-1];
       return `<div class="soc"><button class="mini lk" data-act="like" data-id="${esc(o.id)}" aria-pressed="${mineL}">${mineL?'❤️':'🤍'} ${L.length?L.map(x=>nm(x.by)).join(', '):'Нравится'}</button><button class="mini" data-act="cmts" data-id="${esc(o.id)}">💬 ${C.length||'Комментировать'}</button></div>${last?`<button class="lastc" data-act="cmts" data-id="${esc(o.id)}"><b>${nm(last.by)}:</b> ${esc(last.text)}</button>`:''}`})()}<div class="acts"><button class="btn" data-act="look" data-id="${esc(o.id)}">Изменить</button><button class="btn danger" data-act="lookdel" data-id="${esc(o.id)}">Удалить</button></div></article>`}).join('')
   :`<p class="empty">Образов пока нет. Соберите первый или нажмите «Случайный образ».</p>`);
 }
 const SZ=[['top','Одежда (верх)'],['bottom','Брюки / джинсы'],['shoes','Обувь'],['ring','Кольцо'],['height','Рост'],['note','Любит / не любит']];
+const BOXC=['#e0306e','#6c5ce7','#10b981','#f59e0b','#3b82f6'];
 function vWish(){
   const P=S.prof[S.who]||PROF0(),mineList=ME===null||S.who===ME;
   const ws=mine(S.wish).sort((a,b)=>(a.done-b.done)||(b.prio-a.prio));
@@ -554,8 +616,8 @@ function vWish(){
   const sizes=`<div class="card panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Размеры · ${esc(S.people[S.who])}</h2><button class="mini" data-act="prof">${filled.length?'Изменить':'Заполнить'}</button></div>
    ${filled.length?`<div class="szg">${filled.map(([k,l])=>`<div><small>${l}</small><b>${esc(P[k])}</b></div>`).join('')}</div>`:'<p style="margin:6px 0 0">Добавьте размеры — пригодится, когда выбираете подарок.</p>'}</div>`;
   const mineGifts=mineList?[]:ws.filter(w=>w.gift&&w.gift.by===ME&&!w.done);
-  const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small></div>`:'';
-  const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>`};
+  const gsum=mineGifts.length?`<div class="card panel gifts" style="margin-bottom:12px"><b>🎁 Ты даришь: ${plural(mineGifts.length,'подарок','подарка','подарков')}</b><small>${rub(mineGifts.reduce((a,w)=>a+(+w.price||0),0))} · ${esc(S.people[S.who])} этого не видит</small><div class="boxes">${mineGifts.map((w,k)=>`<div><span class="box wig" style="--bs:52px;--bc:${BOXC[k%BOXC.length]};animation-delay:${k*.4}s"><i></i><b></b></span><small>${esc(w.name)}</small></div>`).join('')}</div></div>`:'';
+  const giftBtn=w=>{if(mineList||w.done)return'';const on=w.gift&&w.gift.by===ME;return `<button class="mini gb" data-act="gift" data-id="${esc(w.id)}" aria-pressed="${!!on}">${on?'🎁 Ты даришь':'🎁 Подарю'}</button>${on?`<button class="mini" data-act="handgift" data-id="${esc(w.id)}">Вручить</button>`:''}`};
   return sizes+gsum+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+
   (ws.length?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+
   (!mineList&&ws.length?`<p class="note">Нажмите «Подарю», чтобы тайно забронировать подарок — ${esc(S.people[S.who])} не увидит бронь.</p>`:'')+
@@ -858,6 +920,9 @@ document.addEventListener('click',e=>{
   if(a.startsWith('pair')||a==='closesheet'){pairAct(a,id);return}
   if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
   else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
+  else if(a==='flip'){if(FLIP.has(id))FLIP.delete(id);else FLIP.add(id);tick();const f=b.closest('article').querySelector('.flip');f.classList.toggle('on',FLIP.has(id));const t=b.closest('article').querySelector('button.mini[data-act=flip]');if(t)t.textContent=FLIP.has(id)?'📖 Обложка':'👗 На манекене';return}
+  else if(a==='unwrap'){unwrap(id);return}
+  else if(a==='handgift'){const w=S.wish.find(x=>x.id===id);if(!w||ME===null)return;w.handed={by:ME,at:Date.now()};buzz();save();paint(false);toast(`Вручено — у ${S.people[w.owner]} появится коробка 🎁`);return}
   else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет 🤫')}
   else if(a==='prof'){const P=S.prof[S.who];const ph={top:'Например, S / 42',bottom:'Например, 27 / M',shoes:'Например, 38',ring:'Например, 16.5',height:'Например, 165 см',note:'Цвета, бренды, ткани'};openSheet(`<h2>Размеры · ${esc(S.people[S.who])}</h2><form class="f" id="fProf">${SZ.map(([k,l])=>`<label>${l}<input name="${k}" maxlength="60" value="${esc(P[k])}" placeholder="${ph[k]}"></label>`).join('')}<div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`)}
   else if(a==='date'){const d=S.dates.find(x=>x.id===id)||{title:'',date:'',who:1};openSheet(`<h2>${id?'Дата':'Новая дата'}</h2><form class="f" id="fDate" data-id="${esc(id||'')}">
