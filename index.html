@@ -73,22 +73,11 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 
 <style>
 main{max-width:1000px;margin:0 auto;padding:6px max(4vw,14px) 60px}
-main.enter :is(.hi,.card,.wbar,.askmini,.peek){animation:cin .65s cubic-bezier(.2,.8,.2,1) backwards}
+main.enter :is(.hi,.card,.wbar,.askmini){animation:cin .65s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes cin{from{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.97)}}
 main.enter .wbar em{animation:grow 1s .35s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{width:0}}
 main.enter .cbar{animation:cx 1s .3s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}@keyframes cx{from{transform:scaleX(0)}}
 main.enter .rmask{animation:draw 1.1s .25s cubic-bezier(.65,0,.35,1) backwards}@keyframes draw{from{stroke-dashoffset:252}}
-/* глаза из-за надписи */
-.peek{position:relative;padding-top:30px;margin-top:12px;-webkit-user-select:none;user-select:none}
-.eyes{position:absolute;top:2px;left:50%;display:flex;gap:6px;transform:translateX(-50%);z-index:0;animation:eyesup .8s .6s cubic-bezier(.3,1.5,.5,1) backwards}
-@keyframes eyesup{from{transform:translate(-50%,34px)}}
-.eyes i{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#f1eff2 55%,#c9c4cc 100%);box-shadow:0 4px 10px rgba(0,0,0,.25);display:grid;place-items:center;transition:transform .12s}
-.eyes.bl i{transform:scaleY(.08)}
-.peek{cursor:pointer}.eyes b{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#111 0 34%,var(--acc) 38% 70%,#8a1240 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);transition:transform .18s ease-out;position:relative}
-.eyes b::after{content:"";position:absolute;top:3px;left:5px;width:5px;height:5px;border-radius:50%;background:#fff}
-.pk{position:relative;z-index:1;border-radius:24px;background:var(--pill);color:var(--pillink);text-align:center;padding:16px 10px 18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.5)}
-.pk b{display:block;font-size:clamp(52px,16vw,120px);font-weight:800;letter-spacing:-.05em;line-height:1}
-.pk small{display:block;margin-top:6px;font-size:13px;opacity:.6}
 @keyframes enter{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}
 main.fromR{animation:fromR .45s cubic-bezier(.2,.8,.2,1)}main.fromL{animation:fromL .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes fromR{from{opacity:0;filter:blur(8px);transform:translateX(60px)}}@keyframes fromL{from{opacity:0;filter:blur(8px);transform:translateX(-60px)}}
@@ -446,8 +435,7 @@ function vHome(){
     <div class="rowb" style="margin:12px 0 0"><button class="btn pri" data-act="random">Случайный образ</button><button class="btn" data-act="item">+ Вещь</button></div>
    </div>
    ${datesCard()}
-  </div>
-  <div class="peek" data-act="peek" aria-hidden="true"><div class="eyes"><i><b></b></i><i><b></b></i></div><div class="pk"><b>Наш шкаф</b><small>${esc(S.people.join(' и '))}</small></div></div>`;
+  </div>`;
 }
 function vWardrobe(){
   const all=mine(S.items),its=all.filter(i=>fcat==='all'||i.cat===fcat);
@@ -515,7 +503,7 @@ function chrome(){
   $('#hint').innerHTML=ORDER.map(t=>`<i class="${t===tab?'on':''}"></i>`).join('');
 }
 const app=$('#app');
-function stag(){let k=0;app.querySelectorAll('.hi,.card,.wbar,.askmini,.peek').forEach(el=>{el.style.animationDelay=Math.min(k++,12)*55+'ms'})}
+function stag(){let k=0;app.querySelectorAll('.hi,.card,.wbar,.askmini').forEach(el=>{el.style.animationDelay=Math.min(k++,12)*55+'ms'})}
 function paint(anim){app.innerHTML=VIEWS[tab]();if(anim){app.classList.remove('enter');void app.offsetWidth;stag();app.classList.add('enter')}}
 /* жидкая плашка: перетекает к выбранному пункту, растягиваясь по пути */
 const LQ={};
@@ -535,15 +523,7 @@ function liquid(box,btn){
 }
 addEventListener('resize',()=>{for(const k in LQ)delete LQ[k];chrome()});
 document.fonts&&document.fonts.ready.then(()=>{for(const k in LQ)delete LQ[k];chrome()});
-/* глаза: следят за пальцем/курсором, моргают, без касаний оглядываются */
-let eyeT=0;
-function look(cx,cy){document.querySelectorAll('.eyes b').forEach(b=>{const r=b.parentNode.getBoundingClientRect(),dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,m=Math.min(9,d/14);b.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`})}
-addEventListener('pointermove',e=>{eyeT=Date.now();look(e.clientX,e.clientY)},{passive:true});
-addEventListener('touchmove',e=>{eyeT=Date.now();look(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-addEventListener('pointerdown',e=>{eyeT=Date.now();look(e.clientX,e.clientY)},{passive:true});
-setInterval(()=>{const e=document.querySelector('.eyes');if(!e||reduced)return;
-  if(Math.random()<.45){e.classList.add('bl');setTimeout(()=>e.classList.remove('bl'),150)}
-  if(Date.now()-eyeT>2500){const r=e.getBoundingClientRect();look(r.left+r.width/2+(Math.random()-.5)*400,r.top+(Math.random()-.3)*300)}},1600);
+
 function render(){chrome();paint(false)}
 let swT;
 const ORDER=['home','wardrobe','looks','wish','shop'];
@@ -757,7 +737,6 @@ document.addEventListener('click',e=>{
   const nb=e.target.closest('#nav button,[data-go]');if(nb){go(nb.dataset.tab||nb.dataset.go);return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a.startsWith('pair')||a==='closesheet'){pairAct(a,id);return}
-  if(a==='peek'){const e=b.querySelector('.eyes');if(e&&e.animate)e.animate([{transform:'translate(-50%,0)'},{transform:'translate(-50%,-14px) rotate(-6deg)'},{transform:'translate(-50%,0) rotate(4deg)'},{transform:'translate(-50%,0)'}],{duration:500,easing:'ease-out'});buzz();return}
   if(a==='who'){S.who=+id;pickId='';save();chrome();paint(true)}
   else if(a==='names')openSheet(`<h2>Как вас зовут</h2><form class="f" id="fNames"><label>Первый<input name="p0" required maxlength="20" value="${esc(S.people[0])}"></label><label>Второй<input name="p1" required maxlength="20" value="${esc(S.people[1])}"></label><div class="row"><span></span><button class="btn pri">Сохранить</button></div></form>`);
   else if(a==='gift'){const w=S.wish.find(x=>x.id===id);if(ME===null){askMe();return}w.gift=w.gift&&w.gift.by===ME?null:{by:ME,at:Date.now()};buzz();save();paint(false);if(w.gift)toast('Забронировано — это секрет 🤫')}
