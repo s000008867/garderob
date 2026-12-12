@@ -22,15 +22,15 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:transform .2s}
 .btn.pri{background:var(--pill);border-color:var(--pill);color:var(--pillink)}.btn:active{transform:scale(.97)}
 .card{background:var(--glass);border:1px solid var(--gline);border-radius:20px;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 var(--ghi),0 10px 30px -20px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 var(--ghi),0 18px 34px -18px rgba(0,0,0,.38)}
+@media (hover:hover){.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 var(--ghi),0 18px 34px -18px rgba(0,0,0,.38)}}
 /* фон: мягкие цветные капли плавают под стеклом */
 .blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.blobs i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.5;animation:drift 24s ease-in-out infinite alternate}
+.blobs i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.5}
 .blobs i:nth-child(1){top:-30vmax;left:-25vmax;background:radial-gradient(circle,#ff7aa8 0,transparent 62%)}
-.blobs i:nth-child(2){top:15vh;right:-35vmax;background:radial-gradient(circle,#9d8cff 0,transparent 62%);animation-duration:30s;animation-delay:-9s;--dx:-10vmax;--dy:8vmax}
-.blobs i:nth-child(3){bottom:-40vmax;left:-5vmax;background:radial-gradient(circle,#ffc46b 0,transparent 62%);animation-duration:27s;animation-delay:-15s;--dx:9vmax;--dy:-10vmax}
+.blobs i:nth-child(2){top:15vh;right:-35vmax;background:radial-gradient(circle,#9d8cff 0,transparent 62%)}
+.blobs i:nth-child(3){bottom:-40vmax;left:-5vmax;background:radial-gradient(circle,#ffc46b 0,transparent 62%)}
 :root[data-theme=dark] .blobs i{opacity:.28}
-@keyframes drift{to{transform:translate(var(--dx,9vmax),var(--dy,7vmax)) scale(1.18)}}
+
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){animation:reveal .65s cubic-bezier(.65,0,.35,1)}
 @keyframes reveal{from{clip-path:circle(0 at var(--x,90%) var(--y,40px))}to{clip-path:circle(160% at var(--x,90%) var(--y,40px))}}
@@ -74,13 +74,16 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visi
 <style>
 main{max-width:1000px;margin:0 auto;padding:6px max(4vw,14px) 60px}
 main.enter :is(.hi,.card,.wbar,.askmini){animation:cin .65s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes cin{from{opacity:0;filter:blur(12px);transform:translateY(18px) scale(.97)}}
-main.enter .wbar em{animation:grow 1s .35s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{width:0}}
-main.enter .cbar{animation:cx 1s .3s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}@keyframes cx{from{transform:scaleX(0)}}
-main.enter .rmask{animation:draw 1.1s .25s cubic-bezier(.65,0,.35,1) backwards}@keyframes draw{from{stroke-dashoffset:252}}
+@keyframes cin{from{opacity:0;transform:translateY(14px)}}
+main:is(.enter,.tin) .wbar em{animation:grow 1s .35s cubic-bezier(.2,.8,.2,1) backwards}@keyframes grow{from{width:0}}
+main:is(.enter,.tin) .cbar{animation:cx 1s .3s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:left}@keyframes cx{from{transform:scaleX(0)}}
+main:is(.enter,.tin) .rmask{animation:draw 1.1s .25s cubic-bezier(.65,0,.35,1) backwards}@keyframes draw{from{stroke-dashoffset:252}}
 @keyframes enter{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}
 main.fromR{animation:fromR .45s cubic-bezier(.2,.8,.2,1)}main.fromL{animation:fromL .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes fromR{from{opacity:0;filter:blur(8px);transform:translateX(60px)}}@keyframes fromL{from{opacity:0;filter:blur(8px);transform:translateX(-60px)}}
+@keyframes fromR{from{opacity:0;transform:translateX(60px)}}@keyframes fromL{from{opacity:0;transform:translateX(-60px)}}
+main.tout{opacity:0;transform:translateX(calc(var(--d,1)*-18px));transition:opacity .14s ease-in,transform .14s ease-in;will-change:opacity,transform}
+main.tin{animation:tin .4s cubic-bezier(.2,.8,.2,1);will-change:opacity,transform}
+@keyframes tin{from{opacity:0;transform:translateX(calc(var(--d,1)*24px))}}
 main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:6px;z-index:3;padding:6px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.hint i{width:6px;height:6px;border-radius:3px;background:var(--line);transition:width .3s,background .3s}.hint i.on{width:18px;background:var(--ink)}
 .sk{border-radius:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;filter:blur(1px)}
@@ -494,7 +497,6 @@ function vShop(){
   return h;
 }
 const VIEWS={home:vHome,wardrobe:vWardrobe,looks:vLooks,wish:vWish,shop:vShop};
-const skel=()=>`<div class="sk" style="height:34px;width:60%;margin-bottom:18px"></div><div class="dash"><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div></div>`;
 function chrome(){
   $('#who').innerHTML=S.people.map((p,i)=>`<button data-act="who" data-id="${i}" aria-pressed="${S.who===i}">${esc(p)}</button>`).join('');
   swSync();
@@ -528,11 +530,11 @@ function render(){chrome();paint(false)}
 let swT;
 const ORDER=['home','wardrobe','looks','wish','shop'];
 function go(t,swiped){
-  if(t===tab)return;const dir=ORDER.indexOf(t)>ORDER.indexOf(tab)?'fromR':'fromL';tab=t;chrome();scrollTo({top:0});
-  if(reduced){paint(false);return}
-  app.classList.remove('enter','fromR','fromL','back');app.style.transform='';app.style.opacity='';
-  if(swiped){app.innerHTML=VIEWS[tab]();void app.offsetWidth;app.classList.add(dir)}
-  else{app.innerHTML=skel();clearTimeout(swT);swT=setTimeout(()=>paint(true),220)}
+  if(t===tab)return;const d=ORDER.indexOf(t)>ORDER.indexOf(tab)?1:-1;tab=t;chrome();clearTimeout(swT);
+  if(reduced){scrollTo({top:0});paint(false);return}
+  app.classList.remove('enter','fromR','fromL','back','tin');app.style.transform='';app.style.opacity='';app.style.setProperty('--d',d);
+  if(swiped){scrollTo({top:0});app.classList.remove('tout');app.innerHTML=VIEWS[tab]();void app.offsetWidth;app.classList.add(d>0?'fromR':'fromL')}
+  else{app.classList.add('tout');swT=setTimeout(()=>{scrollTo({top:0});app.innerHTML=VIEWS[tab]();app.classList.remove('tout');void app.offsetWidth;app.classList.add('tin')},140)}
   const b=document.querySelector(`#nav [data-tab="${t}"]`);b&&b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
 }
 function setTheme(e){
