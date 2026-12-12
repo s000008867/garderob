@@ -9,7 +9,7 @@
 
 ## Supabase
 - Проект: `https://gwkrhjrlbrphrzcggkel.supabase.co`, в клиенте — publishable key (публичный, лежит в `index.html`).
-- Доступ только через RPC-функции `security definer` (таблицы `spaces`, `photos` закрыты RLS без политик): `get_space`, `put_space` (оптимистичная версия `ver`, `-1` = конфликт), `put_photo`, `get_photos`, `fetch_meta` (чтение ссылок магазинов через расширение `http`), `wb_search` (WB не отвечает серверу из Германии — не используется в UI).
+- Доступ только через RPC-функции `security definer` (таблицы `spaces`, `photos` закрыты RLS без политик): `get_space`, `get_space_if` (экономия трафика: без данных, если версия та же; приложение откатывается на `get_space`, если функции нет), `put_space` (оптимистичная версия `ver`, `-1` = конфликт), `put_photo`, `get_photos`, `fetch_meta` (чтение ссылок магазинов через расширение `http`), `wb_search` (WB не отвечает серверу из Германии — не используется в UI).
 - SQL-файлы — в `supabase/`. Пользователь запускает SQL сам в SQL Editor с телефона (вставка в редактор Edge Functions на телефоне не работает — Edge Functions не используем).
 
 ## Синхронизация (в `index.html`, блок «общий гардероб»)

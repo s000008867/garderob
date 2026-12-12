@@ -799,12 +799,15 @@ async function sync(){
   if(!PCODE||!SB_OK||SY.busy)return;SY.busy=true;const before=canon(docOf())+PH().map(psig).join();
   try{
     for(let t=0;t<3;t++){
-      const rows=await rpc('get_space',{p_code:PCODE}),row=rows&&rows[0],rem=row&&row.data||{},ver=row?+row.ver:0;
+      let rows=null;if(!SY.noif&&t===0&&SY.ver!=null){try{rows=await rpc('get_space_if',{p_code:PCODE,p_ver:SY.ver})}catch(e){SY.noif=true}}
+      if(rows&&rows[0]&&rows[0].data==null&&+rows[0].ver===SY.ver){const doc=docOf(),c=canon(doc);if(c===SY.last)break;
+        const v=await rpc('put_space',{p_code:PCODE,p_data:doc,p_ver:SY.ver});SY.ver=null;if(+v===-1)continue;SY.last=c;break}
+      rows=await rpc('get_space',{p_code:PCODE});const row=rows&&rows[0],rem=row&&row.data||{},ver=row?+row.ver:0;SY.ver=row?ver:null;
       let fix=false;PH().forEach(i=>{if(i.photo&&!i.ph){i.ph=uid();i.m=Date.now();fix=true}});if(fix)resnap();
       mergeIn(rem);const doc=docOf();
       if(!row||canon(doc)!==canon(Object.assign({v:1,people:S.people,pm:0,del:{},items:[],outfits:[],wish:[],dates:[],social:[],asks:[]},rem))){
-        const v=await rpc('put_space',{p_code:PCODE,p_data:doc,p_ver:ver});if(+v===-1)continue}
-      break}
+        const v=await rpc('put_space',{p_code:PCODE,p_data:doc,p_ver:ver});SY.ver=null;if(+v===-1)continue}
+      SY.last=canon(docOf());break}
     for(const i of PH()){if(i.photo&&i.ph&&!UP[i.ph]){await rpc('put_photo',{p_code:PCODE,p_id:i.ph,p_data:i.photo});UP[i.ph]=1}}
     try{localStorage.setItem(UPKEY,JSON.stringify(UP))}catch(e){}
     const need=PH().filter(i=>i.ph&&!i.photo).map(i=>i.ph).slice(0,30);
@@ -817,7 +820,7 @@ async function sync(){
 }
 const newCode=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789',b=new Uint8Array(24);crypto.getRandomValues(b);return Array.from(b,x=>a[x%a.length]).join('')};
 const inviteLink=()=>`https://t.me/${BOT}/${APPN}?startapp=p_${PCODE}`;
-function setPair(code){PCODE=code;try{code?localStorage.setItem(PKEY,code):localStorage.removeItem(PKEY)}catch(e){}SY.at=0;SY.err='';UP={};if(code)sync();chrome();paint(false)}
+function setPair(code){PCODE=code;try{code?localStorage.setItem(PKEY,code):localStorage.removeItem(PKEY)}catch(e){}SY.at=0;SY.err='';SY.ver=null;SY.last='';UP={};if(code)sync();chrome();paint(false)}
 function pairCard(){
   if(!SB_OK)return'';
   if(!PCODE)return `<div class="card panel" style="margin-bottom:12px"><h2>Общий гардероб</h2><p>Сейчас всё хранится только на этом телефоне. Создайте пару и отправьте приглашение — будете видеть вещи и вишлист друг друга.</p><div class="rowb" style="margin:0"><button class="btn pri" data-act="pairnew">Создать пару</button><button class="btn" data-act="pairjoin">У меня есть код</button></div></div>`;
