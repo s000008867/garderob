@@ -670,7 +670,6 @@ main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .gcard,.hcard,.askmini,.pairc{margin-bottom:8px}
 .askmini{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:20px}
 </style>
-<style>.impl{display:flex;flex-direction:column;gap:6px;margin-top:10px}.imr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:opacity .2s}.imr.off{opacity:.45}.imr input{width:20px;height:20px;accent-color:var(--ink);flex:none}.imi{width:48px;height:48px;border-radius:12px;background:var(--line);overflow:hidden;flex:none}.imi img{width:100%;height:100%;object-fit:cover}.imt{display:flex;flex-direction:column;min-width:0}.imt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.imt small{color:var(--mut);font-size:12px}</style>
 <div class="sheet" id="sheet" hidden><div class="shb" id="shb"></div></div>
 <div class="toast" id="toast" hidden></div>
 <style>
@@ -1069,7 +1068,7 @@ function vWish(){
   <div class="wa">${giftBtn(w)}${w.done&&mineList?`<button class="mini" data-act="towardrobe" data-id="${esc(w.id)}">В гардероб</button>`:''}</div></div>`;
   const body=!ws.length?`<p class="empty">Вишлист пуст. Добавьте то, что хочется.</p>`:wvw!=='list'?`<div class="wboard">${ws.map(bcard).join('')}</div>`:
     (mineList?`<p class="note">Свайп вправо — куплено, влево — удалить.</p>`:'')+`<div class="card wl">${ws.map(lrow).join('')}</div>`;
-  return head+sizes+gsum+colls+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button><button class="btn" data-act="imp">Импорт</button></div>`+(wsAll.length?vtog:'')+
+  return head+sizes+gsum+colls+`<div class="rowb"><button class="btn pri" data-act="wish">+ Хочу</button><button class="btn" data-act="share">Отправить в чат</button></div>`+(wsAll.length?vtog:'')+
     (!mineList&&ws.length?`<p class="note">«Подарю» — тайная бронь: ${esc(S.people[S.who])} её не увидит.</p>`:'')+body+wall(S.who,mineList);
 }
 function wall(p,mineList){
@@ -1324,35 +1323,6 @@ function wishSheet(id){
   <label>Категория — для подбора<select name="cat"><option value="">Не указана</option>${opts(CATS,w.cat)}</select></label><label>Цвет${colorPick(w.color)}</label>
   <div class="row">${id?`<button type="button" class="btn danger" data-act="wishdel" data-id="${esc(id)}">Удалить</button>`:'<span></span>'}<button class="btn pri">Сохранить</button></div></form>`);
 }
-/* импорт из других вишлистов: вставили текст — нашли ссылки — подтянули данные */
-let IMP=[];
-function impParse(t){const out=[],seen=new Set(S.wish.map(w=>w.url).filter(Boolean));let last='',dup=0;
-  const clean=x=>x.replace(/^[\s•·\-–—*▪●◦✓✔\d.)]+/u,'').replace(/\s+/g,' ').trim();
-  const prc=x=>{const m=x.match(/(\d[\d\s ]{0,9})\s*(₽|руб|р\.|rub)/i);return m?+m[1].replace(/\D/g,''):''};
-  const RX=/https?:\/\/[^\s<>"'«»]+/g;
-  for(const ln of String(t).split(/\r?\n/)){const us=ln.match(RX);
-    if(!us){const c=clean(ln);if(c)last=c;continue}
-    let rest=clean(ln.replace(RX,''));
-    for(let u of us){u=u.replace(/[),.;!?]+$/,'');if(seen.has(u)){dup++;continue}seen.add(u);
-      const lab=rest||last;out.push({url:u,name:lab.replace(/\s*[—–-]?\s*\d[\d\s ]*\s*(₽|руб\.?|р\.|rub)\.?/i,'').replace(/[\s—–:-]+$/,'').trim().slice(0,120),price:prc(lab),img:'',st:'load',on:true});rest=''}
-    last=''}
-  if(!out.length)String(t).split(/\r?\n/).map(clean).filter(x=>x&&x.length<=120).forEach(n=>out.push({url:'',name:n,price:'',img:'',st:'ok',on:true}));
-  out.dup=dup;return out}
-const impHost=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
-function impRow(x,i){return `<label class="imr ${x.on?'':'off'}"><input type="checkbox" data-imp="${i}" ${x.on?'checked':''}><span class="imi">${x.img?`<img src="${esc(x.img)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="imt"><b>${esc(x.name||(x.st==='load'?'Загружаю…':'Без названия'))}</b><small>${x.url?esc(impHost(x.url)):'без ссылки'}${x.price?' · '+rub(x.price):''}${x.st==='load'?' · ищу…':x.st==='fail'?(x.name&&x.name!==impHost(x.url)?' · название из текста':' · магазин не отдал данные'):''}</small></span></label>`}
-function impPaint(){const l=$('#impl');if(!l)return;l.innerHTML=IMP.map(impRow).join('');const n=IMP.filter(x=>x.on).length,b=$('#impgo');if(b){b.disabled=!n;b.textContent=n?`Добавить ${n}`:'Нечего добавлять'}}
-function impSheet(){IMP=[];openSheet(`<h2>Импорт желаний</h2><p class="note">Скопируйте список из другого вишлиста, заметок или чата — со ссылками на товары. Приложение найдёт ссылки и само подтянет название, фото и цену.</p>
-  <form class="f" id="fImp"><textarea name="t" rows="6" placeholder="Вставьте сюда текст со ссылками" style="border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 12px;font:400 16px/1.4 Manrope,system-ui,sans-serif;resize:vertical;color:var(--ink)"></textarea>
-  <div class="row"><button type="button" class="btn" data-act="imppaste">Вставить</button><button class="btn pri">Найти</button></div></form><div id="impl" class="impl"></div><div id="impf"></div>`)}
-async function impScan(t){IMP=impParse(t);if(!IMP.length){toast(IMP.dup?'Всё это уже есть в вишлисте':'Не нашли ни ссылок, ни названий');return}
-  $('#impf').innerHTML=`<p class="note" style="margin:10px 0 6px">В вишлист: ${nm(S.who)}${IMP.dup?` · уже есть: ${IMP.dup}`:''}. Снимите галочки с лишнего.</p><div class="row"><span></span><button class="btn pri" id="impgo" data-act="impgo">Добавить</button></div>`;impPaint();
-  const q=IMP.filter(x=>x.url);let k=0;const one=async x=>{
-    const wbm=x.url.match(/wildberries\.[a-z]+\/catalog\/(\d+)/)||x.url.match(/wb\.ru\/catalog\/(\d+)/);
-    if(wbm){const id=+wbm[1];x.img=wbImg(id,wbHost(wbVol(id)))}
-    try{const j=await rpc('fetch_meta',{p_url:x.url});if(!j||j.error)throw 0;if(j.title)x.name=String(j.title).slice(0,120);if(j.price)x.price=Math.round(+j.price);if(j.image&&!wbm)x.img=j.image;x.st=j.title?'ok':'fail'}
-    catch(e){x.st='fail'}
-    if(!x.name)x.name=impHost(x.url);impPaint()};
-  const run=async()=>{while(k<q.length)await one(q[k++])};await Promise.all([run(),run(),run()])}
 function askMe(){openSheet(`<h2>Кто вы?</h2><p class="note">Чтобы бронь подарков, лайки и вопросы «брать?» подписывались правильно, выберите, чей это телефон.</p><div class="row">${S.people.map((p,i)=>`<button class="btn pri" data-act="me" data-id="${i}" style="flex:1">${esc(p)}</button>`).join('')}</div>`)}
 async function fillUrl(btn,auto){const f=btn.closest('form'),url=(f.url.value.match(/https?:\/\/\S+/)||[''])[0];if(url&&url!==f.url.value)f.url.value=url;if(!/^https?:\/\//.test(url)){toast('Вставьте ссылку на товар');return}
   const wbm=url.match(/wildberries\.[a-z]+\/catalog\/(\d+)/)||url.match(/wb\.ru\/catalog\/(\d+)/);
@@ -1522,11 +1492,6 @@ document.addEventListener('click',e=>{
   else if(a==='open'){const w=S.wish.find(x=>x.id===id);if(tg){try{tg.openLink(w.url)}catch(err){}}else window.open(w.url,'_blank','noopener')}
   else if(a==='towardrobe'){const w=S.wish.find(x=>x.id===id);S.items.push({id:uid(),t:Date.now(),name:w.name,cat:w.cat||'top',color:w.color||'black',owner:w.owner});if(w.handed){w.arch=1;w.done=true}else S.wish=S.wish.filter(x=>x.id!==id);save();toast('Добавлено в гардероб');paint(false)}
   else if(a==='addneed'){const [c,k]=id.split('|');S.wish.push({id:uid(),name:`${cat(c)[1]} — ${col(k)[1].toLowerCase()}`,url:'',price:'',owner:S.who,prio:1,done:false,cat:c,color:k});save();buzz();toast('Добавлено в вишлист')}
-  else if(a==='imp')impSheet();
-  else if(a==='imppaste'){const no=()=>toast('Вставьте вручную: долгое нажатие → «Вставить»');if(navigator.clipboard&&navigator.clipboard.readText)navigator.clipboard.readText().then(t=>{const ta=$('#fImp textarea');if(ta&&t){ta.value=t;if(t.trim())impScan(t)}else no()},no);else no()}
-  else if(a==='impgo'){const add=IMP.filter(x=>x.on&&(x.name||x.url));if(!add.length)return;
-    add.forEach(x=>S.wish.push({id:uid(),name:(x.name||impHost(x.url)||'Желание').slice(0,120),url:x.url,img:x.img||'',photo:'',desc:'',price:x.price||'',heat:2,prio:0,occ:'',cat:'',color:'',list:'',owner:S.who,done:false}));
-    IMP=[];save();buzz();closeSheet();toast(`Добавлено: ${add.length}`);if(tab==='wish'||tab==='home')paint(false)}
   else if(a==='share'){
     const ws=live(mine(S.wish)).filter(w=>!w.done);if(!ws.length){toast('Вишлист пуст');return}
     const txt=`Вишлист — ${S.people[S.who]}:\n`+ws.map(w=>`• ${w.name}${w.price?' — '+rub(w.price):''}${w.desc?'\n  '+w.desc:''}${w.url?'\n  '+w.url:''}`).join('\n');
@@ -1534,7 +1499,6 @@ document.addEventListener('click',e=>{
     else navigator.clipboard.writeText(txt).then(()=>toast('Скопировано — вставьте в чат'),()=>toast('Не удалось скопировать'));
   }
 });
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.imp!=null){const x=IMP[+t.dataset.imp];if(x){x.on=t.checked;impPaint()}}});
 document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,d=new FormData(f),id=f.dataset.id;
   if(f.id==='fItem'){const v={name:d.get('name').trim(),cat:d.get('cat'),color:d.get('color')||'black',photo:d.get('photo')||'',cut:d.get('cut')?1:0};
@@ -1543,7 +1507,6 @@ document.addEventListener('submit',e=>{
     const ex=S.outfits.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.outfits.unshift(Object.assign({id:uid(),t:Date.now(),owner:S.who},v));if(tab!=='looks'){closeSheet();save();go('looks');return}}
   else if(f.id==='fWish'){const v={name:d.get('name').trim(),url:d.get('url').trim(),img:d.get('img')||'',photo:d.get('photo')||'',desc:(d.get('desc')||'').trim(),price:d.get('price'),heat:+d.get('heat')||2,prio:+d.get('heat')===3?1:0,occ:d.get('occ')||'',cat:d.get('cat'),color:d.get('color')||'',list:(d.get('list')||'').trim()};
     const ex=S.wish.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.wish.push(Object.assign({id:uid(),owner:S.who,done:false},v));}
-  else if(f.id==='fImp'){impScan(d.get('t')||'');return}
   else if(f.id==='fProf'){const P=S.prof[S.who];SZ.forEach(([k])=>P[k]=(d.get(k)||'').trim());P.m=Date.now()}
   else if(f.id==='fDate'){const v={title:d.get('title').trim(),date:d.get('date'),who:+d.get('who')};const ex=S.dates.find(x=>x.id===id);if(ex)Object.assign(ex,v);else S.dates.push(Object.assign({id:uid()},v))}
   else if(f.id==='fCmt'){if(needMe())return;const t=(d.get('text')||'').trim();if(!t)return;S.social.push({id:uid(),k:'c',ref:id,by:ME,text:t,at:Date.now()});buzz();save();cmtSheet(id);paint(false);return}
