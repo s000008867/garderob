@@ -6,18 +6,21 @@
 <title>Гардероб на двоих</title>
 <meta name="claude:search" content="Мини-приложение для Telegram на двоих: обзор с градиентной карточкой и графиками, гардероб, конструктор образов, вишлист и подбор покупок. Меню-таблетки сверху, светлая и тёмная тема с круговым переходом, разделы появляются из размытия. Похоже на дашборд-приложение и вишлист в стиле современного финтеха.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: чистый дашборд, спокойный и дорогой, как на референсе
    IDEA: личный «кабинет» гардероба — сводка, карточки, графики
    PICTURE: розовая градиентная карточка и кольцевая диаграмма гардероба
-   COLOUR/TYPE: светло-серый фон, белые карточки, чёрные таблетки, малиновый акцент; Inter
+   COLOUR/TYPE: светло-серый фон, белые карточки, чёрные таблетки, малиновый акцент; Unbounded (заголовки) + Manrope (текст)
    LAYOUT: шапка, меню-таблетки, раздел появляется из размытия */
 :root{color-scheme:light;--bg:#f3f3f6;--card:#fff;--ink:#121214;--mut:#71717a;--line:#e7e7ec;--pill:#121214;--pillink:#fff;--acc:#e0306e;--soft:#f6f6f9;--glass:rgba(255,255,255,.6);--gline:rgba(255,255,255,.75);--ghi:rgba(255,255,255,.7)}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0e;--card:#16161b;--ink:#f3f3f6;--mut:#9b9ba6;--line:#26262e;--pill:#f3f3f6;--pillink:#121214;--acc:#ff4f8b;--soft:#1d1d23;--glass:rgba(32,32,40,.52);--gline:rgba(255,255,255,.08);--ghi:rgba(255,255,255,.07)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1,h2,.st b,.wbar b,.pr,.dd b,.ibar button{font-family:Unbounded,Manrope,system-ui,sans-serif}
+h1{letter-spacing:-.035em}h2{letter-spacing:-.01em;font-weight:600}.st b{letter-spacing:-.04em}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;transition:transform .2s}
 .btn.pri{background:var(--pill);border-color:var(--pill);color:var(--pillink)}.btn:active{transform:scale(.97)}
@@ -90,7 +93,7 @@ main{touch-action:pan-y}main.drag{transition:none}main.back{transition:transform
 .sk{border-radius:20px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;filter:blur(1px)}
 .sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(127,127,140,.12) 50%,transparent 70%);animation:sh 1s linear infinite}
 @keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.hi h1{font-size:clamp(26px,6vw,36px);font-weight:600}.hi p{margin:6px 0 18px;color:var(--mut);font-size:14px}
+.hi h1{font-size:clamp(24px,6.4vw,36px);font-weight:600;line-height:1.12}.hi p{margin:6px 0 18px;color:var(--mut);font-size:14px}
 .dash{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;color:#fff;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 78% 20%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 10% 110%,#a3124c,transparent 55%),linear-gradient(135deg,#f25a92,#d81f63 55%,#e94683);box-shadow:0 20px 40px -24px #d81f63}
 .hero .badge{align-self:flex-start;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:5px 12px;border-radius:14px;font-size:12px;font-weight:600}
@@ -241,7 +244,7 @@ select.big{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--
 .ixc b{font-size:clamp(18px,5vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
 .ixc span{font-size:clamp(13px,3.6vw,15px);font-weight:600;color:rgba(0,0,0,.5);line-height:1.25;margin-top:6px}
 .ibar{position:fixed;left:0;right:0;bottom:0;padding:40px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 45%)}
-.ibar button{display:block;width:100%;max-width:560px;margin:0 auto;min-height:60px;border:0;border-radius:30px;background:#fff;color:#000;font:700 19px Inter,system-ui,sans-serif}
+.ibar button{display:block;width:100%;max-width:560px;margin:0 auto;min-height:60px;border:0;border-radius:30px;background:#fff;color:#000;font:700 19px Manrope,system-ui,sans-serif}
 .ibar button:active{transform:scale(.98)}
 @keyframes iup{from{opacity:0;transform:translateY(18px)}}
 @keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
